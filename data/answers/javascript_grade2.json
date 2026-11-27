@@ -1,0 +1,2050 @@
+{
+  "30001": {
+    "30001010": [
+      "choice",
+      300010101
+    ],
+    "30001050": [
+      "choice",
+      300010501
+    ],
+    "30001020": [
+      "description",
+      "console.log(\"Good morning\");"
+    ],
+    "30001030": [
+      "description",
+      "console.log(\"Programming\");"
+    ],
+    "30001040": [
+      "description",
+      "console.log(\"Hello\");"
+    ],
+    "30001060": [
+      "description",
+      "console.log(\"Hello.\");\nconsole.log(\"My name is\");\n//console.log(\"Rick.\");\nconsole.log(\"Cody.\");"
+    ]
+  },
+  "30002": {
+    "30002010": [
+      "choice",
+      300020101
+    ],
+    "30002020": [
+      "choice",
+      300020201
+    ],
+    "30002060": [
+      "choice",
+      300020601
+    ],
+    "30002030": [
+      "description",
+      "console.log(19 + 40);"
+    ],
+    "30002040": [
+      "description",
+      "console.log(7 - 2);"
+    ],
+    "30002050": [
+      "description",
+      "console.log(15 / 5);"
+    ],
+    "30002070": [
+      "description",
+      "console.log(\"The answer is \" + (2 * 5) + \".\");"
+    ]
+  },
+  "30003": {
+    "30003010": [
+      "choice",
+      300030101
+    ],
+    "30003020": [
+      "choice",
+      300030201
+    ],
+    "30003030": [
+      "description",
+      "let number;"
+    ],
+    "30003040": [
+      "description",
+      "let number;\nnumber = 100;"
+    ],
+    "30003050": [
+      "description",
+      "let number;\nnumber = 10;\nconsole.log(number);"
+    ],
+    "30003060": [
+      "description",
+      "let number;\nnumber = 3;\nnumber = number + 10;\nconsole.log(number);"
+    ]
+  },
+  "30004": {
+    "30004010": [
+      "choice",
+      300040101
+    ],
+    "30004040": [
+      "choice",
+      300040401
+    ],
+    "30004050": [
+      "choice",
+      300040501
+    ],
+    "30004070": [
+      "choice",
+      300040701
+    ],
+    "30004020": [
+      "description",
+      "console.log(\"Hello\");"
+    ],
+    "30004030": [
+      "description",
+      "//Leave this text.\nconsole.log(\"Make the first line a comment.\");"
+    ],
+    "30004060": [
+      "description",
+      "console.log(\"The answer is \" + (3 * 5) + \".\");"
+    ],
+    "30004080": [
+      "description",
+      "let num;\nnum = 5;\nconsole.log(num);"
+    ]
+  },
+  "30005": {
+    "30005020": [
+      "choice",
+      300050201
+    ],
+    "30005030": [
+      "choice",
+      300050301
+    ],
+    "30005050": [
+      "choice",
+      300050501
+    ],
+    "30005010": [
+      "description",
+      "let num = 5;\nconsole.log(num);"
+    ],
+    "30005040": [
+      "description",
+      "let num = 100;\nif (num == 100){console.log(\"Correct\");}"
+    ]
+  },
+  "30006": {
+    "30006010": [
+      "choice",
+      300060101
+    ],
+    "30006030": [
+      "choice",
+      300060301
+    ],
+    "30006040": [
+      "choice",
+      300060401
+    ],
+    "30006020": [
+      "description",
+      "let num = 5;\nif (num == 10){console.log(\"Win\");}\nelse {console.log(\"Lose\");}"
+    ],
+    "30006050": [
+      "description",
+      "let score = 80;\nif (score >= 60){console.log(\"Pass\");}\nelse {console.log(\"Fail\");}"
+    ]
+  },
+  "30007": {
+    "30007010": [
+      "choice",
+      300070101
+    ],
+    "30007040": [
+      "choice",
+      300070401
+    ],
+    "30007020": [
+      "description",
+      "let num = 2;\nif (num == 1){console.log(\"One\");}\nelse if (num == 2){console.log(\"Two\");}"
+    ],
+    "30007030": [
+      "description",
+      "let score = 82;\nif (score == 100){console.log(\"Perfect score\");}\nelse if(score >= 80){console.log(\"Pass\");}"
+    ],
+    "30007050": [
+      "description",
+      "let egg = 5;\nif (egg == 0){console.log(\"No stock\");}\nelse if (egg <= 3){console.log(\"Low stock\");}\nelse{console.log(\"In stock\");}"
+    ]
+  },
+  "30008": {
+    "30008020": [
+      "choice",
+      300080201
+    ],
+    "30008040": [
+      "choice",
+      300080401
+    ],
+    "30008060": [
+      "choice",
+      300080601
+    ],
+    "30008010": [
+      "description",
+      "let num = 7;\nif (num == 7){console.log(\"Correct\");}"
+    ],
+    "30008030": [
+      "description",
+      "let score = 70;\nif(score >= 60){console.log(\"Pass\");}\nelse{console.log(\"Fail\");}"
+    ],
+    "30008050": [
+      "description",
+      "let num = 100;\nif (num == 100){console.log(\"correct\");}\nelse {console.log(\"miss\");}"
+    ],
+    "30008070": [
+      "description",
+      "let num = 4;\nif (num <= 3){console.log(\"A\");}\nelse if (num >= 6){console.log(\"B\");}\nelse{console.log(\"C\");}"
+    ]
+  },
+  "30009": {
+    "30009010": [
+      "choice",
+      300090101
+    ],
+    "30009020": [
+      "choice",
+      300090201
+    ],
+    "30009030": [
+      "choice",
+      300090301
+    ],
+    "30009040": [
+      "description",
+      "let a = 5;\nlet b = 10;\nif (a == 5 || b == 10){console.log(\"Condition met\");}"
+    ],
+    "30009050": [
+      "description",
+      "let a = 4;\nlet b = 3;\nif (a >= 2 && b >=3){console.log(\"Condition met\");}"
+    ]
+  },
+  "30010": {
+    "30010010": [
+      "choice",
+      300100101
+    ],
+    "30010020": [
+      "choice",
+      300100201
+    ],
+    "30010030": [
+      "choice",
+      300100301
+    ],
+    "30010040": [
+      "description",
+      "for (let i=0 ; i < 5 ; i++) {\n console.log(\"Hello\");\n}"
+    ],
+    "30010050": [
+      "description",
+      "for (let i=0 ; i < 7 ; i++) {\n console.log(\"Hello\");\n}"
+    ]
+  },
+  "30011": {
+    "30011010": [
+      "choice",
+      300110101
+    ],
+    "30011020": [
+      "choice",
+      300110201
+    ],
+    "30011030": [
+      "choice",
+      300110301
+    ],
+    "30011040": [
+      "choice",
+      300110401
+    ],
+    "30011050": [
+      "choice",
+      300110501
+    ],
+    "30011060": [
+      "description",
+      "for (let i=0 ; i < 10 ; i++) {\n console.log(\"Good morning\");\n}"
+    ],
+    "30011070": [
+      "description",
+      "let a = 4;\nlet b = 3;\nif (a >= 2 && b >=3) {\nconsole.log(\"Condition met\");\n}"
+    ],
+    "30011080": [
+      "description",
+      "for (let i=0 ; i < 3 ; i++) {\n console.log(\"Hello\");\n}"
+    ]
+  },
+  "30012": {
+    "30012010": [
+      "choice",
+      300120101
+    ],
+    "30012020": [
+      "choice",
+      300120201
+    ],
+    "30012030": [
+      "choice",
+      300120301
+    ],
+    "30012040": [
+      "choice",
+      300120401
+    ],
+    "30012050": [
+      "description",
+      "function calc(num) { \n　let result = num * 5;\n　return result;\n}\nconsole.log(calc(3));"
+    ],
+    "30012060": [
+      "description",
+      "function calc(num) { \n　let result = num * 7;\n　return result;\n}\nconsole.log(calc(10));"
+    ]
+  },
+  "30013": {
+    "30013010": [
+      "choice",
+      300130101
+    ],
+    "30013020": [
+      "choice",
+      300130201
+    ],
+    "30013030": [
+      "choice",
+      300130301
+    ],
+    "30013040": [
+      "description",
+      "console.log(Math.round(5.5));\nconsole.log(Math.floor(8.8));"
+    ],
+    "30013050": [
+      "description",
+      "if (Math.random() >= 0.5) {\n  console.log(\"Excellent luck\");\n} else {\n  console.log(\"Bad luck\");\n}"
+    ],
+    "30013060": [
+      "description",
+      "console.log(Math.floor(Math.random() * 10));"
+    ]
+  },
+  "30014": {
+    "30014010": [
+      "choice",
+      300140101
+    ],
+    "30014020": [
+      "choice",
+      300140201
+    ],
+    "30014030": [
+      "choice",
+      300140301
+    ],
+    "30014040": [
+      "choice",
+      300140401
+    ],
+    "30014060": [
+      "choice",
+      300140601
+    ],
+    "30014050": [
+      "description",
+      "console.log(Math.floor(Math.random() * 10));"
+    ],
+    "30014070": [
+      "description",
+      "function calc(num) { \n　let result = num * 7;\n　return result;\n}\nconsole.log(calc(10));"
+    ],
+    "30014080": [
+      "description",
+      "function calc(num) { \n　let result = num * 5;\n　return result;\n}\nconsole.log(calc(7));"
+    ]
+  },
+  "30015": {
+    "30015010": [
+      "choice",
+      300150101
+    ],
+    "30015020": [
+      "choice",
+      300150201
+    ],
+    "30015030": [
+      "choice",
+      300150301
+    ],
+    "30015040": [
+      "choice",
+      300150401
+    ],
+    "30015050": [
+      "description",
+      "console.log(typeof \"7\");"
+    ]
+  },
+  "30016": {
+    "30016020": [
+      "choice",
+      300160201
+    ],
+    "30016040": [
+      "choice",
+      300160401
+    ],
+    "30016010": [
+      "description",
+      "let num = [5, 10, 15];"
+    ],
+    "30016030": [
+      "description",
+      "let num = [5, 10, 15, 20, 25];\nconsole.log(num);"
+    ],
+    "30016050": [
+      "description",
+      "let num = [5, 10, 15, 20, 25];\nconsole.log(num.length);"
+    ]
+  },
+  "30017": {
+    "30017010": [
+      "choice",
+      300170101
+    ],
+    "30017020": [
+      "choice",
+      300170201
+    ],
+    "30017030": [
+      "choice",
+      300170301
+    ],
+    "30017040": [
+      "choice",
+      300170401
+    ],
+    "30017070": [
+      "choice",
+      300170701
+    ],
+    "30017090": [
+      "choice",
+      300170901
+    ],
+    "30017050": [
+      "description",
+      "console.log(typeof 100);"
+    ],
+    "30017060": [
+      "description",
+      "let num = [10, 50, 100 ,150];"
+    ],
+    "30017080": [
+      "description",
+      "let num = [2, 4, 6, 8, 10];\nconsole.log(num);"
+    ],
+    "30017100": [
+      "description",
+      "let num = [2, 4, 6, 8, 10];\nconsole.log(num.length);"
+    ]
+  },
+  "30018": {
+    "30018020": [
+      "choice",
+      300180201
+    ],
+    "30018030": [
+      "choice",
+      300180301
+    ],
+    "30018040": [
+      "choice",
+      300180401
+    ],
+    "30018050": [
+      "choice",
+      300180501
+    ],
+    "30018060": [
+      "choice",
+      300180601
+    ],
+    "30018070": [
+      "choice",
+      300180701
+    ],
+    "30018010": [
+      "description",
+      "<h1>Hello</h1>"
+    ],
+    "30018080": [
+      "description",
+      "<!--The h1 tag is a heading.-->\n<h1>Hello</h1>"
+    ]
+  },
+  "30019": {
+    "30019030": [
+      "choice",
+      300190301
+    ],
+    "30019040": [
+      "choice",
+      300190401
+    ],
+    "30019050": [
+      "choice",
+      300190501
+    ],
+    "30019060": [
+      "choice",
+      300190601
+    ],
+    "30019010": [
+      "description",
+      "h1 {\n  color: red;\n}"
+    ],
+    "30019020": [
+      "description",
+      "h1 {\n  color:blue;\n}"
+    ],
+    "30019070": [
+      "description",
+      ".dog {\n  color: blue;\n}"
+    ],
+    "30019080": [
+      "description",
+      "/*Change the text color to navy.*/\np {\n  color: navy;\n}"
+    ]
+  },
+  "30020": {
+    "30020020": [
+      "choice",
+      300200201
+    ],
+    "30020030": [
+      "choice",
+      300200301
+    ],
+    "30020040": [
+      "choice",
+      300200401
+    ],
+    "30020060": [
+      "choice",
+      300200601
+    ],
+    "30020070": [
+      "choice",
+      300200701
+    ],
+    "30020010": [
+      "description",
+      "<p>Good morning</p>"
+    ],
+    "30020050": [
+      "description",
+      "h1 {\n  color: yellow;\n}"
+    ],
+    "30020080": [
+      "description",
+      "h3 {\n  color: red;\n}"
+    ],
+    "30020090": [
+      "description",
+      ".fish {\n  color: blue;\n}"
+    ]
+  },
+  "30021": {
+    "30021010": [
+      "choice",
+      300210101
+    ],
+    "30021030": [
+      "choice",
+      300210301
+    ],
+    "30021040": [
+      "choice",
+      300210401
+    ],
+    "30021050": [
+      "choice",
+      300210501
+    ],
+    "30021060": [
+      "choice",
+      300210601
+    ],
+    "30021080": [
+      "choice",
+      300210801
+    ],
+    "30021020": [
+      "description",
+      "let A = 5\nlet B = 10\nif (A > B) {\n  console.log(\"A is larger\");\n} else if (A < B) {\n  console.log(\"B is larger\");\n}"
+    ],
+    "30021070": [
+      "description",
+      "let numberOfPeople = 8;\nlet weight = 400;\nif (numberOfPeople <= 10 || weight <= 800) {\n  console.log(\"You can ride the elevator\");\n}"
+    ],
+    "30021090": [
+      "description",
+      "let math = 100;\nlet science = 100;\nif (math == 100) {\n  console.log(\"Math is 100 points\");\n  if (science == 100) {\n    console.log(\"Math and science are 100 points\");\n  }\n}"
+    ]
+  },
+  "30022": {
+    "30022010": [
+      "choice",
+      300220101
+    ],
+    "30022020": [
+      "choice",
+      300220201
+    ],
+    "30022030": [
+      "choice",
+      300220301
+    ],
+    "30022060": [
+      "choice",
+      300220601
+    ],
+    "30022080": [
+      "choice",
+      300220801
+    ],
+    "30022090": [
+      "choice",
+      300220901
+    ],
+    "30022040": [
+      "description",
+      "for (let i = 0; i < 3; i++) {\n  console.log(\"Programming\");\n}"
+    ],
+    "30022050": [
+      "description",
+      "for (let i=0 ; i < 7 ; i++){\n console.log(\"Good morning\");\n}"
+    ],
+    "30022070": [
+      "description",
+      "for (let i = 0; i < 5; i++) {\n    console.log(\"sit-ups\");\n    if (i == 4) {\n        console.log(\"End\");\n    }\n}"
+    ]
+  },
+  "30023": {
+    "30023010": [
+      "choice",
+      300230101
+    ],
+    "30023020": [
+      "choice",
+      300230201
+    ],
+    "30023030": [
+      "choice",
+      300230301
+    ],
+    "30023050": [
+      "choice",
+      300230501
+    ],
+    "30023040": [
+      "description",
+      "function divide5(total) {\n    let num = total / 5;\n    return num;\n}\nconsole.log(divide5(35));"
+    ],
+    "30023060": [
+      "description",
+      "function goodNight() {\n  let greeting = \"Good night!\";\n  return greeting;\n}\nconsole.log(goodNight());"
+    ],
+    "30023070": [
+      "description",
+      "function mul(num1, num2) {\n  let answer = num1 * num2;\n  return answer;\n}\nconsole.log(mul(9, 7));"
+    ]
+  },
+  "30024": {
+    "30024020": [
+      "choice",
+      300240201
+    ],
+    "30024050": [
+      "choice",
+      300240501
+    ],
+    "30024060": [
+      "choice",
+      300240601
+    ],
+    "30024070": [
+      "choice",
+      300240701
+    ],
+    "30024090": [
+      "choice",
+      300240901
+    ],
+    "30024010": [
+      "description",
+      "let A = 5\nlet B = 10\nif (A > B) {\n  console.log(\"A is larger\");\n} else if (A < B) {\n  console.log(\"B is larger\");\n}"
+    ],
+    "30024030": [
+      "description",
+      "let science = 100;\nlet math = 100;\nif (science == 100) {\n  console.log(\"Science is 100 points\");\n  if (math == 100) {\n    console.log(\"Science and Math are 100 points\");\n  }\n}"
+    ],
+    "30024040": [
+      "description",
+      "for (let i=0 ; i < 7 ; i++){\n console.log(\"Good morning\");\n}"
+    ],
+    "30024080": [
+      "description",
+      "function divide3(num) {\n    let result = num / 3;\n    return result;\n}\nconsole.log(divide3(12345));"
+    ],
+    "30024100": [
+      "description",
+      "function mul(num1, num2) {\n    let result = num1 * num2;\n    return result;\n}\nconsole.log(mul(9, 7));"
+    ]
+  },
+  "30025": {
+    "30025010": [
+      "choice",
+      300250101
+    ],
+    "30025030": [
+      "choice",
+      300250301
+    ],
+    "30025020": [
+      "description",
+      "let num = 1;\nfor(let i = 0; i < 5; i++){\n  num = num * 7;\n}\nconsole.log(num);"
+    ],
+    "30025040": [
+      "description",
+      "let num = 0;\nfor (let i = 0; i < 6; i++) {\n  num = num + i;\n}\nconsole.log(num);"
+    ],
+    "30025050": [
+      "description",
+      "let num = 5040;\nfor(let i = 1; i <= 5; i++){\n  num = num / i;\n}\nconsole.log(num);"
+    ]
+  },
+  "30026": {
+    "30026010": [
+      "choice",
+      300260101
+    ],
+    "30026020": [
+      "description",
+      "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nconsole.log(scoreList[5]);"
+    ],
+    "30026030": [
+      "description",
+      "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nlet sum = 0;\nfor(let i = 0; i < 7; i++){\n  sum = sum + scoreList[i];\n}\nconsole.log(sum / 7);"
+    ],
+    "30026040": [
+      "description",
+      "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nconsole.log(scoreList.length);"
+    ],
+    "30026050": [
+      "description",
+      "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nfor (let i = 0; i < scoreList.length; i++) {\n  if (scoreList[i] >= 80) {\n    console.log(\"80 points or higher\");\n  }\n}"
+    ]
+  },
+  "30027": {
+    "30027020": [
+      "choice",
+      300270201
+    ],
+    "30027010": [
+      "description",
+      "let num = 1;\nfor (let i = 0; i < 3; i++) {\n  num = num * 9;\n}\nconsole.log(num);"
+    ],
+    "30027030": [
+      "description",
+      "let num = 5040;\nfor (let i = 1; i <= 5; i++) {\n  num = num / i;\n}\nconsole.log(num);"
+    ],
+    "30027040": [
+      "description",
+      "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nconsole.log(scoreList[4]);"
+    ],
+    "30027050": [
+      "description",
+      "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nconsole.log(scoreList.length);"
+    ],
+    "30027060": [
+      "description",
+      "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nfor (let i = 0; i < scoreList.length; i++) {\n  if (scoreList[i] >= 80) {\n    console.log(\"Pass\");\n  }\n}"
+    ]
+  },
+  "30028": {
+    "30028010": [
+      "choice",
+      300280101
+    ],
+    "30028020": [
+      "choice",
+      300280201
+    ],
+    "30028030": [
+      "choice",
+      300280301
+    ],
+    "30028040": [
+      "description",
+      "let numList = [2, 4, 6, 8];\nfor (let num of numList) {\n  console.log(num);\n}"
+    ],
+    "30028050": [
+      "description",
+      "let wordList = [\"Good morning\", \"Good night\", \"Hello\"];\nfor (let word of wordList) {\n  console.log(word);\n}"
+    ]
+  },
+  "30029": {
+    "30029020": [
+      "choice",
+      300290201
+    ],
+    "30029030": [
+      "choice",
+      300290301
+    ],
+    "30029010": [
+      "description",
+      "let A = 5\nlet B = 10\nif (A > B) {\n  console.log(\"A is bigger\");\n} else if (A < B) {\n  console.log(\"B is bigger\");\n}"
+    ],
+    "30029040": [
+      "description",
+      "let weather = \"sunny\";\nlet shop = \"OPEN\";\n\nif (weather == \"sunny\") {\n  if (shop == \"OPEN\") {\n    console.log(\"Go to the store\");\n  }\n} else {\n  console.log(\"Staying at home\");\n}"
+    ],
+    "30029050": [
+      "description",
+      "let weather = \"rain\";\nlet time = \"morning\";\n\nif (weather == \"rain\") {\n  if (time == \"morning\") {\n    console.log(\"Let's go to the movie theater\");\n  } else if (time == \"noon\") {\n    console.log(\"Let's go to the library\");\n  } else {\n    console.log(\"Let's stay at home\");\n  }\n} else {\n  console.log(\"Let's go for a walk\");\n}"
+    ]
+  },
+  "30030": {
+    "30030010": [
+      "choice",
+      300300101
+    ],
+    "30030040": [
+      "choice",
+      300300401
+    ],
+    "30030050": [
+      "choice",
+      300300501
+    ],
+    "30030020": [
+      "description",
+      "let numList = [2, 4, 6, 8];\nfor (let num of numList) {\n  console.log(num);\n}"
+    ],
+    "30030030": [
+      "description",
+      "let wordList = [\"Good morning\", \"Good night\", \"Hello\"];\nfor (let word of wordList) {\n  console.log(word);\n}"
+    ],
+    "30030060": [
+      "description",
+      "let weather = \"rain\";\nlet time = \"morning\";\n\nif (weather == \"rain\") {\n  if (time == \"morning\") {\n    console.log(\"Let's go to the movie theater\");\n  } else if (time == \"noon\") {\n    console.log(\"Let's go to the library\");\n  } else {\n    console.log(\"Let's stay at home\");\n  }\n} else {\n  console.log(\"Let's go for a walk\");\n}"
+    ]
+  },
+  "30031": {
+    "30031020": [
+      "choice",
+      300310201
+    ],
+    "30031050": [
+      "choice",
+      300310501
+    ],
+    "30031010": [
+      "description",
+      "function calculation3(a, b, c){\n  let result = a * b * c;\n  return result;\n}\nconsole.log(calculation3(2, 3, 4));"
+    ],
+    "30031030": [
+      "description",
+      "function calculation3(a, b, c) {\n  let result = a * b * c;\n  return result;\n}\nlet num1 = calculation3(5, 10, 15);\nconsole.log(num1);"
+    ],
+    "30031040": [
+      "description",
+      "function calculation3(a, b, c) {\n  let result = a * b * c;\n  return result;\n}\nlet num1 = calculation3(5, 10, 15);\nconsole.log(num1);\nlet num2 = calculation3(4, 4, 4);\nconsole.log(num2);"
+    ]
+  },
+  "30032": {
+    "30032010": [
+      "choice",
+      300320101
+    ],
+    "30032020": [
+      "choice",
+      300320201
+    ],
+    "30032040": [
+      "choice",
+      300320401
+    ],
+    "30032030": [
+      "description",
+      "let heightList = [154, 138, 140, 180, 170];\n\nfor (let height of heightList) {\n  if (height >= 150) {\n    console.log(height);\n  }\n}"
+    ],
+    "30032050": [
+      "description",
+      "let height = 148;\nlet age = 14;\n\nif (height >= 140) {\n  if (age >= 12) {\n    console.log(\"You can ride alone\");\n  } else {\n    console.log(\"Please ride with someone who is 18 years or older\");\n  }\n} else {\n  console.log(\"You cannot ride\");\n}"
+    ]
+  },
+  "30033": {
+    "30033010": [
+      "choice",
+      300330101
+    ],
+    "30033040": [
+      "choice",
+      300330401
+    ],
+    "30033050": [
+      "choice",
+      300330501
+    ],
+    "30033070": [
+      "choice",
+      300330701
+    ],
+    "30033020": [
+      "description",
+      "function calc3(a, b, c) {\n  let result = a * b * c;\n  return result;\n}\nlet num1 = calc3(5, 10, 15);\nconsole.log(num1);"
+    ],
+    "30033030": [
+      "description",
+      "function calc3(a, b, c) {\n  let result = a * b * c;\n  return result;\n}\nlet num1 = calc3(5, 10, 15);\nconsole.log(num1);\nlet num2 = calc3(4, 4, 4);\nconsole.log(num2);"
+    ],
+    "30033060": [
+      "description",
+      "let heightList = [154, 138, 140, 180, 170];\n\nfor (let height of heightList) {\n  if (height >= 150) {\n    console.log(height);\n  }\n}"
+    ]
+  },
+  "30034": {
+    "30034020": [
+      "choice",
+      300340201
+    ],
+    "30034030": [
+      "choice",
+      300340301
+    ],
+    "30034040": [
+      "choice",
+      300340401
+    ],
+    "30034010": [
+      "description",
+      "<p>Menu</p>\n<ul>\n    <li>Hamburger</li>\n    <li>Pizza</li>\n    <li>Sandwich</li>\n</ul>"
+    ],
+    "30034050": [
+      "description",
+      "<input type=\"button\" value=\"Submit\">"
+    ]
+  },
+  "30035": {
+    "30035010": [
+      "choice",
+      300350101
+    ],
+    "30035020": [
+      "choice",
+      300350201
+    ],
+    "30035030": [
+      "choice",
+      300350301
+    ],
+    "30035040": [
+      "choice",
+      300350401
+    ],
+    "30035050": [
+      "choice",
+      300350501
+    ]
+  },
+  "30036": {
+    "30036020": [
+      "choice",
+      300360201
+    ],
+    "30036030": [
+      "choice",
+      300360301
+    ],
+    "30036050": [
+      "choice",
+      300360501
+    ],
+    "30036060": [
+      "choice",
+      300360601
+    ],
+    "30036070": [
+      "choice",
+      300360701
+    ],
+    "30036080": [
+      "choice",
+      300360801
+    ],
+    "30036010": [
+      "description",
+      "<p>Menu</p>\n<ul>\n    <li>Hamburger</li>\n    <li>Pizza</li>\n    <li>Sandwich</li>\n</ul>"
+    ],
+    "30036040": [
+      "description",
+      "<input type=\"button\" value=\"Submit\">"
+    ]
+  },
+  "30037": {
+    "30037020": [
+      "choice",
+      300370201
+    ],
+    "30037030": [
+      "choice",
+      300370301
+    ],
+    "30037010": [
+      "description",
+      "let color = \"green\";\n\nif (color == \"red\") {\n  console.log(\"Red\");\n} else if (color == \"blue\") {\n  console.log(\"Blue\");\n} else if (color == \"green\") {\n  console.log(\"Green\");\n}"
+    ],
+    "30037040": [
+      "description",
+      "let letter = \"B\";\n\nswitch (letter) {\n  case \"A\":\n    console.log(\"Well done!\");\n    break;\n  case \"B\":\n    console.log(\"Keep up the good work\");\n    break;\n  case \"C\":\n    console.log(\"Let's try a little harder\");\n    break;\n}"
+    ],
+    "30037050": [
+      "description",
+      "let letter = \"D\";\n\nswitch (letter) {\n  case \"A\":\n    console.log(\"Well done!\");\n    break;\n  case \"B\":\n    console.log(\"Keep up the good work\");\n    break;\n  case \"C\":\n    console.log(\"Let's try a little harder\");\n    break;\n  default:\n    console.log(\"The notation is incorrect\");\n    break;\n}"
+    ]
+  },
+  "30038": {
+    "30038010": [
+      "choice",
+      300380101
+    ],
+    "30038020": [
+      "choice",
+      300380201
+    ],
+    "30038030": [
+      "description",
+      "let dayCount = 14;\n\nif (dayCount % 7 == 0) {\n  console.log(\"Let's eat a hamburger!\");\n}"
+    ],
+    "30038040": [
+      "description",
+      "let dayCount = 11;\n\nswitch (dayCount % 7) {\n  case 0:\n    console.log(\"Let's eat a hamburger!\");\n    break;\n  case 4:\n    console.log(\"Let's eat steak!\");\n    break;\n}"
+    ],
+    "30038050": [
+      "description",
+      "let number = 20;\n\nswitch (number % 3) {\n  case 0:\n    console.log(\"Group A\");\n    break;\n  case 1:\n    console.log(\"Group B\");\n    break;\n  case 2:\n    console.log(\"Group C\");\n    break;\n}"
+    ]
+  },
+  "30039": {
+    "30039010": [
+      "choice",
+      300390101
+    ],
+    "30039020": [
+      "choice",
+      300390201
+    ],
+    "30039040": [
+      "choice",
+      300390401
+    ],
+    "30039030": [
+      "description",
+      "let letter = \"B\";\n\nswitch (letter) {\n  case \"A\":\n    console.log(\"Well done!\");\n    break;\n  case \"B\":\n    console.log(\"Keep up the good work\");\n    break;\n  case \"C\":\n    console.log(\"Let's try a little harder\");\n    break;\n}"
+    ],
+    "30039050": [
+      "description",
+      "let dayCount = 14;\n\nif (dayCount % 7 == 0) {\n  console.log(\"Let's eat a hamburger!\");\n}"
+    ],
+    "30039060": [
+      "description",
+      "let number = 20;\n\nswitch (number % 3) {\n  case 0:\n    console.log(\"Group A\");\n    break;\n  case 1:\n    console.log(\"Group B\");\n    break;\n  case 2:\n    console.log(\"Group C\");\n    break;\n}"
+    ]
+  },
+  "30040": {
+    "30040010": [
+      "choice",
+      300400101
+    ],
+    "30040020": [
+      "choice",
+      300400201
+    ],
+    "30040040": [
+      "choice",
+      300400401
+    ],
+    "30040030": [
+      "description",
+      "let num;\nnum = 3;\nnum = 5;\nconsole.log(num);"
+    ],
+    "30040050": [
+      "description",
+      "const answer1 = 1023;\nconst answer2 = 1024;\n\nif (answer1 != answer2) {\n  console.log(\"Let's review once more!\");\n}"
+    ]
+  },
+  "30041": {
+    "30041020": [
+      "choice",
+      300410201
+    ],
+    "30041030": [
+      "choice",
+      300410301
+    ],
+    "30041010": [
+      "description",
+      "for (let i = 0; i < 3; i++) {\n  console.log(\"Programming\");\n}"
+    ],
+    "30041040": [
+      "description",
+      "let money = 1000;\nconst snacks = 230;\nwhile (money > snacks) {\n  money = money - snacks;\n  console.log(money);\n}"
+    ],
+    "30041050": [
+      "description",
+      "let money = 600;\nlet month = 0;\nwhile (money < 4000) {\n  month ++;\n  money += 800;\n}\nconsole.log(\"Save for \" + month + \" months\");"
+    ]
+  },
+  "30042": {
+    "30042010": [
+      "choice",
+      300420101
+    ],
+    "30042030": [
+      "choice",
+      300420301
+    ],
+    "30042040": [
+      "choice",
+      300420401
+    ],
+    "30042020": [
+      "description",
+      "let num;\nnum = 3;\nnum = 5;\nconsole.log(num);"
+    ],
+    "30042050": [
+      "description",
+      "let money = 1000;\nconst snacks = 230;\nwhile (money > snacks) {\n  money = money - snacks;\n  console.log(money);\n}"
+    ],
+    "30042060": [
+      "description",
+      "let money = 600;\nlet month = 0;\nwhile (money < 4000) {\n  month ++;\n  money += 800;\n}\nconsole.log(\"Save for \" + month + \" months\");"
+    ]
+  },
+  "30043": {
+    "30043010": [
+      "description",
+      "span {\n  color: rgb(255, 100, 0);\n}"
+    ],
+    "30043020": [
+      "description",
+      "span {\n  color: #a260bf;\n}"
+    ],
+    "30043030": [
+      "description",
+      "h2:hover {\n  opacity: 0.5;\n}\n.cody:hover  {\n  opacity: 0.3;\n}"
+    ],
+    "30043040": [
+      "choice",
+      300430401
+    ],
+    "30043050": [
+      "choice",
+      300430501
+    ],
+    "3004310": [
+      "description",
+      "span {\ncolor: green;\n}"
+    ],
+    "3004320": [
+      "choice",
+      30043201
+    ],
+    "3004330": [
+      "choice",
+      30043301
+    ],
+    "3004340": [
+      "choice",
+      30043401
+    ],
+    "3004350": [
+      "choice",
+      30043501
+    ],
+    "300430102": [
+      "description",
+      "span {\n  color: orange;\n}"
+    ],
+    "300430104": [
+      "description",
+      "span {\n  color: rgb(255, 0, 0);\n}"
+    ],
+    "300430105": [
+      "description",
+      "span {\n  color: rgb(150, 0, 0);\n}"
+    ],
+    "300430106": [
+      "description",
+      "span {\n  color: rgb(255, 255, 0);\n}"
+    ],
+    "300430107": [
+      "description",
+      "span {\n  color: rgb(255, 100, 0);\n}"
+    ],
+    "300430201": [
+      "description",
+      "span {\n  color: #ff8c00;\n}"
+    ],
+    "300430202": [
+      "description",
+      "span {\n  color: #a260bf;\n}"
+    ],
+    "300430302": [
+      "description",
+      ".cody:hover  {\n  opacity: 0.3;\n}"
+    ],
+    "300430303": [
+      "description",
+      ".cody:hover  {\n  opacity: 0;\n}"
+    ],
+    "300430304": [
+      "description",
+      "h2:hover {\n  opacity: 0.5;\n}\n.cody:hover  {\n  opacity: 0.3;\n}"
+    ]
+  },
+  "30044": {
+    "30044010": [
+      "description",
+      "<header>\n  <h1>CAFE MENU</h1>\n  <ul>\n    <li>About the Cafe</li>\n    <li>Menu</li>\n  </ul>\n</header>"
+    ],
+    "30044020": [
+      "description",
+      "header {\nbackground-color: rgb(255, 255, 180);\n}"
+    ],
+    "30044040": [
+      "description",
+      "<header>\n<h1>CAFE MENU</h1>\n<ul>\n<li>About the Cafe</li>\n<li>Menu</li>\n</ul>\n</header>\n\n<div class=\"main\">\n<h1>Menu List</h1>\n<ul>\n<li>Donut<br><img src=\"donuts.png\" alt=\"Donut image\"></li>\n<li>Cafe latte<br><img src=\"cafe_latte.png\" alt=\"Cafe latte image\"></li>\n</ul>\n</div>\n\n<footer>\n<ul>\n<li>Access</li>\n<li>Contact</li>\n</ul>\n</footer>"
+    ],
+    "30044050": [
+      "description",
+      "header {\n  background-color: rgb(255, 255, 180);\n}\nfooter {\n  background-color: #1e90ff;\n  color: #ffffff;\n}"
+    ],
+    "30044030": [
+      "description",
+      "<header>\n  <h1>CAFE MENU</h1>\n  <ul>\n    <li>About the Cafe</li>\n    <li>Menu</li>\n  </ul>\n</header>\n\n<div  class=\"main\">\n  <h1>Menu List</h1>\n  <ul>\n    <li>Donut<br><img src=\"donuts.png\" alt=\"Donut image\"></li>\n    <li>Cafe latte<br><img src=\"cafe_latte.png\" alt=\"Cafe latte image\"></li>\n  </ul>\n</div>"
+    ],
+    "3004410": [
+      "choice",
+      30044101
+    ],
+    "3004420": [
+      "choice",
+      30044201
+    ],
+    "3004430": [
+      "description",
+      "<div class=\"mountains\">\n  <h1>World Mountains</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
+    ],
+    "3004440": [
+      "choice",
+      30044401
+    ],
+    "3004450": [
+      "choice",
+      30044501
+    ],
+    "300440101": [
+      "description",
+      "<h1>CAFE MENU</h1>\n<ul>\n  <li>About the Cafe</li>\n  <li>Menu</li>\n</ul>"
+    ],
+    "300440102": [
+      "description",
+      "<header>\n  <h1>CAFE MENU</h1>\n  <ul>\n    <li>About the Cafe</li>\n    <li>Menu</li>\n  </ul>\n</header>"
+    ],
+    "300440201": [
+      "description",
+      "header {\nbackground-color: rgb(255, 255, 180);\n}"
+    ],
+    "300440301": [
+      "description",
+      "<header>\n<h1>CAFE MENU</h1>\n<ul>\n<li>About the Cafe</li>\n<li>Menu</li>\n</ul>\n</header>\n\n<div>\n<h1>Menu List</h1>\n</div>"
+    ],
+    "300440302": [
+      "description",
+      "<header>\n<h1>CAFE MENU</h1>\n<ul>\n<li>About the Cafe</li>\n<li>Menu</li>\n</ul>\n</header>\n\n<div class=\"main\">\n<h1>Menu List</h1>\n</div>"
+    ],
+    "300440303": [
+      "description",
+      "<header>\n  <h1>CAFE MENU</h1>\n  <ul>\n    <li>About the Cafe</li>\n    <li>Menu</li>\n  </ul>\n</header>\n\n<div class=\"main\">\n  <h1>Menu List</h1>\n  <ul>\n    <li>Donuts<img src=\"donuts.png\"></li>\n  </ul>\n</div>"
+    ],
+    "300440304": [
+      "description",
+      "<header>\n<h1>CAFE MENU</h1>\n<ul>\n<li>About the Cafe</li>\n<li>Menu</li>\n</ul>\n</header>\n\n<div class=\"main\">\n<h1>Menu List</h1>\n<ul>\n<li>Donuts<br><img src=\"donuts.png\"></li>\n</ul>\n</div>"
+    ],
+    "300440305": [
+      "description",
+      "<header>\n  <h1>CAFE MENU</h1>\n  <ul>\n    <li>About the Cafe</li>\n    <li>Menu</li>\n  </ul>\n</header>\n\n<div  class=\"main\">\n  <h1>Menu List</h1>\n  <ul>\n    <li>Donut<br><img src=\"donut.png\" alt=\"Donut image\"></li>\n  </ul>\n</div>"
+    ],
+    "300440306": [
+      "description",
+      "<header>\n  <h1>CAFE MENU</h1>\n  <ul>\n    <li>About the Cafe</li>\n    <li>Menu</li>\n  </ul>\n</header>\n\n<div  class=\"main\">\n  <h1>Menu List</h1>\n  <ul>\n    <li>Donut<br><img src=\"donuts.png\" alt=\"Donut image\"></li>\n    <li>Cafe latte<br><img src=\"cafe_latte.png\" alt=\"Cafe latte image\"></li>\n  </ul>\n</div>"
+    ],
+    "300440401": [
+      "description",
+      "<header>\n<h1>CAFE MENU</h1>\n<ul>\n<li>About the Cafe</li>\n<li>Menu</li>\n</ul>\n</header>\n\n<div class=\"main\">\n<h1>Menu List</h1>\n<ul>\n<li>Donut<br><img src=\"donuts.png\" alt=\"Donut image\"></li>\n<li>Cafe latte<br><img src=\"cafe_latte.png\" alt=\"Cafe latte image\"></li>\n</ul>\n</div>\n\n<footer>\n<ul>\n<li>Access</li>\n<li>Contact</li>\n</ul>\n</footer>"
+    ],
+    "300440501": [
+      "description",
+      "header {\n  background-color: rgb(255, 255, 180);\n}\nfooter {\n  background-color: #1e90ff;\n}"
+    ],
+    "300440502": [
+      "description",
+      "header {\n  background-color: rgb(255, 255, 180);\n}\nfooter {\n  background-color: #1e90ff;\n  color: #ffffff;\n}"
+    ]
+  },
+  "30045": {
+    "30045010": [
+      "description",
+      "<header>\n  <h3>Delicious Pasta Restaurant</h3>\n</header>\n<div>\n  <ul>\n    <li>Peperoncino</li>\n    <li>Carbonara</li>\n  </ul>\n</div>\n<footer>\n  <p>Contact Us</p>\n</footer>"
+    ],
+    "30045020": [
+      "choice",
+      300450201
+    ],
+    "30045030": [
+      "choice",
+      300450301
+    ],
+    "30045040": [
+      "choice",
+      300450401
+    ],
+    "30045060": [
+      "choice",
+      300450601
+    ],
+    "30045070": [
+      "choice",
+      300450701
+    ],
+    "30045050": [
+      "description",
+      "<div class=\"mountains\">\n  <h1>Mountains of the World</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
+    ],
+    "3004510": [
+      "choice",
+      30045101
+    ],
+    "3004520": [
+      "choice",
+      30045201
+    ],
+    "3004530": [
+      "choice",
+      30045301
+    ],
+    "3004540": [
+      "choice",
+      30045401
+    ],
+    "3004550": [
+      "description",
+      "<div class=\"mountains\">\n  <h1>Mountains of the World</h1>\n  <ul>\n    <li>Mount Everest</li>\n    <li>Mount McKinley</li>\n    <li>Mount Kilimanjaro</li>\n  </ul>\n</div>"
+    ],
+    "3004560": [
+      "choice",
+      30045601
+    ],
+    "3004570": [
+      "choice",
+      30045701
+    ],
+    "300450101": [
+      "description",
+      "h1 {\n  color: rgb(0, 0, 255);\n}"
+    ],
+    "300450102": [
+      "description",
+      "h1 {\n  color: #0000ff;\n}"
+    ],
+    "300450103": [
+      "description",
+      ".cody:hover  {\n  opacity: 0.5;\n}"
+    ],
+    "300450104": [
+      "description",
+      "<header>\n  <h3>Delicious Pasta Restaurant</h3>\n</header>\n<div>\n  <ul>\n    <li>Peperoncino</li>\n    <li>Carbonara</li>\n  </ul>\n</div>\n<footer>\n  <p>Contact Us</p>\n</footer>"
+    ]
+  },
+  "30046": {
+    "30046010": [
+      "description",
+      "const numList = [128, 254, 458, 547, 125, 305, 581, 12, 783, 429];\n\nfor (const num of numList) {\nif (num % 7 == 0) {\nconsole.log(num);\n}\n}"
+    ],
+    "30046030": [
+      "description",
+      "function checkWinningNum(numList) {\n  for (const num of numList) {\n    if (num % 7 == 0) {\n      console.log(num);\n    }\n  }\n}\n\nconst myNumList = [128, 254, 458, 547, 125, 305, 581, 12, 783, 429];\ncheckWinningNum(myNumList);"
+    ],
+    "30046050": [
+      "choice",
+      300460501
+    ],
+    "30046020": [
+      "description",
+      "let count = 0;\nfor (let i = 0; i <= 999; i++) {\nif (i % 7 == 0) {\ncount++;\n}\n}\nconsole.log(count);"
+    ],
+    "30046040": [
+      "description",
+      "for (let i = 1; i < 5; i++) {\n  if (i % 3 == 0) {\n    console.log(i);\n  }\n}"
+    ],
+    "3004610": [
+      "choice",
+      30046101
+    ],
+    "3004620": [
+      "description",
+      "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
+    ],
+    "3004630": [
+      "choice",
+      30046301
+    ],
+    "3004640": [
+      "description",
+      "for (let i = 1; i < 5; i++) {\n  if (i % 3 == 0) {\n    console.log(i);\n  }\n}"
+    ],
+    "3004650": [
+      "choice",
+      30046501
+    ],
+    "300460102": [
+      "description",
+      "const numList = [128, 254, 458, 547, 125, 305, 581, 12, 783, 429];\n\nfor (const num of numList) {\nif (num % 7 == 0) {\nconsole.log(num);\n}\n}"
+    ],
+    "300460201": [
+      "description",
+      "let count = 0;\nfor (let i = 0; i <= 999; i++) {\nif (i % 7 == 0) {\ncount++;\n}\n}\nconsole.log(count);"
+    ],
+    "300460301": [
+      "description",
+      "function checkWinningNum(numList) {\n  for (const num of numList) {\n    if (num % 7 == 0) {\n      console.log(num);\n    }\n  }\n}"
+    ],
+    "300460302": [
+      "description",
+      "function checkWinningNum(numList) {\n  for (const num of numList) {\n    if (num % 7 == 0) {\n      console.log(num);\n    }\n  }\n}\n\nconst myNumList = [128, 254, 458, 547, 125, 305, 581, 12, 783, 429];\ncheckWinningNum(myNumList);"
+    ]
+  },
+  "30047": {
+    "30047030": [
+      "description",
+      "let seat = \"sold out\";\nif (!(seat == \"available\")) {\n  console.log(\"It's sold out\");\n}"
+    ],
+    "30047050": [
+      "choice",
+      300470501
+    ],
+    "30047010": [
+      "description",
+      "const target = 1;\n\nswitch (target){\n  case 4:\n  case 8:\n    console.log(\"Video game Get\");\n    break;\n  case 1:\n  case 7:\n    console.log(\"Candy Assortment Get\");\n    break;\n  default:\n    console.log(\"Sticker Get\");\n    break;\n}"
+    ],
+    "30047020": [
+      "description",
+      "for (let num = 1; num <= 30; num++) {\n  switch (num % 4) {\n    case 0:\n      console.log(\"Student \" + num + \" is in Group D\");\n      break;\n    case 1:\n      console.log(\"Student \" + num + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + num + \" is in Group B\");\n      break;\n    case 3:\n      console.log(\"Student \" + num + \" is in Group C\");\n      break;\n  }\n}"
+    ],
+    "30047040": [
+      "description",
+      "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
+    ],
+    "3004710": [
+      "description",
+      "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+    ],
+    "3004720": [
+      "description",
+      "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+    ],
+    "3004730": [
+      "choice",
+      30047301
+    ],
+    "3004740": [
+      "description",
+      "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
+    ],
+    "3004750": [
+      "choice",
+      30047501
+    ],
+    "300470102": [
+      "description",
+      "const target = 1;\n\nswitch (target){\n  case 4:\n    console.log(\"Video game Get\");\n    break;\n  case 8:\n    console.log(\"Video game Get\");\n    break;\n  case 1:\n    console.log(\"Candy Assortment Get\");\n    break;\n  case 7:\n    console.log(\"Candy Assortment Get\");\n    break;\n  default:\n    console.log(\"Sticker Get\");\n    break;\n}"
+    ],
+    "300470103": [
+      "description",
+      "const target = 1;\n\nswitch (target){\n  case 4:\n  case 8:\n    console.log(\"Video game Get\");\n    break;\n  case 1:\n  case 7:\n    console.log(\"Candy Assortment Get\");\n    break;\n  default:\n    console.log(\"Sticker Get\");\n    break;\n}"
+    ],
+    "300470201": [
+      "description",
+      "const num = 2;\n\nswitch (num) {\n  case 1:\n    console.log(\"Student \" + num + \" is in Group A\");\n    break;\n  case 2:\n    console.log(\"Student \" + num + \" is in Group B\");\n    break;\n  case 3:\n    console.log(\"Student \" + num + \" is in Group C\");\n    break;\n  case 4:\n    console.log(\"Student \" + num + \" is in Group D\");\n    break;\n}"
+    ],
+    "300470202": [
+      "description",
+      "for (let num = 1; num <= 30; num++) {\n  switch (num % 4) {\n    case 0:\n      console.log(\"Student \" + num + \" is in Group D\");\n      break;\n    case 1:\n      console.log(\"Student \" + num + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + num + \" is in Group B\");\n      break;\n    case 3:\n      console.log(\"Student \" + num + \" is in Group C\");\n      break;\n  }\n}"
+    ],
+    "300470302": [
+      "description",
+      "let seat = \"sold out\";\nif (!(seat == \"available\")) {\n  console.log(\"It's sold out\");\n}"
+    ]
+  },
+  "30048": {
+    "30048010": [
+      "description",
+      "let seat = \"sold out\";\nif (!(seat == \"available\")) {\n  console.log(\"It's sold out\");\n}"
+    ],
+    "30048030": [
+      "choice",
+      300480301
+    ],
+    "30048040": [
+      "choice",
+      300480401
+    ],
+    "30048070": [
+      "choice",
+      300480701
+    ],
+    "30048020": [
+      "description",
+      "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
+    ],
+    "30048050": [
+      "description",
+      "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+    ],
+    "30048060": [
+      "description",
+      "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
+    ],
+    "3004810": [
+      "choice",
+      30048101
+    ],
+    "3004820": [
+      "description",
+      "const numList = [2, 4, 6, 8];\nfor (const num of numList) {\n  console.log(num);\n}"
+    ],
+    "3004830": [
+      "choice",
+      30048301
+    ],
+    "3004840": [
+      "choice",
+      30048401
+    ],
+    "3004850": [
+      "description",
+      "const weather = \"sunny\";\n\nswitch (weather) {\n  case \"sunny\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"cloudy\":\n    console.log(\"Let's go shopping\");\n    break;\n  case \"rainy\":\n    console.log(\"Let's stay home\");\n    break;\n}"
+    ],
+    "3004860": [
+      "description",
+      "for (let i = 1; i <= 10; i++) {\n  switch (i % 3) {\n    case 0:\n      console.log(\"Student \" + i + \" is in Group C\");\n      break;\n    case 1:\n      console.log(\"Student \" + i + \" is in Group A\");\n      break;\n    case 2:\n      console.log(\"Student \" + i + \" is in Group B\");\n      break;\n  }\n}"
+    ],
+    "3004870": [
+      "choice",
+      30048701
+    ],
+    "300480102": [
+      "description",
+      "const numList = [128, 254, 458, 547, 125, 305, 581, 12, 783, 429];\n\nfor (const num of numList) {\nif (num % 7 == 0) {\nconsole.log(num);\n}\n}"
+    ],
+    "300480103": [
+      "description",
+      "let count = 0;\nfor (let i = 0; i <= 999; i++) {\n  if (i % 7 == 0) {\n    count++;\n  }\n}\nconsole.log(count);"
+    ],
+    "300480104": [
+      "description",
+      "function checkWinningNum(numList) {\n  for (const num of numList) {\n    if (num % 7 == 0) {\n      console.log(num);\n    }\n  }\n}\n\nconst myNumList = [128, 254, 458, 547, 125, 305, 581, 12, 783, 429];\ncheckWinningNum(myNumList);"
+    ],
+    "300480105": [
+      "description",
+      "const target = 1;\n\nswitch (target){\ncase 4:\ncase 8:\nconsole.log(\"Video game Get\");\nbreak;\ncase 1:\ncase 7:\nconsole.log(\"Candy Assortment Get\");\nbreak;\ndefault:\nconsole.log(\"Sticker Get\");\nbreak;\n}"
+    ],
+    "300480106": [
+      "description",
+      "let seat = \"sold out\";\nif (!(seat == \"available\")) {\n  console.log(\"It's sold out\");\n}"
+    ]
+  },
+  "30049": {
+    "30049020": [
+      "description",
+      "let money = 20000;\nlet year = 0;\nwhile (money < 50000) {\n  year++;\n  if (year % 2 == 0) {\n    money = money * 1.2;\n  }\n  console.log(money);\n}\nconsole.log(\"It will exceed 50000 codycoins in \" + year + \" years\");"
+    ],
+    "30049040": [
+      "choice",
+      300490401
+    ],
+    "30049010": [
+      "description",
+      "let distance = 0;\nwhile (distance < 100) {\n  distance = distance + 6;\n  console.log(\"Walked a total of \" + distance + \"km\");\n}"
+    ],
+    "30049030": [
+      "description",
+      "let year = 2026;\nlet tournamentCount = 0;\n\nwhile (year <= 2100) {\n  if (year == 2050) {\n    year = year + 4;\n    continue;\n  }\n  tournamentCount++;\n  year = year + 4;\n}\nconsole.log(\"There will be \" + tournamentCount + \" World Cup tournaments by the year 2100\");"
+    ],
+    "30049050": [
+      "description",
+      "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
+    ],
+    "3004910": [
+      "description",
+      "let num = 0;\nlet count = 0;\n\nwhile (num < 100) {\n  num += 7;\n  count++;\n}\nconsole.log(count);"
+    ],
+    "3004920": [
+      "choice",
+      30049201
+    ],
+    "3004930": [
+      "description",
+      "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
+    ],
+    "3004940": [
+      "choice",
+      30049401
+    ],
+    "3004950": [
+      "description",
+      "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
+    ],
+    "300490101": [
+      "description",
+      "let distance = 0;"
+    ],
+    "300490102": [
+      "description",
+      "let distance = 0;\nwhile (distance < 100) {\n  distance = distance + 6;\n}"
+    ],
+    "300490103": [
+      "description",
+      "let distance = 0;\nwhile (distance < 100) {\n  distance = distance + 6;\n  console.log(\"Walked a total of \" + distance + \"km\");\n}"
+    ],
+    "300490202": [
+      "description",
+      "let money = 20000;\nlet year = 0;\nwhile (money < 50000) {\n  year++;\n  if (year % 2 == 0) {\n    money = money * 1.2;\n  }\n  console.log(money);\n}\nconsole.log(\"It will exceed 50000 codycoins in \" + year + \" years\");"
+    ],
+    "300490302": [
+      "description",
+      "let year = 2026;\nlet tournamentCount = 0;\n\nwhile (year <= 2100) {\n  tournamentCount++;\n  year = year + 4;\n}\nconsole.log(\"There will be \" + tournamentCount + \" World Cup tournaments by the year 2100\");"
+    ],
+    "300490303": [
+      "description",
+      "let year = 2026;\nlet tournamentCount = 0;\n\nwhile (year <= 2100) {\n  if (year == 2050) {\n    year = year + 4;\n    continue;\n  }\n  tournamentCount++;\n  year = year + 4;\n}\nconsole.log(\"There will be \" + tournamentCount + \" World Cup tournaments by the year 2100\");"
+    ]
+  },
+  "30050": {
+    "30050010": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\nconst stepCount = distanceList[5] / 0.7;\nconsole.log(stepCount);"
+    ],
+    "30050020": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\n\nfor (const distance of distanceList){\n  const stepCount = distance / 0.7\n  console.log(stepCount);\n}"
+    ],
+    "30050040": [
+      "choice",
+      300500401
+    ],
+    "30050030": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\nlet sum = 0;\n\nfor (const distance of distanceList){\n    sum = sum + distance;\n}\nconsole.log( sum / distanceList.length );"
+    ],
+    "30050050": [
+      "description",
+      "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
+    ],
+    "3005010": [
+      "choice",
+      30050101
+    ],
+    "3005020": [
+      "choice",
+      30050201
+    ],
+    "3005030": [
+      "description",
+      "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\n\nfor (const score of scoreList) {\n  sum = sum + score;\n}\nconsole.log(sum);"
+    ],
+    "3005040": [
+      "choice",
+      30050401
+    ],
+    "3005050": [
+      "description",
+      "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
+    ],
+    "300500101": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\nconst stepCount = distanceList[0] / 0.7;\nconsole.log(stepCount);"
+    ],
+    "300500102": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\nconst stepCount = distanceList[5] / 0.7;\nconsole.log(stepCount);"
+    ],
+    "300500201": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\n\nfor (const distance of distanceList){\n  const stepCount = distance / 0.7\n  console.log(stepCount);\n}"
+    ],
+    "300500301": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\nlet sum = 0;\n\nfor (const distance of distanceList){\nsum = sum + distance;\n}\nconsole.log(sum);"
+    ],
+    "300500302": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\nlet sum = 0;\n\nfor (const distance of distanceList){\n    sum = sum + distance;\n}\nconsole.log( sum / distanceList.length );"
+    ]
+  },
+  "30051": {
+    "30051020": [
+      "choice",
+      300510201
+    ],
+    "30051010": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\n\nfor (const distance of distanceList){\n  const stepCount = distance / 0.7\n  console.log(stepCount);\n}"
+    ],
+    "30051030": [
+      "description",
+      "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
+    ],
+    "30051040": [
+      "description",
+      "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\n\nfor (const score of scoreList) {\n  sum = sum + score;\n}\nconsole.log(sum);"
+    ],
+    "30051050": [
+      "description",
+      "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
+    ],
+    "3005110": [
+      "description",
+      "let year = 2024;\n\nwhile (year <= 2200) {\n  if (year % 4 == 0) {\n    console.log(year + \" is an Olympic year\");\n  }\n  year += 1;\n}"
+    ],
+    "3005120": [
+      "choice",
+      30051201
+    ],
+    "3005130": [
+      "description",
+      "let a = 0;\nlet b = 0;\n\nwhile (a <= 10) {\n  if (a == 5) {\n    a = a + 1;\n    continue;\n  }\n  b = b + 1;\n  a = a + 1;\n}\nconsole.log(\"a: \"+ a +\" times\");\nconsole.log(\"b: \"+ b +\" times\");"
+    ],
+    "3005140": [
+      "choice",
+      30051401
+    ],
+    "3005150": [
+      "description",
+      "const scoreList = [40, 55, 67, 52, 120];\nlet sum = 0;\nfor (const score of scoreList) {\n  sum += score;\n}\nconsole.log(sum / scoreList.length);"
+    ],
+    "300510101": [
+      "description",
+      "let distance = 0;\nwhile (distance < 100) {\n  distance = distance + 6;\n  console.log(\"Walked a total of \" + distance + \"km\");\n}"
+    ],
+    "300510102": [
+      "description",
+      "let money = 20000;\nlet year = 0;\nwhile (money < 50000) {\n  year++;\n  if (year % 2 == 0) {\n    money = money * 1.2;\n  }\n  console.log(money);\n}\nconsole.log(\"It will exceed 50000 codycoins in \" + year + \" years\");"
+    ],
+    "300510105": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\nconst stepCount = distanceList[5] / 0.7;\nconsole.log(stepCount);"
+    ],
+    "300510106": [
+      "description",
+      "const distanceList = [4500, 5600, 2400, 3800, 4200, 6700, 3400];\n\nfor (const distance of distanceList){\n  const stepCount = distance / 0.7\n  console.log(stepCount);\n}"
+    ]
+  },
+  "30052": {
+    "30052010": [
+      "description",
+      "const wordList = [\"ball\", \"ball\", \"ball\", \"ball\", \"ball\", \"ball\", \"ball\"];\n\nconsole.log(wordList.includes(\"bell\"));"
+    ],
+    "30052020": [
+      "description",
+      "const wordList = [\"pan\", \"pan\", \"pan\", \"pan\", \"pan\", \"pan\", \"pan\", \"pan\"];\n\nconsole.log(wordList.indexOf(\"pen\"));"
+    ],
+    "30052030": [
+      "description",
+      "const nameList = [\"Mia\", \"Noah\", \"Liam\", \"David\", \"Grace\"];\n\nnameList.sort();\nconsole.log(nameList);"
+    ],
+    "30052040": [
+      "description",
+      "const rankingList = [\"Mason\", \"Isabella\", \"William\", \"Charlotte\", \"Rick\"];\n\nrankingList.reverse();\nconsole.log(rankingList);"
+    ],
+    "30052050": [
+      "description",
+      "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
+    ],
+    "30052060": [
+      "description",
+      "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
+    ],
+    "3005210": [
+      "choice",
+      30052101
+    ],
+    "3005220": [
+      "choice",
+      30052201
+    ],
+    "3005230": [
+      "choice",
+      30052301
+    ],
+    "3005240": [
+      "choice",
+      30052401
+    ],
+    "3005250": [
+      "description",
+      "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
+    ],
+    "3005260": [
+      "description",
+      "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
+    ],
+    "300520101": [
+      "description",
+      "const wordList = [\"dog\", \"dog\", \"dog\", \"dog\", \"dog\", \"dag\", \"dog\", \"dog\"];\n\nconsole.log(wordList.includes(\"dag\"));"
+    ],
+    "300520102": [
+      "description",
+      "const wordList = [\"ball\", \"ball\", \"ball\", \"ball\", \"ball\", \"ball\", \"ball\"];\n\nconsole.log(wordList.includes(\"bell\"));"
+    ],
+    "300520202": [
+      "description",
+      "const wordList = [\"sun\", \"son\", \"son\", \"son\", \"son\", \"son\", \"son\", \"son\"];\n\nconsole.log(wordList.indexOf(\"sun\"));"
+    ],
+    "300520203": [
+      "description",
+      "const wordList = [\"pan\", \"pan\", \"pan\", \"pan\", \"pan\", \"pan\", \"pan\", \"pan\"];\n\nconsole.log(wordList.indexOf(\"pen\"));"
+    ],
+    "300520302": [
+      "description",
+      "const nameList = [\"Alex\", \"Emma\", \"Oliver\", \"Sophia\"];\n\nnameList.sort();\nconsole.log(nameList);"
+    ],
+    "300520303": [
+      "description",
+      "const nameList = [\"Mia\", \"Noah\", \"Liam\", \"David\", \"Grace\"];\n\nnameList.sort();\nconsole.log(nameList);"
+    ],
+    "300520402": [
+      "description",
+      "const rankingList = [\"James\", \"Luna\", \"Ethan\", \"Ava\", \"Rick\"];\n\nrankingList.reverse();\nconsole.log(rankingList);"
+    ],
+    "300520403": [
+      "description",
+      "const rankingList = [\"Mason\", \"Isabella\", \"William\", \"Charlotte\", \"Rick\"];\n\nrankingList.reverse();\nconsole.log(rankingList);"
+    ]
+  },
+  "30053": {
+    "30053010": [
+      "description",
+      "const sandwichIngredients = [\"bread\", \"lettuce\", \"tomato\", \"cheese\"];\n\nsandwichIngredients.push(\"mayo\", \"bacon\");\nconsole.log(\"Sandwich Ingredients\");\nconsole.log(sandwichIngredients);"
+    ],
+    "30053020": [
+      "description",
+      "const sandwichIngredients = [\"bread\", \"lettuce\", \"tomato\", \"cheese\", \"mayo\", \"bacon\" , \"shrimp\"];\n\nsandwichIngredients.pop();\nconsole.log(\"Sandwich Ingredients\");\nconsole.log(sandwichIngredients);"
+    ],
+    "30053030": [
+      "description",
+      "const burgerIngredients = [\"cucumber\", \"sauce\", \"shrimp\", \"mayo\"];\n\nburgerIngredients.shift();\nconsole.log(\"Cody's burger ingredients\");\nconsole.log(burgerIngredients);"
+    ],
+    "30053040": [
+      "description",
+      "const rankingList = [\"Lily\", \"Noah\", \"WilLily\", \"Mason\"];\n\nrankingList.unshift(\"Cody\");\nconsole.log(rankingList);"
+    ],
+    "30053050": [
+      "description",
+      "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
+    ],
+    "30053060": [
+      "description",
+      "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
+    ],
+    "3005310": [
+      "choice",
+      30053101
+    ],
+    "3005320": [
+      "choice",
+      30053201
+    ],
+    "3005330": [
+      "choice",
+      30053301
+    ],
+    "3005340": [
+      "choice",
+      30053401
+    ],
+    "3005350": [
+      "description",
+      "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
+    ],
+    "3005360": [
+      "description",
+      "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
+    ],
+    "300530103": [
+      "description",
+      "const sandwichIngredients = [\"bread\", \"lettuce\", \"tomato\", \"cheese\"];\n\nsandwichIngredients.push(\"mayo\");\nconsole.log(\"Sandwich Ingredients\");\nconsole.log(sandwichIngredients);"
+    ],
+    "300530104": [
+      "description",
+      "const sandwichIngredients = [\"bread\", \"lettuce\", \"tomato\", \"cheese\"];\n\nsandwichIngredients.push(\"mayo\", \"bacon\");\nconsole.log(\"Sandwich Ingredients\");\nconsole.log(sandwichIngredients);"
+    ],
+    "300530202": [
+      "description",
+      "const sandwichIngredients = [\"bread\", \"lettuce\", \"tomato\", \"cheese\", \"mayo\", \"bacon\" , \"cupcakes\"];\n\nsandwichIngredients.pop();\nconsole.log(\"Sandwich Ingredients\");\nconsole.log(sandwichIngredients);"
+    ],
+    "300530203": [
+      "description",
+      "const sandwichIngredients = [\"bread\", \"lettuce\", \"tomato\", \"cheese\", \"mayo\", \"bacon\" , \"shrimp\"];\n\nsandwichIngredients.pop();\nconsole.log(\"Sandwich Ingredients\");\nconsole.log(sandwichIngredients);"
+    ],
+    "300530301": [
+      "description",
+      "const burgerIngredients = [\"lettuce\", \"tomato\", \"cheese\", \"meat\"];\n\nburgerIngredients.pop();\nconsole.log(\"Cody's burger ingredients\");\nconsole.log(burgerIngredients);"
+    ],
+    "300530303": [
+      "description",
+      "const burgerIngredients = [\"lettuce\", \"tomato\", \"cheese\", \"meat\"];\n\nburgerIngredients.shift();\nconsole.log(\"Cody's burger ingredients\");\nconsole.log(burgerIngredients);"
+    ],
+    "300530304": [
+      "description",
+      "const burgerIngredients = [\"cucumber\", \"sauce\", \"shrimp\", \"mayo\"];\n\nburgerIngredients.shift();\nconsole.log(\"Cody's burger ingredients\");\nconsole.log(burgerIngredients);"
+    ],
+    "300530402": [
+      "description",
+      "const rankingList = [\"Lily\", \"Noah\", \"WilLily\", \"Mason\", \"Rick\"];\n\nrankingList.pop();\nconsole.log(rankingList);"
+    ],
+    "300530404": [
+      "description",
+      "const rankingList = [\"Lily\", \"Noah\", \"WilLily\", \"Mason\"];\n\nrankingList.unshift(\"Rick\");\nconsole.log(rankingList);"
+    ],
+    "300530405": [
+      "description",
+      "const rankingList = [\"Lily\", \"Noah\", \"WilLily\", \"Mason\"];\n\nrankingList.unshift(\"Cody\");\nconsole.log(rankingList);"
+    ]
+  },
+  "30054": {
+    "30054010": [
+      "description",
+      "const burgerIngredients = [\"cucumber\", \"sauce\", \"shrimp\", \"mayo\"];\n\nburgerIngredients.unshift(\"mushroom\");\nconsole.log(\"Cody's burger ingredients\");\nconsole.log(burgerIngredients);"
+    ],
+    "30054020": [
+      "choice",
+      300540201
+    ],
+    "30054030": [
+      "choice",
+      300540301
+    ],
+    "30054040": [
+      "choice",
+      300540401
+    ],
+    "30054050": [
+      "description",
+      "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
+    ],
+    "30054060": [
+      "description",
+      "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
+    ],
+    "30054070": [
+      "description",
+      "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
+    ],
+    "30054080": [
+      "description",
+      "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
+    ],
+    "3005410": [
+      "choice",
+      30054101
+    ],
+    "3005420": [
+      "choice",
+      30054201
+    ],
+    "3005430": [
+      "choice",
+      30054301
+    ],
+    "3005440": [
+      "choice",
+      30054401
+    ],
+    "3005450": [
+      "description",
+      "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nconsole.log(guestList.includes(\"Wilson\"));"
+    ],
+    "3005460": [
+      "description",
+      "let guestList = [\"Johnson\", \"Smith\", \"Brown\", \"Davis\", \"Wilson\"];\n\nguestList.sort();\nconsole.log(guestList);"
+    ],
+    "3005470": [
+      "description",
+      "let letterList = [\"p\", \"r\", \"o\", \"g\", \"r\", \"a\", \"m\", \"y\"];\n\nletterList.pop();\nconsole.log(letterList);"
+    ],
+    "3005480": [
+      "description",
+      "let colorList = [\"red\", \"blue\", \"yellow\"];\n\ncolorList.unshift(\"green\");\nconsole.log(colorList);"
+    ],
+    "300540101": [
+      "description",
+      "const wordList = [\"ball\", \"ball\", \"ball\", \"ball\", \"bell\", \"ball\", \"ball\"];\n\nconsole.log(wordList.includes(\"bell\"));"
+    ],
+    "300540102": [
+      "description",
+      "const wordList = [\"pan\", \"pan\", \"pen\", \"pan\", \"pan\", \"pan\", \"pan\", \"pan\"];\n\nconsole.log(wordList.indexOf(\"pen\"));"
+    ],
+    "300540103": [
+      "description",
+      "const nameList = [\"Mia\", \"Noah\", \"Liam\", \"David\", \"Grace\"];\n\nnameList.sort();\nconsole.log(nameList);"
+    ],
+    "300540104": [
+      "description",
+      "const rankingList = [\"James\", \"Luna\", \"Ethan\", \"Ava\", \"Rick\"];\n\nrankingList.reverse();\nconsole.log(rankingList);"
+    ],
+    "300540105": [
+      "description",
+      "const sandwichIngredients = [\"bread\", \"lettuce\", \"tomato\", \"cheese\"];\n\nsandwichIngredients.push(\"mayo\");\nconsole.log(\"Sandwich Ingredients\");\nconsole.log(sandwichIngredients);"
+    ],
+    "300540106": [
+      "description",
+      "const ingredientsList = [\"pasta\", \"tomatoes\", \"garlic\", \"cheese\", \"ice cream\"];\n\ningredientsList.pop();\nconsole.log(\"Pasta Ingredients\");\nconsole.log(ingredientsList);"
+    ],
+    "300540107": [
+      "description",
+      "const burgerIngredients = [\"cucumber\", \"sauce\", \"shrimp\", \"mayo\"];\n\nburgerIngredients.shift();\nconsole.log(\"Cody's burger ingredients\");\nconsole.log(burgerIngredients);"
+    ],
+    "300540108": [
+      "description",
+      "const burgerIngredients = [\"cucumber\", \"sauce\", \"shrimp\", \"mayo\"];\n\nburgerIngredients.unshift(\"mushroom\");\nconsole.log(\"Cody's burger ingredients\");\nconsole.log(burgerIngredients);"
+    ]
+  }
+}

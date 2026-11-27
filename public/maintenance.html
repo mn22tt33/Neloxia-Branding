@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d0f1f">
+  <title>QUIZORA — الرابط اتغير يا نجم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #040914;
+      --card-bg: rgba(10, 20, 42, 0.94);
+      --card-border: rgba(56, 189, 248, 0.28);
+      --blue-accent: #38BDF8;
+      --blue-glow: rgba(37, 99, 235, 0.4);
+      --tg-blue: #2563EB;
+      --tg-blue-hover: #1D4ED8;
+      --text-main: #ffffff;
+      --text-muted: #94A3B8;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 24px;
+      color: var(--text-main);
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 50% 12%, rgba(37, 99, 235, 0.35) 0%, transparent 60%),
+        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(29, 78, 216, 0.25) 0%, transparent 50%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+    .maintenance-card {
+      width: min(100%, 520px);
+      padding: 48px 36px;
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 
+        0 25px 70px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(37, 99, 235, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      text-align: center;
+      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .logo-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(14, 165, 233, 0.35));
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 30px var(--blue-glow);
+      overflow: hidden;
+    }
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: #7DD3FC;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: inline-block;
+      padding: 4px 14px;
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+    }
+    h1.main-title {
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 40%, #7DD3FC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 20px rgba(157, 92, 229, 0.25);
+    }
+    p.sub-title {
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+    .telegram-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 16px 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0284C7 0%, #2563EB 50%, #1D4ED8 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 
+        0 12px 30px rgba(34, 158, 217, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .telegram-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 16px 38px rgba(34, 158, 217, 0.58),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      background: linear-gradient(135deg, #32b5f8 0%, #1c90c7 100%);
+    }
+    .telegram-btn:active {
+      transform: translateY(1px);
+    }
+    .telegram-icon {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+    .info-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 26px;
+      color: #9f9ab2;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2AABEE;
+      box-shadow: 0 0 12px #2AABEE;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    .version-tag {
+      margin-top: 22px;
+      font-size: 11px;
+      color: #635f75;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    @media (max-width: 480px) {
+      body {
+        padding: 16px;
+      }
+      .maintenance-card {
+        padding: 38px 22px;
+        border-radius: 22px;
+      }
+      .logo-badge {
+        width: 72px;
+        height: 72px;
+      }
+      .telegram-btn {
+        padding: 14px 20px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="maintenance-card" role="main">
+    <div class="logo-container">
+      <div class="logo-badge">
+        <img src="/assets/quizora-logo.png" alt="شعار QUIZORA" onerror="this.onerror=null; this.parentElement.innerHTML='<span style=\'font-size:36px;font-weight:900;color:#e8c7ff;\'>Q</span>'">
+      </div>
+    </div>
+    
+    <span class="brand-title">QUIZORA</span>
+    
+    <h1 class="main-title">الرابط اتغير يا نجم</h1>
+    
+    <p class="sub-title">ادخل لجروب التلجرام عشان تاخد الرابط الجديد</p>
+    
+    <a class="telegram-btn" href="https://t.me/QUIZORA_Q" target="_blank" rel="noopener noreferrer">
+      <svg class="telegram-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+      </svg>
+      <span>ادخل لجروب التلجرام</span>
+    </a>
+    
+    <div class="info-footer">
+      <span class="pulse-dot"></span>
+      <span>التحديثات والروابط الجديدة تُنشر في الجروب أولاً بأول</span>
+    </div>
+    
+    <div class="version-tag">QUIZORA • v2.4.8</div>
+  </main>
+</body>
+</html>

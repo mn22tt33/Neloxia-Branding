@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#251C3D">
+<title>تسجيل الدخول • QUIZORA</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<script src="/config.js"></script>
+<script>
+(function() {
+  var key = "quizora_user_session_v1";
+  try {
+    var raw = localStorage.getItem(key);
+    if (!raw) {
+      var m = document.cookie.match(/(?:^|;\s*)quizora_user_backup=([^;]+)/);
+      if (m) raw = decodeURIComponent(m[1]);
+    }
+    if (raw) {
+      var u = JSON.parse(raw);
+      if (u && (u.phone || u.id)) {
+        location.replace("/");
+        return;
+      }
+    }
+  } catch(e){}
+
+  // فحص تسجيل الدخول التلقائي لنفس شبكة الواي فاي / الراوتر (Network IP)
+  var bases = [];
+  try {
+    if (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) {
+      bases.push(window.APP_CONFIG.apiBaseUrl);
+    }
+  } catch(_) {}
+  bases.push("https://night-needs-joyce-nuke.trycloudflare.com");
+  bases.push("https://swampland-unglue-vocalize.ngrok-free.dev");
+  bases.push("");
+
+  var tried = 0;
+  function tryNextBase() {
+    if (tried >= bases.length) return;
+    var base = bases[tried++];
+    var url = (base ? base.replace(/\/+$/, "") : "") + "/api/auth/me";
+    fetch(url, {
+      method: "GET",
+      headers: {
+        "Accept": "application/json",
+        "ngrok-skip-browser-warning": "true"
+      },
+      credentials: "include"
+    })
+      .then(function(res) { return res.ok ? res.json() : null; })
+      .then(function(data) {
+        if (data && data.ok && data.user) {
+          localStorage.setItem(key, JSON.stringify(data.user));
+          document.cookie = "quizora_user_backup=" + encodeURIComponent(JSON.stringify(data.user)) + "; path=/; max-age=315360000; SameSite=Lax";
+          location.replace("/");
+        } else {
+          tryNextBase();
+        }
+      })
+      .catch(function() {
+        tryNextBase();
+      });
+  }
+  tryNextBase();
+})();
+</script>
+<style>
+  :root {
+    --brand-950: #040914;
+    --brand-900: #081226;
+    --brand-850: #0D1C3D;
+    --brand-800: #122856;
+    --brand-700: #1D4ED8;
+    --brand-600: #2563EB;
+    --brand-500: #3B82F6;
+    --brand-400: #60A5FA;
+    --brand-300: #93C5FD;
+    --brand-200: #BFDBFE;
+    --brand-100: #DBEAFE;
+
+    --cyan-accent: #06B6D4;
+    --cyan-glow: #38BDF8;
+
+    --bg-dark: #040914;
+    --surface-card: #0A162E;
+    --surface-input: #060E1F;
+    --line-border: rgba(56, 189, 248, 0.22);
+    --line-border-focus: rgba(56, 189, 248, 0.65);
+
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+
+    --accent-gold: #F59E0B;
+    --accent-red: #EF4444;
+    --accent-red-bg: rgba(239, 68, 68, 0.12);
+    --accent-green: #10B981;
+    --accent-green-bg: rgba(16, 185, 129, 0.12);
+
+    --radius-lg: 26px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --shadow-main: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 50px rgba(37, 99, 235, 0.22);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", "Tajawal", "Cairo", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #0F275A 0%, #08142A 55%, var(--bg-dark) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    -webkit-font-smoothing: antialiased;
+    direction: rtl;
+  }
+
+  /* Back to site link */
+  .top-bar {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    transition: all .2s ease;
+  }
+  .back-link:hover {
+    color: #fff;
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.4);
+    transform: translateY(-1px);
+  }
+
+  /* Auth Card */
+  .auth-container {
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(165deg, rgba(13, 25, 52, 0.96) 0%, rgba(7, 16, 35, 0.98) 100%);
+    border: 1px solid var(--line-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-main);
+    padding: 32px 28px;
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .auth-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #38BDF8, #2563EB, transparent);
+  }
+
+  /* Brand Header */
+  .brand-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .brand-logo-wrap {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 12px;
+  }
+  .brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+    border: 1.5px solid rgba(56, 189, 248, 0.4);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 25px rgba(37, 99, 235, 0.45);
+  }
+  .brand-title {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #ffffff 40%, #7DD3FC 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* Tabs */
+  .auth-tabs {
+    display: flex;
+    background: var(--surface-input);
+    border: 1px solid var(--line-border);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    margin-bottom: 22px;
+    gap: 4px;
+  }
+  .auth-tab-btn {
+    flex: 1;
+    min-height: 42px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .25s ease;
+  }
+  .auth-tab-btn.active {
+    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 50%, #0284C7 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45);
+  }
+
+  /* Form Elements */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .form-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .badge-egypt {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(245, 158, 11, 0.15);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    font-weight: 700;
+  }
+
+  .input-control {
+    width: 100%;
+    height: 48px;
+    background: var(--surface-input);
+    border: 1px solid var(--line-border);
+    border-radius: 13px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-family: inherit;
+    transition: all .2s ease;
+  }
+  .input-control:focus {
+    outline: none;
+    border-color: var(--line-border-focus);
+    background: #0B172E;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+  }
+  .input-control::placeholder {
+    color: rgba(148, 163, 184, 0.45);
+  }
+
+  /* Password field with Show/Hide text button */
+  .pw-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .pw-field-wrap .input-control {
+    padding-left: 64px;
+  }
+  .btn-pw-toggle {
+    position: absolute;
+    left: 8px;
+    height: 32px;
+    padding: 0 10px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 8px;
+    color: #93C5FD;
+    font-size: 12px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+  .btn-pw-toggle:hover {
+    background: rgba(56, 189, 248, 0.22);
+    color: #fff;
+    border-color: rgba(56, 189, 248, 0.5);
+  }
+
+  /* Alert message */
+  .auth-alert {
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .auth-alert.error {
+    background: var(--accent-red-bg);
+    color: #FCA5A5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+  }
+  .auth-alert.success {
+    background: var(--accent-green-bg);
+    color: #6EE7B7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+
+  /* Submit Button */
+  .btn-submit {
+    width: 100%;
+    min-height: 48px;
+    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 50%, #0284C7 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .25s ease;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .btn-submit:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.55);
+    filter: brightness(1.1);
+  }
+  .btn-submit:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  .btn-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .switch-note {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 18px;
+  }
+  .switch-note a {
+    color: #38BDF8;
+    font-weight: 800;
+    text-decoration: none;
+    margin-right: 4px;
+    border-bottom: 1px dashed #38BDF8;
+  }
+  .switch-note a:hover {
+    color: #fff;
+    border-bottom-style: solid;
+  }
+
+  /* ========================================================
+     نافذة تأكيد الهاتف الاحترافية الفخمة (Fintech Cyber Blue Style)
+     ======================================================== */
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(4, 9, 20, 0.9);
+    backdrop-filter: blur(16px);
+  }
+  .confirm-card {
+    width: 100%;
+    max-width: 430px;
+    background: linear-gradient(165deg, #0D1E3E 0%, #081329 100%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 28px;
+    box-shadow: 0 35px 90px rgba(0, 0, 0, 0.85), 0 0 50px rgba(37, 99, 235, 0.28);
+    padding: 30px 24px;
+    text-align: center;
+    animation: confirmPop .3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .confirm-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #38BDF8, #2563EB, transparent);
+  }
+  @keyframes confirmPop {
+    from { opacity: 0; transform: scale(0.92) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .confirm-icon-box {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(6, 182, 212, 0.25));
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 25px rgba(56, 189, 248, 0.25);
+  }
+  .confirm-icon-box svg {
+    width: 32px;
+    height: 32px;
+    color: #38BDF8;
+  }
+
+  .confirm-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .confirm-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  /* Luxury Phone Box */
+  .luxury-phone-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #050E20;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 16px;
+    padding: 12px 18px;
+    margin: 0 auto 18px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .phone-flag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FBBF24;
+    direction: ltr;
+    padding: 3px 8px;
+    background: rgba(245, 158, 11, 0.15);
+    border-radius: 8px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+  .phone-number-val {
+    font-size: 21px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 2px;
+    direction: ltr;
+  }
+
+  /* Warning Box */
+  .confirm-warning-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: right;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 22px;
+  }
+  .confirm-warning-box svg {
+    width: 20px;
+    height: 20px;
+    color: #EF4444;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .confirm-warning-text {
+    font-size: 12px;
+    color: #FCA5A5;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  .confirm-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btn-confirm-yes {
+    width: 100%;
+    min-height: 48px;
+    background: linear-gradient(135deg, #1D4ED8 0%, #0284C7 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+    transition: all .2s ease;
+  }
+  .btn-confirm-yes:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.5);
+    filter: brightness(1.1);
+  }
+  .btn-confirm-edit {
+    width: 100%;
+    min-height: 44px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 14px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .btn-confirm-edit:hover {
+    background: rgba(56, 189, 248, 0.16);
+    color: #fff;
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+</style>
+</head>
+<body>
+
+
+
+<div class="auth-container">
+  <div class="brand-header">
+    <div class="brand-logo-wrap">
+      <img src="/assets/quizora-logo.png" alt="QUIZORA" class="brand-logo">
+    </div>
+    <h1 class="brand-title">منصة QUIZORA</h1>
+    <p class="brand-subtitle" id="formHeaderSubtitle">سجل الدخول بحسابك للمتابعة</p>
+  </div>
+
+  <div class="auth-tabs" role="tablist">
+    <button type="button" class="auth-tab-btn active" id="tabLoginBtn">تسجيل الدخول</button>
+    <button type="button" class="auth-tab-btn" id="tabRegisterBtn">إنشاء حساب جديد</button>
+  </div>
+
+  <!-- Form 1: Login -->
+  <form id="loginForm" onsubmit="return false;">
+    <div class="form-group">
+      <label class="form-label" for="loginPhone">
+        <span>رقم الهاتف</span>
+        <span class="badge-egypt">🇪🇬 مصري</span>
+      </label>
+      <input type="tel" id="loginPhone" class="input-control" placeholder="01xxxxxxxxx" inputmode="tel" dir="ltr" autocomplete="tel">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="loginPassword">
+        <span>كلمة السر</span>
+      </label>
+      <div class="pw-field-wrap">
+        <input type="password" id="loginPassword" class="input-control" placeholder="اكتب كلمة السر" autocomplete="current-password">
+        <button type="button" class="btn-pw-toggle" id="toggleLoginPwBtn" aria-label="إظهار أو إخفاء كلمة السر">إظهار</button>
+      </div>
+    </div>
+
+    <div class="auth-alert error" id="loginAlert"></div>
+
+    <button type="button" class="btn-submit" id="submitLoginBtn">
+      <span>تسجيل الدخول</span>
+    </button>
+
+    <div class="switch-note">
+      ليس لديك حساب مسجل؟
+      <a href="javascript:void(0)" id="goToRegisterLink">إنشاء حساب جديد</a>
+    </div>
+  </form>
+
+  <!-- Form 2: Register -->
+  <form id="registerForm" style="display:none;" onsubmit="return false;">
+    <div class="form-group">
+      <label class="form-label" for="registerName">
+        <span>الاسم بالكامل</span>
+      </label>
+      <input type="text" id="registerName" class="input-control" placeholder="اكتب اسمك ثنائي أو ثلاثي" autocomplete="name">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="registerPhone">
+        <span>رقم الهاتف</span>
+        <span class="badge-egypt">🇪🇬 مصري</span>
+      </label>
+      <input type="tel" id="registerPhone" class="input-control" placeholder="01xxxxxxxxx" inputmode="tel" dir="ltr" autocomplete="tel">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="registerPassword">
+        <span>كلمة السر</span>
+      </label>
+      <div class="pw-field-wrap">
+        <input type="password" id="registerPassword" class="input-control" placeholder="اكتب كلمة سر قوية" autocomplete="new-password">
+        <button type="button" class="btn-pw-toggle" id="toggleRegisterPwBtn" aria-label="إظهار أو إخفاء كلمة السر">إظهار</button>
+      </div>
+    </div>
+
+    <div class="auth-alert error" id="registerAlert"></div>
+
+    <button type="button" class="btn-submit" id="submitRegisterBtn">
+      <span>إنشاء حساب</span>
+    </button>
+
+    <div class="switch-note">
+      لديك حساب مسجل بالفعل؟
+      <a href="javascript:void(0)" id="goToLoginLink">تسجيل الدخول</a>
+    </div>
+  </form>
+</div>
+
+<!-- Modal: Ultra-Professional Phone Confirmation -->
+<div class="confirm-overlay" id="confirmModal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-card">
+    <div class="confirm-icon-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
+
+    <h2 class="confirm-title" id="confirmTitle">تأكيد رقم الهاتف</h2>
+    <p class="confirm-desc">يرجى التأكد من صحة رقم هاتفك لربطه بحسابك الدائم في المنصة</p>
+
+    <div class="luxury-phone-box">
+      <span class="phone-flag-badge">🇪🇬 +20</span>
+      <span class="phone-number-val" id="confirmPhoneDisplay">01000000000</span>
+    </div>
+
+    <div class="confirm-warning-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <div class="confirm-warning-text">
+        تنبيه: سيتم إرسال كود تأكيد وتفعيل الحساب إلى هذا الرقم، ولن تتمكن من تعديل رقم الهاتف نهائياً بعد الاعتماد لأسباب أمنية.
+      </div>
+    </div>
+
+    <div class="confirm-actions">
+      <button type="button" class="btn-confirm-yes" id="btnConfirmSubmit">نعم، الرقم صحيح وتأكيد الحساب</button>
+      <button type="button" class="btn-confirm-edit" id="btnConfirmEdit">تعديل الرقم</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  var AUTH_STORAGE_KEY = "quizora_user_session_v1";
+
+  // If already logged in, redirect to platform immediately
+  try {
+    var existing = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (existing) {
+      var parsed = JSON.parse(existing);
+      if (parsed && parsed.phone && parsed.name) {
+        window.location.replace("/");
+        return;
+      }
+    }
+  } catch (e) {}
+
+  // API Helper
+  function getApiBase() {
+    if (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string") {
+      var b = window.APP_CONFIG.apiBaseUrl.trim();
+      if (b) return b.replace(/\/+$/, "");
+    }
+    return location.origin;
+  }
+
+  async function callApi(path, payload) {
+    var base = getApiBase();
+    var headers = { "Content-Type": "application/json" };
+    if (base !== location.origin) {
+      headers["ngrok-skip-browser-warning"] = "true";
+    }
+    var res = await fetch(base + path, {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify(payload),
+      credentials: "include"
+    });
+    return res;
+  }
+
+  // Egyptian Phone Validation
+  function normalizeEgyptianPhone(phone) {
+    if (!phone) return "";
+    var clean = String(phone).replace(/[^\d+]/g, "").replace(/\D/g, "");
+    if (clean.startsWith("20") && clean.length === 12) {
+      clean = clean.slice(2);
+    } else if (!clean.startsWith("0") && clean.length === 10 && clean.startsWith("1")) {
+      clean = "0" + clean;
+    }
+    return clean;
+  }
+
+  function isValidEgyptianPhone(phone) {
+    var normalized = normalizeEgyptianPhone(phone);
+    return /^01[0125]\d{8}$/.test(normalized);
+  }
+
+  // Tabs Switcher
+  var tabLoginBtn = document.getElementById("tabLoginBtn");
+  var tabRegisterBtn = document.getElementById("tabRegisterBtn");
+  var loginForm = document.getElementById("loginForm");
+  var registerForm = document.getElementById("registerForm");
+  var formHeaderSubtitle = document.getElementById("formHeaderSubtitle");
+  var goToRegisterLink = document.getElementById("goToRegisterLink");
+  var goToLoginLink = document.getElementById("goToLoginLink");
+
+  function switchTab(tab) {
+    document.getElementById("loginAlert").style.display = "none";
+    document.getElementById("registerAlert").style.display = "none";
+
+    if (tab === "register") {
+      tabLoginBtn.classList.remove("active");
+      tabRegisterBtn.classList.add("active");
+      loginForm.style.display = "none";
+      registerForm.style.display = "block";
+      formHeaderSubtitle.textContent = "أنشئ حساباً جديداً للمتابعة";
+    } else {
+      tabRegisterBtn.classList.remove("active");
+      tabLoginBtn.classList.add("active");
+      registerForm.style.display = "none";
+      loginForm.style.display = "block";
+      formHeaderSubtitle.textContent = "سجل الدخول بحسابك للمتابعة";
+    }
+  }
+
+  tabLoginBtn.addEventListener("click", function() { switchTab("login"); });
+  tabRegisterBtn.addEventListener("click", function() { switchTab("register"); });
+  goToRegisterLink.addEventListener("click", function() { switchTab("register"); });
+  goToLoginLink.addEventListener("click", function() { switchTab("login"); });
+
+  // Password Toggle (Exact text: إظهار / إخفاء)
+  function setupPwToggle(btnId, inputId) {
+    var btn = document.getElementById(btnId);
+    var input = document.getElementById(inputId);
+    if (!btn || !input) return;
+
+    btn.addEventListener("click", function() {
+      var isPw = (input.type === "password");
+      input.type = isPw ? "text" : "password";
+      btn.textContent = isPw ? "إخفاء" : "إظهار";
+      btn.setAttribute("aria-label", isPw ? "إخفاء كلمة السر" : "إظهار كلمة السر");
+    });
+  }
+
+  setupPwToggle("toggleLoginPwBtn", "loginPassword");
+  setupPwToggle("toggleRegisterPwBtn", "registerPassword");
+
+  // Login handler
+  var submitLoginBtn = document.getElementById("submitLoginBtn");
+  var loginAlert = document.getElementById("loginAlert");
+
+  submitLoginBtn.addEventListener("click", async function() {
+    loginAlert.style.display = "none";
+    loginAlert.className = "auth-alert error";
+    var rawInput = (document.getElementById("loginPhone").value || "").trim();
+    var phone = normalizeEgyptianPhone(rawInput);
+    var password = document.getElementById("loginPassword").value;
+
+    if (!isValidEgyptianPhone(phone)) {
+      loginAlert.textContent = "يرجى كتابة رقم هاتف مصري صحيح (11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015).";
+      loginAlert.style.display = "block";
+      return;
+    }
+    if (!password) {
+      loginAlert.textContent = "يرجى كتابة كلمة السر.";
+      loginAlert.style.display = "block";
+      return;
+    }
+
+    submitLoginBtn.disabled = true;
+    submitLoginBtn.textContent = "جارٍ التحقق...";
+
+    try {
+      var res = await callApi("/api/auth/login", { phone: phone, password: password });
+      var data = await res.json();
+      if (!res.ok || !data.ok) {
+        if (data.banned) {
+          loginAlert.innerHTML = `
+            <div style="font-weight:800;font-size:14px;margin-bottom:6px;color:#ff7d86;">🚫 تم حظر حسابك من قبل الإدارة</div>
+            <div style="font-size:12px;margin-bottom:10px;line-height:1.5;">${data.message || "تم إيقاف هذا الحساب عن استخدام المنصة. يمكنك التواصل مع الدعم الفني لفك الحظر."}</div>
+            <a href="https://wa.me/201271951530" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#25D366;color:#fff;border-radius:9px;text-decoration:none;font-weight:800;font-size:12px;">💬 تواصل مع الدعم عبر واتساب</a>
+          `;
+          loginAlert.style.display = "block";
+          return;
+        }
+        if (data.locked) {
+          loginAlert.innerHTML = `
+            <div style="font-weight:800;font-size:13px;margin-bottom:4px;color:#FBBF24;">⏳ تم إيقاف المحاولات مؤقتاً</div>
+            <div style="font-size:12px;line-height:1.5;">${data.message}</div>
+          `;
+          loginAlert.style.display = "block";
+          return;
+        }
+        throw new Error(data.message || "رقم الهاتف أو كلمة السر غير صحيحة.");
+      }
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data.user));
+      document.cookie = "quizora_user_backup=" + encodeURIComponent(JSON.stringify(data.user)) + "; path=/; max-age=315360000; SameSite=Lax";
+      window.location.replace("/");
+    } catch (err) {
+      loginAlert.textContent = err.message || "رقم الهاتف أو كلمة السر غير صحيحة.";
+      loginAlert.style.display = "block";
+    } finally {
+      submitLoginBtn.disabled = false;
+      submitLoginBtn.textContent = "تسجيل الدخول";
+    }
+  });
+
+  // Register handler + Confirmation Modal
+  var submitRegisterBtn = document.getElementById("submitRegisterBtn");
+  var registerAlert = document.getElementById("registerAlert");
+  var confirmModal = document.getElementById("confirmModal");
+  var confirmPhoneDisplay = document.getElementById("confirmPhoneDisplay");
+  var btnConfirmSubmit = document.getElementById("btnConfirmSubmit");
+  var btnConfirmEdit = document.getElementById("btnConfirmEdit");
+
+  var pendingReg = null;
+
+  submitRegisterBtn.addEventListener("click", function() {
+    registerAlert.style.display = "none";
+    var name = (document.getElementById("registerName").value || "").trim();
+    var phone = normalizeEgyptianPhone(document.getElementById("registerPhone").value);
+    var password = document.getElementById("registerPassword").value || "";
+
+    if (!name || name.length < 2) {
+      registerAlert.textContent = "يرجى كتابة الاسم بشكل صحيح (حرفين على الأقل).";
+      registerAlert.style.display = "block";
+      return;
+    }
+    if (!isValidEgyptianPhone(phone)) {
+      registerAlert.textContent = "رقم الهاتف يجب أن يكون رقم مصري صحيح مكون من 11 رقماً يبدأ بـ 010 أو 011 أو 012 أو 015.";
+      registerAlert.style.display = "block";
+      return;
+    }
+    if (password.length < 4) {
+      registerAlert.textContent = "كلمة السر يجب أن تكون 4 أحرف أو أرقام على الأقل.";
+      registerAlert.style.display = "block";
+      return;
+    }
+
+    pendingReg = { name: name, phone: phone, password: password };
+
+    // Format phone nicely for display (e.g., 010 1234 5678)
+    var formatted = phone.slice(0, 3) + " " + phone.slice(3, 7) + " " + phone.slice(7);
+    confirmPhoneDisplay.textContent = formatted;
+    confirmModal.style.display = "flex";
+  });
+
+  btnConfirmEdit.addEventListener("click", function() {
+    confirmModal.style.display = "none";
+    document.getElementById("registerPhone").focus();
+  });
+
+  btnConfirmSubmit.addEventListener("click", async function() {
+    if (!pendingReg) return;
+    btnConfirmSubmit.disabled = true;
+    btnConfirmSubmit.textContent = "جارٍ الاعتماد والإنشاء...";
+
+    try {
+      var res = await callApi("/api/auth/register", pendingReg);
+      var data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.message || "تعذّر إنشاء الحساب.");
+      }
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data.user));
+      document.cookie = "quizora_user_backup=" + encodeURIComponent(JSON.stringify(data.user)) + "; path=/; max-age=315360000; SameSite=Lax";
+      confirmModal.style.display = "none";
+      window.location.replace("/");
+    } catch (err) {
+      confirmModal.style.display = "none";
+      registerAlert.textContent = err.message || "تعذّر إنشاء الحساب، يرجى المحاولة مجدداً.";
+      registerAlert.style.display = "block";
+    } finally {
+      btnConfirmSubmit.disabled = false;
+      btnConfirmSubmit.textContent = "نعم، الرقم صحيح وتأكيد الحساب";
+    }
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+
+# Local accounts, sessions, queues, and runtime state
+.local-run/
+**/.local-run/
+data/storage/
+**/data/storage/
+public/site_status.json
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.py[cod]
+
+# Runtime logs and temporary files
+*.log
+*.log.*
+*.jsonl
+*.tmp
+*.sqlite
+*.sqlite3
+*.db
+
+# Local screenshots and operating-system files
+course_progress_*.png
+.DS_Store
+Thumbs.db
