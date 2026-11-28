@@ -10,9 +10,9 @@ log_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tunnel.log"
 while True:
     try:
         with open(log_path, "a", encoding="utf-8") as log_file:
-            log_file.write(f"\n--- Cloudflare Tunnel started at {time.ctime()} ---\n")
+            log_file.write(f"\n--- Cloudflare Tunnel started with HTTP/2 at {time.ctime()} ---\n")
             proc = subprocess.Popen(
-                [CF_EXE, "tunnel", "run", "--token", TOKEN],
+                [CF_EXE, "tunnel", "run", "--protocol", "http2", "--token", TOKEN],
                 stdout=log_file,
                 stderr=subprocess.STDOUT
             )
