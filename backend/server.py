@@ -61,7 +61,7 @@ _ORIG_STDOUT = sys.stdout
 
 PORT_BASE = int(os.environ.get("PORT", "8700"))
 _server_port = PORT_BASE
-VERSION = "2.4.9"
+VERSION = "2.4.10"
 MAX_ACCOUNTS = 5000
 MAX_LOG_LINES = 800
 STATUS_LOG_LINES = 120
@@ -159,7 +159,7 @@ def _set_site_enabled_cached(enabled):
         except Exception:
             status_data = {}
         status_data["enabled"] = enabled
-        status_data["version"] = "2.4.9"
+        status_data["version"] = VERSION
         temporary_path = SITE_STATUS_PATH + ".tmp"
         with open(temporary_path, "w", encoding="utf-8") as settings_file:
             json.dump(status_data, settings_file, indent=2, ensure_ascii=False)
@@ -551,9 +551,7 @@ CORS_ALLOWED_ORIGINS = {
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "https://quizora.movb.workers.dev",
-    "https://belfast-inc-enjoyed-communities.trycloudflare.com",
-    "https://swampland-unglue-vocalize.ngrok-free.dev",
-    "https://slouchy-grappling-stingily.ngrok-free.dev",
+    "https://imprudent-written-stool.ngrok-free.dev",
 }
 
 STATIC_ROUTES = {
@@ -567,6 +565,7 @@ STATIC_ROUTES = {
     "/admin.html": ("backend/admin.html", "text/html; charset=utf-8"),
     "/maintenance": ("public/maintenance.html", "text/html; charset=utf-8"),
     "/maintenance.html": ("public/maintenance.html", "text/html; charset=utf-8"),
+    "/site_status.json": ("public/site_status.json", "application/json; charset=utf-8"),
     "/manifest.json": ("public/manifest.json", "application/manifest+json; charset=utf-8"),
     "/sw.js": ("public/sw.js", "application/javascript; charset=utf-8"),
     "/config.js": ("public/config.js", "application/javascript; charset=utf-8"),

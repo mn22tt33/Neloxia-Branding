@@ -1,6 +1,6 @@
 /* Service Worker — يخلي الأداة قابلة للتثبيت كتطبيق ويشتغل كغلاف سريع.
    البيانات الحساسة وطلبات /api لا تُخزَّن أبدًا. */
-const CACHE = "quizora-shell-v119";
+const CACHE = "quizora-shell-v120";
 const ASSETS = [
   "/manifest.json",
   "/assets/favicon-32.png",
@@ -30,7 +30,7 @@ self.addEventListener("activate", event => {
     // إخطار كل النوافذ المفتوحة بإعادة التحميل لاستخدام أحدث إصدار فوراً
     const clients = await self.clients.matchAll({ type: "window" });
     for (const client of clients) {
-      client.postMessage({ type: "SW_UPDATED", version: "2.4.9" });
+      client.postMessage({ type: "SW_UPDATED", version: "2.4.10" });
     }
   })());
 });

@@ -4,7 +4,7 @@
   var hostname = location.hostname.toLowerCase();
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(hostname);
   var isTunnel = /^[a-z0-9-]+\.(ngrok-free\.dev|ngrok-free\.app|ngrok\.io|trycloudflare\.com)$/i.test(hostname);
-  var backendTunnel = "https://dana-planes-implies-blink.trycloudflare.com";
+  var backendTunnel = "https://imprudent-written-stool.ngrok-free.dev";
 
   var appConfig = window.APP_CONFIG || {};
 
