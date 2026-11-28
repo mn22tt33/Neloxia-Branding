@@ -4,7 +4,7 @@
   var hostname = location.hostname.toLowerCase();
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(hostname);
   var isTunnel = /^[a-z0-9-]+\.(ngrok-free\.dev|ngrok-free\.app|ngrok\.io|trycloudflare\.com)$/i.test(hostname);
-  var backendTunnel = "https://knowledge-quite-sci-object.trycloudflare.com";
+  var backendTunnel = "https://belfast-inc-enjoyed-communities.trycloudflare.com";
 
   var appConfig = window.APP_CONFIG || {};
 
