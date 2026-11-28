@@ -551,7 +551,7 @@ CORS_ALLOWED_ORIGINS = {
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "https://quizora.movb.workers.dev",
-    "https://toronto-lender-inclusion-ali.trycloudflare.com",
+    "https://pool-disk-advertising-diane.trycloudflare.com",
 }
 
 STATIC_ROUTES = {
