@@ -30,7 +30,7 @@ self.addEventListener("activate", event => {
     // إخطار كل النوافذ المفتوحة بإعادة التحميل لاستخدام أحدث إصدار فوراً
     const clients = await self.clients.matchAll({ type: "window" });
     for (const client of clients) {
-      client.postMessage({ type: "SW_UPDATED", version: "2.4.8" });
+      client.postMessage({ type: "SW_UPDATED", version: "2.4.9" });
     }
   })());
 });

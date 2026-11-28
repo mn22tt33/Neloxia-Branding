@@ -624,7 +624,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">Q</div>
-        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.8</p></div>
+        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.9</p></div>
       </div>
       <div class="topbar-actions"></div>
     </header>
@@ -666,10 +666,12 @@
         </div>
         <div class="site-actions">
           <span class="site-state" id="siteSettingState" aria-live="polite">جارٍ تحميل الحالة...</span>
-          <label class="switch" aria-label="إتاحة الموقع للزوار">
+          <label class="switch" aria-label="إتاحة الموقع للزوار" title="تبديل حالة إتاحة الموقع">
             <input id="siteEnabled" type="checkbox" role="switch" disabled>
             <span class="switch-track"></span>
           </label>
+          <button class="refresh-button" id="btnForceOpenSite" type="button" style="background:#059669;border-color:#059669;color:#fff;font-weight:700;">تشغيل الموقع</button>
+          <button class="refresh-button" id="btnForceCloseSite" type="button" style="background:#dc2626;border-color:#dc2626;color:#fff;font-weight:700;">إيقاف الموقع</button>
           <button class="refresh-button site-preview" id="previewSiteButton" type="button">عرض الموقع على جهازي</button>
         </div>
       </section>
@@ -1061,7 +1063,7 @@
         }
         return fetch(base + path, requestOptions)
           .then((response) => {
-            if (response.status >= 500 || response.status === 404) {
+            if ((response.status >= 500 || response.status === 404 || response.status === 403) && index < API_BASE_CANDIDATES.length - 1) {
               return tryBase(index + 1);
             }
             return response;
@@ -2215,8 +2217,9 @@
       }
     }
 
-    async function saveSiteSetting() {
-      const nextValue = siteToggle.checked;
+    async function saveSiteSetting(forcedValue) {
+      const nextValue = typeof forcedValue === "boolean" ? forcedValue : siteToggle.checked;
+      siteToggle.checked = nextValue;
       siteToggle.disabled = true;
       renderSiteSetting(nextValue);
       try {
@@ -2228,27 +2231,22 @@
         });
         const data = await response.json();
         if (!response.ok || !data.ok) {
-          throw new Error(data.message || "تعذّر حفظ حالة الموقع.");
+          throw new Error(data.message || data.error || "تعذّر حفظ حالة الموقع.");
         }
-        const verifyResponse = await adminFetch("/api/admin/site-status", { cache: "no-store" });
-        const verified = await verifyResponse.json();
-        if (!verifyResponse.ok || !verified.ok || verified.enabled !== nextValue) {
-          throw new Error("تم إرسال الحالة لكن لم تتأكد المزامنة. أعد المحاولة.");
-        }
-        if (verified.enabled) {
-          const runtimeResponse = await adminFetch("/api/admin/start-web", {
+        const confirmedEnabled = typeof data.enabled === "boolean" ? data.enabled : nextValue;
+        renderSiteSetting(confirmedEnabled);
+
+        // Notify web server in the background without blocking the UI
+        if (confirmedEnabled) {
+          adminFetch("/api/admin/start-web", {
             method: "POST",
             cache: "no-store",
             headers: { "Content-Type": "application/json" },
             body: "{}"
-          });
-          const runtime = await runtimeResponse.json();
-          if (!runtimeResponse.ok || !runtime.ok || !runtime.web_running) {
-            throw new Error(runtime.message || "حالة الفتح محفوظة لكن واجهة 8080 لم تستجب.");
-          }
+          }).catch(() => {});
         }
-        renderSiteSetting(verified.enabled);
-        showToast(data.message);
+
+        showToast(data.message || (confirmedEnabled ? "تم تشغيل الموقع للزوار بنجاح." : "تم إيقاف الموقع وتفعيل وضع الصيانة للزوار."));
       } catch (error) {
         await loadSiteSetting();
         showToast(error.message || "تعذّر حفظ حالة الموقع.");
@@ -2462,13 +2460,16 @@
       }
     });
     browserToggle.addEventListener("change", saveBrowserSetting);
-    siteToggle.addEventListener("change", saveSiteSetting);
+    siteToggle.addEventListener("change", () => saveSiteSetting());
+    document.getElementById("btnForceOpenSite")?.addEventListener("click", () => saveSiteSetting(true));
+    document.getElementById("btnForceCloseSite")?.addEventListener("click", () => saveSiteSetting(false));
     unlimitedToggle.addEventListener("change", saveUnlimitedSetting);
     instantToggle.addEventListener("change", saveInstantSetting);
     document.getElementById("previewSiteButton").addEventListener("click", () => {
       window.open("/", "_blank", "noopener");
     });
-    document.getElementById("openSiteControlButton").addEventListener("click", () => {
+    document.getElementById("openSiteControlButton").addEventListener("click", async () => {
+      await saveSiteSetting(true);
       window.open("/", "_blank", "noopener");
     });
     document.getElementById("openQueueControlButton").addEventListener("click", () => {

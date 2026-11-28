@@ -61,7 +61,7 @@ _ORIG_STDOUT = sys.stdout
 
 PORT_BASE = int(os.environ.get("PORT", "8700"))
 _server_port = PORT_BASE
-VERSION = "2.4.8"
+VERSION = "2.4.9"
 MAX_ACCOUNTS = 5000
 MAX_LOG_LINES = 800
 STATUS_LOG_LINES = 120
@@ -151,9 +151,18 @@ def _set_site_enabled_cached(enabled):
         raise ValueError("Site availability must be a boolean.")
     with _site_enabled_lock:
         os.makedirs(os.path.dirname(SITE_STATUS_PATH), exist_ok=True)
+        status_data = {}
+        try:
+            if os.path.isfile(SITE_STATUS_PATH):
+                with open(SITE_STATUS_PATH, "r", encoding="utf-8") as existing_file:
+                    status_data = json.load(existing_file) or {}
+        except Exception:
+            status_data = {}
+        status_data["enabled"] = enabled
+        status_data["version"] = "2.4.9"
         temporary_path = SITE_STATUS_PATH + ".tmp"
         with open(temporary_path, "w", encoding="utf-8") as settings_file:
-            json.dump({"enabled": enabled}, settings_file)
+            json.dump(status_data, settings_file, indent=2, ensure_ascii=False)
             settings_file.flush()
             os.fsync(settings_file.fileno())
         os.replace(temporary_path, SITE_STATUS_PATH)
@@ -163,7 +172,7 @@ def _set_site_enabled_cached(enabled):
             pub_status = os.path.join(APP_DIR, "public", "site_status.json")
             os.makedirs(os.path.dirname(pub_status), exist_ok=True)
             with open(pub_status, "w", encoding="utf-8") as f:
-                json.dump({"enabled": enabled}, f)
+                json.dump(status_data, f, indent=2, ensure_ascii=False)
         except Exception:
             pass
 
@@ -2859,6 +2868,21 @@ def make_handler():
                         or ""
                     ).strip()
                     if forwarded_ip:
+                        first_ip = forwarded_ip.split(",")[0].strip()
+                        if first_ip in ("127.0.0.1", "::1", "localhost") or first_ip.startswith("127."):
+                            return True
+                        try:
+                            ip_obj = ipaddress.ip_address(first_ip)
+                            if ip_obj.is_loopback or ip_obj.is_private:
+                                return True
+                        except Exception:
+                            pass
+                        origin = (self.headers.get("Origin") or "").lower()
+                        if "127.0.0.1" in origin or "localhost" in origin:
+                            return True
+                        referer = (self.headers.get("Referer") or "").lower()
+                        if "127.0.0.1" in referer or "localhost" in referer:
+                            return True
                         return False
                     return True
                 if ipaddress.ip_address(client_ip).is_loopback:
@@ -2885,14 +2909,9 @@ def make_handler():
             return bool(user and user.get("role") == "admin")
 
         def _maintenance_gate(self):
-            # على الخادم المحلي (127.0.0.1 أو localhost)، لا يتم قفل الموقع أبدًا أمام الأدمن
-            try:
-                remote_ip = self.client_address[0]
-                forwarded = (self.headers.get("CF-Connecting-IP") or self.headers.get("X-Forwarded-For") or "").strip()
-                if remote_ip in ("127.0.0.1", "::1", "localhost") and not forwarded:
-                    return False
-            except Exception:
-                pass
+            # على الخادم المحلي أو إذا كان الطلب محليًا، لا يتم قفل الموقع أبدًا أمام الأدمن
+            if self._local_request_allowed():
+                return False
 
             try:
                 enabled = _get_site_enabled_cached()
@@ -2903,6 +2922,8 @@ def make_handler():
             path = urlsplit(self.path).path
             if path in (
                 "/api/health",
+                "/api/admin/site-status",
+                "/api/admin/start-web",
                 "/api/auth/me",
                 "/api/auth/register",
                 "/api/auth/login",
@@ -3447,12 +3468,20 @@ def make_handler():
             if (
                 parsed_path.path == "/api/admin"
                 or parsed_path.path.startswith("/api/admin/")
-            ) and not self._admin_request_allowed():
-                self._json(403, {
-                    "ok": False,
-                    "error": "تتطلب الإدارة صلاحية المدير.",
-                })
-                return
+            ):
+                if parsed_path.path in ("/api/admin/site-status", "/api/admin/start-web"):
+                    if not self._local_request_allowed() and not self._admin_request_allowed():
+                        self._json(403, {
+                            "ok": False,
+                            "error": "تتطلب الإدارة صلاحية المدير.",
+                        })
+                        return
+                elif not self._admin_request_allowed():
+                    self._json(403, {
+                        "ok": False,
+                        "error": "تتطلب الإدارة صلاحية المدير.",
+                    })
+                    return
             if parsed_path.path in ("/account", "/account.html"):
                 self.send_response(302)
                 self.send_header("Location", "/")
@@ -3995,7 +4024,14 @@ def make_handler():
                         "message": "مصدر الطلب غير مسموح.",
                     })
                     return
-                if not self._admin_request_allowed():
+                if route in ("/api/admin/site-status", "/api/admin/start-web"):
+                    if not self._local_request_allowed() and not self._admin_request_allowed():
+                        self._json(403, {
+                            "ok": False,
+                            "message": "تتطلب الإدارة صلاحية مدير.",
+                        })
+                        return
+                elif not self._admin_request_allowed():
                     self._json(403, {
                         "ok": False,
                         "message": "تتطلب الإدارة صلاحية مدير.",

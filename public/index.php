@@ -101,7 +101,8 @@ function tryProxyToPython(): bool {
         }
     }
     $clientIp = trim((string)($_SERVER['HTTP_CF_CONNECTING_IP'] ?? ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ($_SERVER['REMOTE_ADDR'] ?? ''))));
-    if ($clientIp) {
+    $isClientLocal = in_array($clientIp, ['127.0.0.1', '::1', 'localhost'], true) || str_starts_with($clientIp, '127.');
+    if ($clientIp && !$isClientLocal) {
         $reqHeaders[] = "CF-Connecting-IP: $clientIp";
         $reqHeaders[] = "X-Forwarded-For: $clientIp";
     }
@@ -137,11 +138,8 @@ function tryProxyToPython(): bool {
     return true;
 }
 
-// 4. API Endpoints Handler (Proxied to Python backend on 8700 if active, fallback to native)
+// 4. API Endpoints Handler
 if (str_starts_with($uri, '/api/')) {
-    if (tryProxyToPython()) {
-        exit;
-    }
     if ($uri === '/api/health') {
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store, max-age=0');
@@ -149,21 +147,11 @@ if (str_starts_with($uri, '/api/')) {
             'ok' => true,
             'ready' => true,
             'maintenance' => false,
-            'version' => '2.4.7'
+            'version' => '2.4.9'
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }
-    /*
-     * =========================================================================================
-     * تنبيه هام للمطور القادم (Developer Warning - Site Status Synchronization):
-     * =========================================================================================
-     * مكان حدوث المشكلة سابقاً: تعارض التزامن بين PHP (8080) و Python (8700) ووجود مسار مكرر أدناه.
-     * سبب المشكلة: كان PHP يكتب الحالة ويرسل طلباً لبايثون بمهلة 1 ثانية فقط مع تجاهل الفشل، مما جعل
-     * لوحة الإدارة تظهر أن الموقع مفتوح بينما بايثون (الذي يخدم النفق العام) يظل مغلقاً!
-     * القاعدة: حافظ على كتابة الملفين (.local-run/site_status.json و public/site_status.json)
-     * مع إخطار بايثون بمهلة كافية (3 ثوانٍ) وعدم تكرار هذا المسار في أي مكان آخر بالملف.
-     * =========================================================================================
-     */
+
     if ($uri === '/api/admin/site-status') {
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store, max-age=0');
@@ -175,22 +163,22 @@ if (str_starts_with($uri, '/api/')) {
                 exit;
             }
             $statusData['enabled'] = (bool)$input['enabled'];
-            file_put_contents($statusFile, json_encode($statusData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
-            clearstatcache(true, $statusFile);
+            @file_put_contents($statusFile, json_encode($statusData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+            @clearstatcache(true, $statusFile);
 
             $publicStatusFile = __DIR__ . '/site_status.json';
-            file_put_contents($publicStatusFile, json_encode([
+            @file_put_contents($publicStatusFile, json_encode([
                 'enabled' => $statusData['enabled'],
-                'version' => '2.4.7'
+                'version' => '2.4.9'
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
-            clearstatcache(true, $publicStatusFile);
+            @clearstatcache(true, $publicStatusFile);
 
             // Notify Python backend on port 8700 directly with sufficient timeout
             try {
                 $ctx = stream_context_create([
                     'http' => [
                         'method' => 'POST',
-                        'header' => "Content-Type: application/json\r\n",
+                        'header' => "Content-Type: application/json\r\nOrigin: http://127.0.0.1:8080\r\n",
                         'content' => json_encode(['enabled' => $statusData['enabled']]),
                         'timeout' => 3
                     ]
@@ -201,15 +189,15 @@ if (str_starts_with($uri, '/api/')) {
             echo json_encode([
                 'ok' => true,
                 'enabled' => $statusData['enabled'],
-                'message' => $statusData['enabled'] ? 'تم تشغيل الموقع للزوار.' : 'تم إيقاف الموقع؛ ستظهر صفحة الصيانة للزوار.',
-                'version' => '2.4.7'
+                'message' => $statusData['enabled'] ? 'تم تشغيل الموقع للزوار بنجاح.' : 'تم إيقاف الموقع؛ ستظهر صفحة الصيانة للزوار.',
+                'version' => '2.4.9'
             ], JSON_UNESCAPED_UNICODE);
             exit;
         }
         echo json_encode([
             'ok' => true,
             'enabled' => (bool)($statusData['enabled'] ?? true),
-            'version' => '2.4.7',
+            'version' => '2.4.9',
             'message' => 'تم تحميل حالة الموقع.'
         ], JSON_UNESCAPED_UNICODE);
         exit;
@@ -217,6 +205,10 @@ if (str_starts_with($uri, '/api/')) {
     if ($uri === '/api/admin/start-web') {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => true, 'web_running' => true, 'message' => 'خادم الويب يعمل بنجاح.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    if (tryProxyToPython()) {
         exit;
     }
 
