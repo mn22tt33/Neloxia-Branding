@@ -11,7 +11,7 @@
 (function() {
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
   var key = "quizora_user_session_v1";
-  var base = (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string") ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
+  var base = (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string" && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
 
   function showLoginForm() {
     var overlay = document.getElementById("loginGateOverlay");
@@ -80,7 +80,7 @@
 
   // فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة وتمنع شاشة تسجيل الدخول نهائياً
   if (!isLocalHost) {
-    var healthUrl = (base ? base.replace(/\/+$/, "") : "") + "/api/health?_t=" + Date.now();
+    var healthUrl = (base ? base.replace(/\/+$/, "") : "https://api.quizora.online") + "/api/health?_t=" + Date.now();
     fetch(healthUrl, {
       headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
       cache: "no-store",
@@ -99,8 +99,26 @@
       checkNetworkAndShow();
     })
     .catch(function() {
-      // عند حدوث أي خطأ في الاتصال أو إغلاق الموقع، الذهاب فوراً لصفحة الصيانة
-      location.replace("/maintenance.html");
+      fetch("https://api.quizora.online/api/health?_t=" + Date.now(), {
+        headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
+        cache: "no-store",
+        credentials: "include"
+      })
+      .then(function(r2) { return r2.ok ? r2.json() : null; })
+      .then(function(d2) {
+        if (d2 && d2.maintenance === true) {
+          location.replace("/maintenance.html");
+          return;
+        }
+        if (d2 && d2.ok === true) {
+          checkNetworkAndShow();
+          return;
+        }
+        location.replace("/maintenance.html");
+      })
+      .catch(function() {
+        location.replace("/maintenance.html");
+      });
     });
   } else {
     checkNetworkAndShow();
@@ -108,14 +126,17 @@
 
   function checkNetworkAndShow() {
     var bases = [];
-    // Always try same-origin first (empty string = relative URL)
-    bases.push("");
     try {
       if (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string" && window.APP_CONFIG.apiBaseUrl !== "") {
         bases.push(window.APP_CONFIG.apiBaseUrl);
       }
     } catch(_) {}
     bases.push("https://api.quizora.online");
+    if (isLocalHost) {
+      bases.unshift("");
+    } else {
+      bases.push("");
+    }
 
     var tried = 0;
     function tryNextBase() {

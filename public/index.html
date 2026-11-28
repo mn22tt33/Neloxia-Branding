@@ -23,8 +23,8 @@
   var appConfig = window.APP_CONFIG || {};
 
   // When loaded on localhost or on the tunnel origin directly, use relative API calls.
-  // When loaded on quizora.movb.workers.dev or any other host, route to the live tunnel.
-  if (isLocalHost || isTunnel || location.origin === backendTunnel || hostname === "quizora.online") {
+  // When loaded on quizora.online or any other host, route to the live tunnel (https://api.quizora.online).
+  if (isLocalHost || isTunnel || location.origin === backendTunnel) {
     appConfig.apiBaseUrl = "";
   } else {
     appConfig.apiBaseUrl = backendTunnel;
@@ -39,7 +39,7 @@
 (function() {
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
   var key = "quizora_user_session_v1";
-  var base = (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string") ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
+  var base = (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string" && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
 
   // تحويل زوار الرابط القديم workers.dev تلقائياً إلى quizora.online مع نقل الجلسة إن وُجدت
   if (location.hostname.indexOf("workers.dev") !== -1) {
@@ -78,7 +78,8 @@
   // 1. فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة ويُمنع التحويل لتسجيل الدخول
   if (!isLocalHost) {
     try {
-      fetch((base ? base.replace(/\/+$/, "") : "") + "/api/health?_t=" + Date.now(), {
+      var healthUrl = (base ? base.replace(/\/+$/, "") : "https://api.quizora.online") + "/api/health?_t=" + Date.now();
+      fetch(healthUrl, {
         headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
         cache: "no-store",
         credentials: "include"
@@ -95,7 +96,26 @@
         checkLoginFlow();
       })
       .catch(function() {
-        location.replace("/maintenance.html");
+        fetch("https://api.quizora.online/api/health?_t=" + Date.now(), {
+          headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
+          cache: "no-store",
+          credentials: "include"
+        })
+        .then(function(r2) { return r2.ok ? r2.json() : null; })
+        .then(function(d2) {
+          if (d2 && d2.maintenance === true) {
+            location.replace("/maintenance.html");
+            return;
+          }
+          if (d2 && d2.ok === true) {
+            checkLoginFlow();
+            return;
+          }
+          location.replace("/maintenance.html");
+        })
+        .catch(function() {
+          location.replace("/maintenance.html");
+        });
       });
     } catch(_) {
       location.replace("/maintenance.html");
@@ -2319,20 +2339,22 @@
   var localPythonBase = isLocalHost ? (location.port === "8700" ? "" : location.protocol + "//" + location.hostname + ":8700") : "";
 
   var API_BASE_CANDIDATES = [
-    "",
     configuredApiBase,
-    "https://api.quizora.online",
-    localPythonBase
+    "https://api.quizora.online"
   ].filter(function(base){
-    return typeof base === "string";
-  }).map(function(base){
-    return base.replace(/\/+$/, "");
+    return typeof base === "string" && base.length > 0;
   });
+  if (isLocalHost || location.origin === "https://api.quizora.online") {
+    API_BASE_CANDIDATES.unshift("");
+    if (localPythonBase) API_BASE_CANDIDATES.push(localPythonBase);
+  } else {
+    API_BASE_CANDIDATES.push("");
+  }
   // إزالة التكرارات
   API_BASE_CANDIDATES = API_BASE_CANDIDATES.filter(function(item, pos, self) {
     return self.indexOf(item) === pos;
   });
-  if (!API_BASE_CANDIDATES.length) API_BASE_CANDIDATES = [""];
+  if (!API_BASE_CANDIDATES.length) API_BASE_CANDIDATES = ["https://api.quizora.online"];
 
   function rememberTunnelBase(value){
     try {
