@@ -1082,12 +1082,34 @@ class QureoSolver:
             is_choice = bool(choices) or ("choice" in talk_type) or ("survey" in talk_type)
             has_codes = bool(body.get("codes")) or bool(body.get("placeholders")) or ("codes" in talk)
             stored_entry = key.get(talk_id) or key.get(str(talk_id))
-            is_stored_code = bool(stored_entry and isinstance(stored_entry, (list, tuple)) and stored_entry[0] in ("code", "description", "partial"))
+            if not stored_entry:
+                tid_str = str(talk_id)
+                for k, v in key.items():
+                    k_str = str(k)
+                    if k_str and not k_str.startswith("_obj_") and len(k_str) >= 5:
+                        if tid_str.endswith(k_str) or k_str.endswith(tid_str):
+                            stored_entry = v
+                            break
+            if not stored_entry:
+                lid_stored = key.get(lid) or key.get(str(lid))
+                if lid_stored:
+                    stored_entry = lid_stored
+
+            is_stored_code = bool(
+                stored_entry and (
+                    (isinstance(stored_entry, (list, tuple)) and stored_entry[0] in ("code", "description", "partial"))
+                    or (isinstance(stored_entry, dict) and (stored_entry.get("kind") in ("code", "description", "partial") or "code" in stored_entry or "value" in stored_entry))
+                    or isinstance(stored_entry, str)
+                )
+            )
             is_code = (
-                talk_type in ("try", "try_large", "puzzle")
+                talk_type in ("try", "try_large", "puzzle", "code", "program", "editor", "exercise", "practice", "lecture")
                 or ("try" in talk_type)
+                or ("code" in talk_type)
+                or ("program" in talk_type)
                 or has_codes
                 or is_stored_code
+                or bool(body.get("code") or body.get("sample_code") or body.get("model_answer") or body.get("default_code") or body.get("initial_code"))
             )
 
             # الفقرات التي ليست أسئلة أو تحديات برمجية هي شرائح شرح وحوار مع المعلم ولا تتطلب إجابة في كيريو
@@ -1311,6 +1333,28 @@ class QureoSolver:
                             }
                         }
                     })
+                if r.status not in (200, 201, 204):
+                    r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", {
+                        "value": {
+                            "answer": str(code_val),
+                            "code": str(code_val),
+                            "lang": lang_str
+                        }
+                    })
+                if r.status not in (200, 201, 204):
+                    r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", {
+                        "value": str(code_val)
+                    })
+                # ضمان إرسال كود التحدي إلى مسارات المحاضرة التراكمية في المنصة
+                for ans_kind in ("description", "code"):
+                    try:
+                        self._req("PUT", f"/api/study/students/lectures/{lid}/answer/{ans_kind}", {"answer_code": str(code_val)})
+                    except Exception:
+                        pass
+                try:
+                    self._req("PUT", f"/api/study/students/lectures/{lid}/code", {"code": str(code_val), "lang": lang_str})
+                except Exception:
+                    pass
                 if r.status in (200, 201, 204):
                     solved_count += 1
                     print(f"   💻 [تحدي برمجي داخل الشرح] المحاضرة {lid} - تم إرسال كود التحدي للفقرة {talk_id}", flush=True)
@@ -1318,10 +1362,7 @@ class QureoSolver:
                     unresolved_talk_ids.append(talk_id)
 
         if unresolved_talk_ids:
-            print(
-                f"   ℹ️ تم حل التحديات المتاحة في المحاضرة {lid}؛ فقرات اعتمدت آلياً: {len(unresolved_talk_ids)}",
-                flush=True,
-            )
+            raise RuntimeError(f"المحاضرة {lid}: بقيت فقرات/أسئلة غير محلولة: {unresolved_talk_ids}")
 
         return solved_count
 
@@ -1554,7 +1595,7 @@ class QureoSolver:
             # -------------------------------------------------------------
             # الحالة 1: سؤال اختيار من متعدد داخل محادثة الشرح (choice)
             # -------------------------------------------------------------
-            if kind == "choice" or (stored and kind != "description"):
+            if kind in ("choice", "survey"):
                 target_idx = 0
                 if val is not None:
                     last_digit = str(val)[-1]
@@ -1666,7 +1707,9 @@ class QureoSolver:
             if editor is None:
                 return bool(kind == "choice" and choice_clicked)
 
-            code = str(val or "") if kind == "description" else ""
+            code = str(val or "") if kind in ("description", "code") else ""
+            if not code and stored and val is not None:
+                code = str(val)
             if not code:
                 return False
             try:
@@ -1759,7 +1802,7 @@ class QureoSolver:
             challenge_checked = False
             try:
                 lecture_data = self.api_get_json(f"/api/study/lectures/{lid}", None)
-                if lecture_data is None:
+                if lecture_data is None or not isinstance(lecture_data, dict):
                     lecture_data = self.api_get_json(f"/api/study/students/lectures/{lid}", None)
                 if isinstance(lecture_data, dict):
                     raw = lecture_data.get("data")
@@ -1767,12 +1810,17 @@ class QureoSolver:
                         lecture_data = raw
                 talks = lecture_data.get("talks") if isinstance(lecture_data, dict) else None
                 cnt = self._solve_lecture_talks(lid, cid, talks if isinstance(talks, list) else None)
+                if not talks:
+                    try:
+                        self.solve_lecture(lid, cid, lec)
+                    except Exception:
+                        pass
                 challenge_checked = True
                 if cnt:
                     print(f"   ✅ محاضرة {lec.get('seq')}: تم حل {cnt} تحدي وفقرة داخل الشرح", flush=True)
             except Exception as e:
                 print(f"   ℹ️ فحص API لتحديات المحاضرة {lid}: {str(e)[:120]}", flush=True)
-                if self.page is not None:
+                if getattr(self, "page", None) is not None:
                     try:
                         browser_solved = self.solve_lecture_in_browser(lid, cid, lec)
                         challenge_checked = browser_solved is True
@@ -2228,8 +2276,9 @@ class QureoSolver:
         chapters = section.get("chapters", [])
         if not chapters:
             raise RuntimeError("لم تُرجع المنصة أي فصول؛ لن أعتبر المسار مكتملًا.")
-        if self.max_chapters and self.max_chapters > 0:
-            chapters = [ch for ch in chapters if int(ch.get("seq", 0) or 0) <= self.max_chapters] or chapters[:self.max_chapters]
+        max_ch = getattr(self, "max_chapters", None)
+        if max_ch and max_ch > 0:
+            chapters = [ch for ch in chapters if int(ch.get("seq", 0) or 0) <= max_ch] or chapters[:max_ch]
         progress = self.api_get_json(
             f"/api/study/students/sections/{section_id}/chapters", None
         )
@@ -2472,7 +2521,7 @@ class QureoSolver:
             raise RuntimeError("تم إيقاف التشغيل بواسطة المستخدم")
         cid, name = ch["id"], ch.get("name", "")
         qcount, test_type = ch.get("question_count", 0), ch.get("test_type", "review")
-        self.complete_chapter_lectures(cid, chapter_details, lecture_progress, force_review=False)
+        self.complete_chapter_lectures(cid, chapter_details, lecture_progress, force_review=True)
         if qcount:
             res = self.solve_test(cid, test_type)
             if res.get("ok") or res.get("perfect") or (res.get("correct", 0) and res.get("correct") >= res.get("total", 1)):

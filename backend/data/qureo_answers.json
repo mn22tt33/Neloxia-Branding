@@ -14,7 +14,7 @@
   ],
   "511001030": [
    "description",
-   "print(\"programming\")"
+   "print(\"Hello\")"
   ],
   "511001040": [
    "description",
@@ -40,7 +40,7 @@
    ],
    "511001030": [
     "description",
-    "print(\"programming\")"
+    "print(\"Hello\")"
    ],
    "511001040": [
     "description",
