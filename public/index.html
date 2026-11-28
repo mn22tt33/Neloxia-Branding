@@ -24,13 +24,13 @@
 
   // When loaded on localhost or on the tunnel origin directly, use relative API calls.
   // When loaded on quizora.movb.workers.dev or any other host, route to the live tunnel.
-  if (isLocalHost || isTunnel || location.origin === backendTunnel) {
+  if (isLocalHost || isTunnel || location.origin === backendTunnel || hostname === "quizora.online") {
     appConfig.apiBaseUrl = "";
   } else {
     appConfig.apiBaseUrl = backendTunnel;
   }
 
-  appConfig.workerUrl = "https://quizora.movb.workers.dev";
+  appConfig.workerUrl = "https://quizora.online";
   appConfig.backendMode = "local";
   window.APP_CONFIG = appConfig;
 })();
@@ -39,7 +39,7 @@
 (function() {
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
   var key = "quizora_user_session_v1";
-  var base = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
+  var base = (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string") ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
 
   // تحويل زوار الرابط القديم workers.dev تلقائياً إلى quizora.online مع نقل الجلسة إن وُجدت
   if (location.hostname.indexOf("workers.dev") !== -1) {
@@ -197,7 +197,7 @@
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.addEventListener("message", function(event){
       if (event.data && event.data.type === "SW_UPDATED") {
-        var swVer = event.data.version || "2.4.12";
+        var swVer = event.data.version || "2.4.13";
         if (!sessionStorage.getItem("sw_reloaded_flag_" + swVer)) {
           sessionStorage.setItem("sw_reloaded_flag_" + swVer, "1");
           window.location.reload(true);
@@ -205,7 +205,7 @@
       }
     });
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("/sw.js?v=2.4.12", {
+      navigator.serviceWorker.register("/sw.js?v=2.4.13", {
         updateViaCache: "none"
       }).then(function(registration){
         return registration.update();
@@ -1977,7 +1977,7 @@
     <img class="brand-logo" src="/assets/quizora-logo.png" alt="شعار QUIZORA الجديد">
     <div class="brand-copy">
       <h1>QUIZORA</h1>
-      <span class="brand-version" aria-label="الإصدار 2.4.12">v2.4.12</span>
+      <span class="brand-version" aria-label="الإصدار 2.4.13">v2.4.13</span>
     </div>
   </div>
   <div id="headerQuotaBadge" class="header-quota-badge">
@@ -2305,7 +2305,7 @@
       <span>التحديثات والروابط الجديدة تُنشر في الجروب مباشرة أولاً بأول</span>
     </div>
     
-    <div class="server-offline-version">QUIZORA • v2.4.12</div>
+    <div class="server-offline-version">QUIZORA • v2.4.13</div>
   </main>
 </div>
 
@@ -2320,12 +2320,12 @@
   var localPythonBase = isLocalHost ? (location.port === "8700" ? "" : location.protocol + "//" + location.hostname + ":8700") : "";
 
   var API_BASE_CANDIDATES = [
-    location.origin,
+    "",
     configuredApiBase,
     "https://api.quizora.online",
     localPythonBase
   ].filter(function(base){
-    return Boolean(base && base.trim());
+    return typeof base === "string";
   }).map(function(base){
     return base.replace(/\/+$/, "");
   });
@@ -2333,7 +2333,7 @@
   API_BASE_CANDIDATES = API_BASE_CANDIDATES.filter(function(item, pos, self) {
     return self.indexOf(item) === pos;
   });
-  if (!API_BASE_CANDIDATES.length) API_BASE_CANDIDATES = [location.origin];
+  if (!API_BASE_CANDIDATES.length) API_BASE_CANDIDATES = [""];
 
   function rememberTunnelBase(value){
     try {
@@ -3458,7 +3458,7 @@
     });
   }
 
-  var APP_VERSION = "2.4.12";
+  var APP_VERSION = "2.4.13";
   function liveHealthWatchdog(){
     if (isLocalHost) return;
     apiFetch("/api/health?_t=" + Date.now(), { cache: "no-store" })
