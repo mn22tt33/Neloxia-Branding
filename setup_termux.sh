@@ -18,22 +18,32 @@ echo -e "${BLUE}======================================================${NC}"
 # 1. التحقق من بيئة Termux وتحديث الحزم
 echo -e "\n${YELLOW}[1/4] تحديث حزم Termux وتثبيت البرمجيات الأساسية...${NC}"
 pkg update -y
-pkg install -y python php git curl wget
+pkg install -y python php git curl wget proot
 
 # 2. تثبيت مكتبات بايثون المطلوبة
 echo -e "\n${YELLOW}[2/4] تثبيت مكتبات Python...${NC}"
 pip install --no-cache-dir python-dotenv requests
 
-# 3. تثبيت أداة Cloudflared الخاصة بكلاودفلير
+# 3. تثبيت أداة Cloudflared الخاصة بكلاودفلير بنسخة أندرويد
 echo -e "\n${YELLOW}[3/4] فحص وتثبيت أداة Cloudflared لنظام الهاتف...${NC}"
 
-ARCH=$(uname -m)
-CF_BIN="$PREFIX/bin/cloudflared"
+# حذف أي ملف سابق غير متوافق
+rm -f "$PREFIX/bin/cloudflared" 2>/dev/null || true
 
-if command -v cloudflared &> /dev/null; then
-    echo -e "${GREEN}✓ أداة cloudflared مثبتة بالفعل وجاهزة!${NC}"
+# محاولة التثبيت عبر مستودع Termux الرسمي أولاً
+echo -e "${BLUE}جاري تثبيت cloudflared من مستودعات Termux...${NC}"
+pkg install -y tur-repo 2>/dev/null || true
+pkg install -y cloudflared 2>/dev/null || true
+
+# التحقق هل نجح التثبيت المباشر
+if command -v cloudflared &> /dev/null && cloudflared --version &> /dev/null; then
+    echo -e "${GREEN}✓ تم تثبيت cloudflared بنجاح وبشكل متوافق مع أندرويد!${NC}"
 else
-    echo -e "${BLUE}جاري تحميل cloudflared المتوافقة مع معمارية (${ARCH})...${NC}"
+    echo -e "${YELLOW}جاري تحميل النسخة مع تفعيل دعم proot للأندرويد...${NC}"
+    ARCH=$(uname -m)
+    CF_RAW="$PREFIX/libexec/cloudflared-bin"
+    mkdir -p "$PREFIX/libexec"
+
     if [[ "$ARCH" == "aarch64" || "$ARCH" == "arm64" ]]; then
         DOWNLOAD_URL="https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-arm64"
     elif [[ "$ARCH" == *"arm"* ]]; then
@@ -42,9 +52,16 @@ else
         DOWNLOAD_URL="https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64"
     fi
 
-    curl -L "$DOWNLOAD_URL" -o "$CF_BIN"
-    chmod +x "$CF_BIN"
-    echo -e "${GREEN}✓ تم تثبيت cloudflared بنجاح في: ${CF_BIN}${NC}"
+    curl -L "$DOWNLOAD_URL" -o "$CF_RAW"
+    chmod +x "$CF_RAW"
+
+    # إنشاء سكريبت تشغيل وسيط عبر proot لتخطي قيد Linker e_type: 2
+    cat << 'WRAPPER' > "$PREFIX/bin/cloudflared"
+#!/data/data/com.termux/files/usr/bin/bash
+exec proot -0 "$PREFIX/libexec/cloudflared-bin" "$@"
+WRAPPER
+    chmod +x "$PREFIX/bin/cloudflared"
+    echo -e "${GREEN}✓ تم تثبيت وإعداد cloudflared بنجاح عبر نظام التشغيل الآمن!${NC}"
 fi
 
 # 4. إعداد الصلاحيات

@@ -20,9 +20,9 @@ echo -e "${BLUE}======================================================${NC}"
 echo -e "${CYAN}        ⚡ منصة QUIZORA - وضع التشغيل على الهاتف       ${NC}"
 echo -e "${BLUE}======================================================${NC}"
 
-# فحص ما إذا كان التثبيت قد تم مسبقاً، وإذا لم يتم، تشغيل التثبيت تلقائياً
-if [ ! -f "$SCRIPT_DIR/.setup_completed" ] || ! command -v cloudflared &> /dev/null; then
-    echo -e "${YELLOW}⚙️ لم يتم العثور على المتطلبات، جاري التثبيت التلقائي الآن...${NC}"
+# فحص ما إذا كان التثبيت قد تم مسبقاً والتأكد من قدرة cloudflared على العمل
+if [ ! -f "$SCRIPT_DIR/.setup_completed" ] || ! command -v cloudflared &> /dev/null || ! cloudflared --version &> /dev/null; then
+    echo -e "${YELLOW}⚙️ فحص المتطلبات وضبط حزمة cloudflared للأندرويد...${NC}"
     bash "$SCRIPT_DIR/setup_termux.sh"
 fi
 
