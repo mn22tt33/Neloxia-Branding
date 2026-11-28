@@ -551,7 +551,7 @@ CORS_ALLOWED_ORIGINS = {
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "https://quizora.movb.workers.dev",
-    "https://pool-disk-advertising-diane.trycloudflare.com",
+    "https://imprudent-written-stool.ngrok-free.dev",
 }
 
 STATIC_ROUTES = {

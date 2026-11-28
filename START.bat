@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
-title QUIZORA - تشغيل الخوادم (نفق مجاني بلا حدود)
+title QUIZORA - تشغيل الخوادم والربط العام
 echo ========================================================
-echo        QUIZORA - تشغيل خوادم المنصة (Cloudflare Tunnel)
+echo        QUIZORA - تشغيل خوادم المنصة والربط العام
 echo ========================================================
 echo.
 
@@ -28,17 +28,20 @@ start /B "QUIZORA Web" php -S 127.0.0.1:8080 -t public > web.log 2>&1
 
 ping 127.0.0.1 -n 2 >nul
 
-echo [4/4] بدء النفق المجاني (Cloudflare) + تحديث الروابط تلقائيا...
-start "QUIZORA Auto-Tunnel" python auto_tunnel.py
+echo [4/4] بدء نفق ngrok برابطك الثابت...
+if exist "%LOCALAPPDATA%\Microsoft\WinGet\Links\ngrok.exe" (
+    start /B "QUIZORA Tunnel" "%LOCALAPPDATA%\Microsoft\WinGet\Links\ngrok.exe" http 8700 --url https://imprudent-written-stool.ngrok-free.dev > tunnel.log 2>&1
+) else (
+    start /B "QUIZORA Tunnel" ngrok http 8700 --url https://imprudent-written-stool.ngrok-free.dev > tunnel.log 2>&1
+)
 
 ping 127.0.0.1 -n 3 >nul
 
 echo.
 echo ========================================================
-echo   تم تشغيل QUIZORA بنجاح!
-echo   - النفق: Cloudflare Tunnel (مجاني بلا حدود)
-echo   - الرابط يتحدث تلقائيا عند كل تشغيل
+echo   تم تشغيل QUIZORA بنجاح والربط مكتمل!
 echo   - رابط الموقع العام:  https://quizora.movb.workers.dev
+echo   - رابط النفق الثابت:  https://imprudent-written-stool.ngrok-free.dev
 echo   - الواجهة المحلية:   http://127.0.0.1:8080/
 echo   - لوحة الإدارة:      http://127.0.0.1:8080/admin
 echo   - محرك الباك إند:    http://127.0.0.1:8700/
