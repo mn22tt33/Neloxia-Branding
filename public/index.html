@@ -18,7 +18,7 @@
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(hostname);
   if (isLocalHost) document.documentElement.classList.add("is-localhost");
   var isTunnel = /^[a-z0-9-]+\.(ngrok-free\.dev|ngrok-free\.app|ngrok\.io|trycloudflare\.com)$/i.test(hostname);
-  var backendTunnel = "https://peterson-scheduling-williams-arrive.trycloudflare.com";
+  var backendTunnel = "https://critics-pray-matching-eve.trycloudflare.com";
 
   var appConfig = window.APP_CONFIG || {};
 
@@ -60,7 +60,7 @@
       bases.push(window.APP_CONFIG.apiBaseUrl);
     }
   } catch(_) {}
-  bases.push("https://peterson-scheduling-williams-arrive.trycloudflare.com");
+  bases.push("https://critics-pray-matching-eve.trycloudflare.com");
   bases.push("");
 
   var tried = 0;
