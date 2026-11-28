@@ -107,7 +107,7 @@
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.addEventListener("message", function(event){
       if (event.data && event.data.type === "SW_UPDATED") {
-        var swVer = event.data.version || "2.4.10";
+        var swVer = event.data.version || "2.4.11";
         if (!sessionStorage.getItem("sw_reloaded_flag_" + swVer)) {
           sessionStorage.setItem("sw_reloaded_flag_" + swVer, "1");
           window.location.reload(true);
@@ -115,7 +115,7 @@
       }
     });
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("/sw.js?v=2.4.10", {
+      navigator.serviceWorker.register("/sw.js?v=2.4.11", {
         updateViaCache: "none"
       }).then(function(registration){
         return registration.update();
@@ -1887,7 +1887,7 @@
     <img class="brand-logo" src="/assets/quizora-logo.png" alt="شعار QUIZORA الجديد">
     <div class="brand-copy">
       <h1>QUIZORA</h1>
-      <span class="brand-version" aria-label="الإصدار 2.4.10">v2.4.10</span>
+      <span class="brand-version" aria-label="الإصدار 2.4.11">v2.4.11</span>
     </div>
   </div>
   <div id="headerQuotaBadge" class="header-quota-badge">
@@ -2215,7 +2215,7 @@
       <span>التحديثات والروابط الجديدة تُنشر في الجروب مباشرة أولاً بأول</span>
     </div>
     
-    <div class="server-offline-version">QUIZORA • v2.4.10</div>
+    <div class="server-offline-version">QUIZORA • v2.4.11</div>
   </main>
 </div>
 
@@ -3363,7 +3363,7 @@
     });
   }
 
-  var APP_VERSION = "2.4.10";
+  var APP_VERSION = "2.4.11";
   function liveHealthWatchdog(){
     if (isLocalHost) return;
     apiFetch("/api/health?_t=" + Date.now(), { cache: "no-store" })
@@ -4597,44 +4597,43 @@
     if (!input) return;
     var text = (e.clipboardData || window.clipboardData).getData("text");
     if (!text) return;
-    if (!text.includes("\n") && !text.includes(":") && !text.includes(",") && !text.includes("\t")) return;
 
-    e.preventDefault();
-    var parsed = text.split(/\r?\n/).map(function(line){
-      var trimmed = line.trim();
-      if (!trimmed) return null;
-      var parts = trimmed.split(/[\s,;:\t]+/);
-      if (parts.length < 2) return null;
-      var code = parts[0].trim();
-      var pw = parts.slice(1).join(" ").trim();
-      if (!code || !pw) return null;
-      return { code: code, password: pw };
-    }).filter(Boolean);
+    // Check if user is pasting a multi-account or code:password pair
+    var lines = text.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
+    var parsed = [];
+    for (var k = 0; k < lines.length; k++) {
+      var parts = lines[k].split(/[\s,;:\t]+/);
+      if (parts.length >= 2 && parts[0] && parts[1]) {
+        parsed.push({ code: parts[0].trim(), password: parts.slice(1).join(" ").trim() });
+      }
+    }
 
-    if (!parsed.length){
-      toast("راجع الكود وكلمة السر وحاول تاني.");
+    // Only take over if user actually pasted multiple accounts or a valid code:password pair
+    if (parsed.length > 0 && (lines.length > 1 || parsed.length > 1 || (text.includes(":") && parsed[0].password))) {
+      e.preventDefault();
+      invalidateResults();
+      var row = input.closest(".account");
+      var idx = Number(row.getAttribute("data-i"));
+      var existing = state.accounts.map(function(x){ return x.code.trim(); });
+      var seen = {};
+      var toAdd = parsed.filter(function(p){
+        if (existing.indexOf(p.code) !== -1 || seen[p.code]) return false;
+        seen[p.code] = true;
+        return true;
+      });
+      if (state.accounts[idx] && !state.accounts[idx].code.trim()){
+        state.accounts.splice(idx, 1);
+      }
+      state.accounts = state.accounts.concat(toAdd);
+      if (!state.accounts.length) state.accounts.push({ code: "", password: "" });
+      renderAccounts();
+      persistWizardState();
+      toast("تم إدخال " + toAdd.length + " حساب بنجاح!");
       return;
     }
 
-    // Replace the current blank row + append the rest, and skip duplicates
-    invalidateResults();
-    var row = input.closest(".account");
-    var idx = Number(row.getAttribute("data-i"));
-    var existing = state.accounts.map(function(x){ return x.code.trim(); });
-    var seen = {};
-    var toAdd = parsed.filter(function(p){
-      if (existing.indexOf(p.code) !== -1 || seen[p.code]) return false;
-      seen[p.code] = true;
-      return true;
-    });
-    if (state.accounts[idx] && !state.accounts[idx].code.trim()){
-      state.accounts.splice(idx, 1);
-    }
-    state.accounts = state.accounts.concat(toAdd);
-    if (!state.accounts.length) state.accounts.push({ code: "", password: "" });
-    renderAccounts();
-    persistWizardState();
-    toast("تم إدخال " + toAdd.length + " حساب بنجاح!");
+    // Otherwise: It's just a single code being pasted normally into the input.
+    // Do NOT preventDefault, and do NOT show any error toast!
   });
 
   // Boot
