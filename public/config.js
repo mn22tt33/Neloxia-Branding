@@ -10,7 +10,7 @@
 
   // When loaded on localhost, tunnel origin, or quizora.online directly, use relative API calls.
   // This completely eliminates cross-origin issues and keeps all cookies on the verified domain.
-  if (isLocalHost || isTunnel || location.origin === backendTunnel || hostname === "quizora.online") {
+  if (isLocalHost || isTunnel || location.origin === backendTunnel) {
     appConfig.apiBaseUrl = "";
   } else {
     appConfig.apiBaseUrl = backendTunnel;

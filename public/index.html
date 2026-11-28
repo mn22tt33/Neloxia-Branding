@@ -2146,10 +2146,9 @@
             <span class="track-copy"><b>حكومي</b><small>المحتوى العربي</small></span>
             <span class="selection-check" aria-hidden="true">✓</span>
           </button>
-          <button type="button" class="track-card" data-track="languages" aria-pressed="false">
+          <button type="button" class="track-card is-disabled" data-track="languages" disabled aria-disabled="true" title="قسم اللغات مغلق حالياً" style="cursor:not-allowed;opacity:0.55;filter:grayscale(0.6);">
             <span class="track-symbol track-symbol-alt" aria-hidden="true">EN</span>
-            <span class="track-copy"><b>لغات</b><small>المحتوى الإنجليزي</small></span>
-            <span class="selection-check" aria-hidden="true">✓</span>
+            <span class="track-copy"><b>لغات</b><small style="color:#ef4444;font-weight:700;">مغلق مؤقتاً</small></span>
           </button>
         </div>
       </section>
@@ -3744,10 +3743,23 @@
   }
 
   function renderStep1(){
+    if (state.track === "languages") {
+      state.track = "general";
+      state.lang = "ar";
+      state.subject = "7";
+    }
     $$(".track-card").forEach(function(card){
+      var t = card.getAttribute("data-track");
+      if (t === "languages") {
+        card.disabled = true;
+        card.classList.add("is-disabled");
+        card.setAttribute("aria-disabled", "true");
+        card.classList.remove("selected");
+        card.setAttribute("aria-pressed", "false");
+        return;
+      }
       card.disabled = false;
       card.removeAttribute("aria-disabled");
-      var t = card.getAttribute("data-track");
       var selected = (t === (state.track || "general"));
       card.classList.toggle("selected", selected);
       card.setAttribute("aria-pressed", selected ? "true" : "false");
@@ -4596,7 +4608,7 @@
   /* ===== Events ===== */
   document.addEventListener("click", function(e){
     var trackCard = e.target.closest(".track-card");
-    if (trackCard && !trackCard.disabled){
+    if (trackCard && !trackCard.disabled && trackCard.getAttribute("data-track") !== "languages"){
       var selectedTrack = trackCard.getAttribute("data-track");
       if (state.track !== selectedTrack) invalidateResults();
       state.track = selectedTrack;
