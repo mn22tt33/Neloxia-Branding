@@ -18,7 +18,7 @@
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(hostname);
   if (isLocalHost) document.documentElement.classList.add("is-localhost");
   var isTunnel = /^[a-z0-9-]+\.(ngrok-free\.dev|ngrok-free\.app|ngrok\.io|trycloudflare\.com)$/i.test(hostname);
-  var backendTunnel = "https://associated-preceding-networking-references.trycloudflare.com";
+  var backendTunnel = "https://infringement-filtering-nam-relatively.trycloudflare.com";
 
   var appConfig = window.APP_CONFIG || {};
 
@@ -60,7 +60,7 @@
       bases.push(window.APP_CONFIG.apiBaseUrl);
     }
   } catch(_) {}
-  bases.push("https://associated-preceding-networking-references.trycloudflare.com");
+  bases.push("https://infringement-filtering-nam-relatively.trycloudflare.com");
   bases.push("");
 
   var tried = 0;
@@ -212,6 +212,10 @@
     font-size:12.5px;
     font-weight:800;
     transition:all .2s ease;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.22));
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #34D399;
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.2);
   }
   #headerQuotaDot{
     width:8px;
@@ -219,6 +223,8 @@
     border-radius:50%;
     display:inline-block;
     flex:none;
+    background: #10B981;
+    box-shadow: 0 0 8px #10B981;
     animation:pulseDot 2s infinite ease-in-out;
   }
   @keyframes pulseDot{
@@ -1023,10 +1029,14 @@
     #headerQuotaBadge{
       order:3!important;display:inline-flex!important;
       width:100%!important;max-width:100%!important;
-      min-height:34px!important;padding:5px 12px!important;
-      border-radius:10px!important;font-size:11.5px!important;font-weight:800!important;
+      min-height:36px!important;margin-top:6px!important;padding:6px 14px!important;
+      border-radius:12px!important;font-size:12px!important;font-weight:800!important;
       align-items:center!important;justify-content:center!important;text-align:center!important;
       box-sizing:border-box!important;cursor:pointer!important;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.25)) !important;
+      border: 1px solid rgba(16, 185, 129, 0.5) !important;
+      color: #34D399 !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), 0 0 12px rgba(16, 185, 129, 0.2) !important;
     }
     #headerQuotaText{
       max-width:none!important;white-space:nowrap!important;
@@ -3330,15 +3340,19 @@
               return false;
             }
             if (st && st.enabled === true) {
+              if (st.tunnel && typeof st.tunnel === "string" && st.tunnel.startsWith("http")) {
+                if (window.APP_CONFIG) window.APP_CONFIG.apiBaseUrl = st.tunnel;
+              }
               showMaintenanceOnMain(false);
               return true;
             }
-            if (!isLocalHost) showMaintenanceOnMain(true);
-            return false;
+            // إذا لم يتم تحديد الإغلاق صراحة، نترك الواجهة مفتوحة لتجنب شاشة الرابط اتغير بالخطأ
+            showMaintenanceOnMain(false);
+            return true;
           })
           .catch(function(){
-            if (!isLocalHost) showMaintenanceOnMain(true);
-            return false;
+            showMaintenanceOnMain(false);
+            return true;
           });
       });
     });
