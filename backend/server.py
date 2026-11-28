@@ -546,12 +546,14 @@ QUREO_BANK_PATH = os.path.join(DATA_DIR, "qureo_answers.json")
 PORTAL_LOGIN = "https://me-portal.qureo.education/oauth2/password-login"
 PORTAL_USERINFO = "https://me-portal.qureo.education/oauth2/userinfo"
 CORS_ALLOWED_ORIGINS = {
+    "https://quizora.online",
+    "https://api.quizora.online",
     "http://localhost:8700",
     "http://127.0.0.1:8700",
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "https://quizora.movb.workers.dev",
-    "https://imprudent-written-stool.ngrok-free.dev",
+    "https://api.quizora.online",
 }
 
 STATIC_ROUTES = {
