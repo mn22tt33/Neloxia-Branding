@@ -13,6 +13,30 @@
   var key = "quizora_user_session_v1";
   var base = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
 
+  function showLoginForm() {
+    var overlay = document.getElementById("loginGateOverlay");
+    if (overlay) overlay.style.display = "none";
+    var container = document.querySelector(".auth-container");
+    if (container) container.classList.add("is-active");
+    var topBar = document.querySelector(".top-bar");
+    if (topBar) topBar.classList.add("is-active");
+  }
+
+  function getLocalSession() {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) {
+        var m = document.cookie.match(/(?:^|;\s*)quizora_user_backup=([^;]+)/);
+        if (m) raw = decodeURIComponent(m[1]);
+      }
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.phone || u.id)) return u;
+      }
+    } catch(_) {}
+    return null;
+  }
+
   // تحويل زوار الرابط القديم workers.dev تلقائياً إلى quizora.online مع نقل الجلسة
   if (location.hostname.indexOf("workers.dev") !== -1) {
     try {
@@ -48,83 +72,63 @@
     } catch(_) {}
   }
 
-  // فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة وتمنع شاشة تسجيل الدخول
+  // فحص أولي للجلسة المحلية
+  if (getLocalSession()) {
+    location.replace("/");
+    return;
+  }
+
+  // فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة وتمنع شاشة تسجيل الدخول نهائياً
   if (!isLocalHost) {
-    try {
-      fetch(base.replace(/\/+$/, "") + "/api/health?_t=" + Date.now(), {
-        headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
-        cache: "no-store"
-      })
-      .then(function(r) { return r.json(); })
-      .then(function(data) {
-        if (data && data.maintenance === true) {
-          location.replace("/maintenance.html");
-        }
-      })
-      .catch(function() {});
-    } catch(_) {}
-  }
-
-  try {
-    var raw = localStorage.getItem(key);
-    if (!raw) {
-      var m = document.cookie.match(/(?:^|;\s*)quizora_user_backup=([^;]+)/);
-      if (m) raw = decodeURIComponent(m[1]);
-    }
-    if (raw) {
-      var u = JSON.parse(raw);
-      if (u && (u.phone || u.id)) {
-        location.replace("/");
-        return;
-      }
-    }
-  } catch(e){}
-
-  // محاولة سحب الجلسة من الرابط القديم quizora.movb.workers.dev تلقائياً عبر جسر iframe
-  if (!isLocalHost && location.hostname === "quizora.online") {
-    try {
-      var iframe = document.createElement("iframe");
-      iframe.style.display = "none";
-      iframe.src = "https://quizora.movb.workers.dev/auth_bridge.html";
-      document.documentElement.appendChild(iframe);
-      window.addEventListener("message", function(e) {
-        if (e.data && e.data.type === "QUIZORA_SESSION_TRANSFER" && e.data.session) {
-          try {
-            var us = JSON.parse(e.data.session);
-            if (us && (us.phone || us.id)) {
-              localStorage.setItem(key, e.data.session);
-              document.cookie = "quizora_user_backup=" + encodeURIComponent(e.data.session) + "; path=/; max-age=315360000; SameSite=Lax";
-              location.replace("/");
-            }
-          } catch(_) {}
-        }
-      });
-    } catch(_) {}
-  }
-
-  // فحص تسجيل الدخول التلقائي لنفس شبكة الواي فاي / الراوتر (Network IP)
-  var bases = [];
-  try {
-    if (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) {
-      bases.push(window.APP_CONFIG.apiBaseUrl);
-    }
-  } catch(_) {}
-  bases.push("https://api.quizora.online");
-  bases.push("");
-
-  var tried = 0;
-  function tryNextBase() {
-    if (tried >= bases.length) return;
-    var b = bases[tried++];
-    var url = (b ? b.replace(/\/+$/, "") : "") + "/api/auth/me";
-    fetch(url, {
-      method: "GET",
-      headers: {
-        "Accept": "application/json",
-        "ngrok-skip-browser-warning": "true"
-      },
+    var healthUrl = (base ? base.replace(/\/+$/, "") : "") + "/api/health?_t=" + Date.now();
+    fetch(healthUrl, {
+      headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
+      cache: "no-store",
       credentials: "include"
     })
+    .then(function(r) {
+      if (!r.ok) throw new Error("Health status " + r.status);
+      return r.json();
+    })
+    .then(function(data) {
+      if (data && data.maintenance === true) {
+        location.replace("/maintenance.html");
+        return;
+      }
+      // الموقع متاح! نتحقق من الشبكة (Wi-Fi IP)
+      checkNetworkAndShow();
+    })
+    .catch(function() {
+      // عند حدوث أي خطأ في الاتصال أو إغلاق الموقع، الذهاب فوراً لصفحة الصيانة
+      location.replace("/maintenance.html");
+    });
+  } else {
+    checkNetworkAndShow();
+  }
+
+  function checkNetworkAndShow() {
+    var bases = [];
+    try {
+      if (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) {
+        bases.push(window.APP_CONFIG.apiBaseUrl);
+      }
+    } catch(_) {}
+    bases.push("https://api.quizora.online");
+    bases.push("");
+
+    var tried = 0;
+    function tryNextBase() {
+      if (tried >= bases.length) {
+        showLoginForm();
+        return;
+      }
+      var b = bases[tried++];
+      var url = (b ? b.replace(/\/+$/, "") : "") + "/api/auth/me";
+      fetch(url, {
+        method: "GET",
+        headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "true" },
+        credentials: "include"
+      })
       .then(function(res) { return res.ok ? res.json() : null; })
       .then(function(data) {
         if (data && data.ok && data.user) {
@@ -138,8 +142,9 @@
       .catch(function() {
         tryNextBase();
       });
+    }
+    tryNextBase();
   }
-  tryNextBase();
 })();
 </script>
 <style>
@@ -647,11 +652,22 @@
     color: #fff;
     border-color: rgba(56, 189, 248, 0.4);
   }
+
+  /* إخفاء واجهة تسجيل الدخول افتراضياً لمنع ظهورها نهائياً إذا كان الموقع مغلقاً */
+  .auth-container, .top-bar {
+    display: none !important;
+  }
+  .auth-container.is-active, .top-bar.is-active {
+    display: block !important;
+  }
+  @keyframes gateSpin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
 
-
+<div id="loginGateOverlay" style="position:fixed;inset:0;background:#040914;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999999;">
+  <div style="width:42px;height:42px;border:3px solid rgba(56,189,248,0.2);border-top-color:#38bdf8;border-radius:50%;animation:gateSpin 0.7s linear infinite;"></div>
+</div>
 
 <div class="auth-container">
   <div class="brand-header">

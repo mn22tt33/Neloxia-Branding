@@ -78,11 +78,15 @@
   // 1. فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة ويُمنع التحويل لتسجيل الدخول
   if (!isLocalHost) {
     try {
-      fetch(base.replace(/\/+$/, "") + "/api/health?_t=" + Date.now(), {
+      fetch((base ? base.replace(/\/+$/, "") : "") + "/api/health?_t=" + Date.now(), {
         headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
-        cache: "no-store"
+        cache: "no-store",
+        credentials: "include"
       })
-      .then(function(r) { return r.json(); })
+      .then(function(r) {
+        if (!r.ok) throw new Error("Health non-ok: " + r.status);
+        return r.json();
+      })
       .then(function(data) {
         if (data && data.maintenance === true) {
           location.replace("/maintenance.html");
@@ -91,10 +95,10 @@
         checkLoginFlow();
       })
       .catch(function() {
-        checkLoginFlow();
+        location.replace("/maintenance.html");
       });
     } catch(_) {
-      checkLoginFlow();
+      location.replace("/maintenance.html");
     }
   } else {
     checkLoginFlow();
