@@ -2320,13 +2320,18 @@
   var localPythonBase = isLocalHost ? (location.port === "8700" ? "" : location.protocol + "//" + location.hostname + ":8700") : "";
 
   var API_BASE_CANDIDATES = [
+    location.origin,
     configuredApiBase,
-    localPythonBase,
-    location.origin
+    "https://api.quizora.online",
+    localPythonBase
   ].filter(function(base){
     return Boolean(base && base.trim());
   }).map(function(base){
     return base.replace(/\/+$/, "");
+  });
+  // إزالة التكرارات
+  API_BASE_CANDIDATES = API_BASE_CANDIDATES.filter(function(item, pos, self) {
+    return self.indexOf(item) === pos;
   });
   if (!API_BASE_CANDIDATES.length) API_BASE_CANDIDATES = [location.origin];
 
@@ -2947,7 +2952,7 @@
       requestOptions.headers = headers;
 
       return fetch(base + path, requestOptions).then(function(res){
-        if (res.status === 404 && index + 1 < bases.length) {
+        if ((res.status === 404 || res.status === 403 || res.status === 502) && index + 1 < bases.length) {
           return tryBase(index + 1);
         }
         return res;
