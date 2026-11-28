@@ -37,63 +37,93 @@
 </script>
 <script>
 (function() {
+  var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
   var key = "quizora_user_session_v1";
-  try {
-    var raw = localStorage.getItem(key);
-    if (!raw) {
-      var m = document.cookie.match(/(?:^|;\s*)quizora_user_backup=([^;]+)/);
-      if (m) {
-        raw = decodeURIComponent(m[1]);
-        try { localStorage.setItem(key, raw); } catch(_) {}
-      }
-    }
-    if (raw) {
-      var u = JSON.parse(raw);
-      if (u && (u.phone || u.id)) return; // logged in
-    }
-  } catch(e) {}
+  var base = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
 
-  // If not logged in locally, check if this device is on an already-authenticated Wi-Fi network before redirecting
-  var bases = [];
-  try {
-    if (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) {
-      bases.push(window.APP_CONFIG.apiBaseUrl);
-    }
-  } catch(_) {}
-  bases.push("https://api.quizora.online");
-  bases.push("");
-
-  var tried = 0;
-  function checkNetworkAuth() {
-    if (tried >= bases.length) {
-      location.replace("/login.html");
-      return;
-    }
-    var base = bases[tried++];
-    var url = (base ? base.replace(/\/+$/, "") : "") + "/api/auth/me";
-    fetch(url, {
-      method: "GET",
-      headers: {
-        "Accept": "application/json",
-        "ngrok-skip-browser-warning": "true"
-      },
-      credentials: "include"
-    })
-      .then(function(res) { return res.ok ? res.json() : null; })
+  // 1. فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة ويُمنع التحويل لتسجيل الدخول
+  if (!isLocalHost) {
+    try {
+      fetch(base.replace(/\/+$/, "") + "/api/health?_t=" + Date.now(), {
+        headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
+        cache: "no-store"
+      })
+      .then(function(r) { return r.json(); })
       .then(function(data) {
-        if (data && data.ok && data.user) {
-          localStorage.setItem(key, JSON.stringify(data.user));
-          document.cookie = "quizora_user_backup=" + encodeURIComponent(JSON.stringify(data.user)) + "; path=/; max-age=315360000; SameSite=Lax";
-          location.reload();
-        } else {
-          checkNetworkAuth();
+        if (data && data.maintenance === true) {
+          location.replace("/maintenance.html");
+          return;
         }
+        checkLoginFlow();
       })
       .catch(function() {
-        checkNetworkAuth();
+        checkLoginFlow();
       });
+    } catch(_) {
+      checkLoginFlow();
+    }
+  } else {
+    checkLoginFlow();
   }
-  checkNetworkAuth();
+
+  function checkLoginFlow() {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) {
+        var m = document.cookie.match(/(?:^|;\s*)quizora_user_backup=([^;]+)/);
+        if (m) {
+          raw = decodeURIComponent(m[1]);
+          try { localStorage.setItem(key, raw); } catch(_) {}
+        }
+      }
+      if (raw) {
+        var u = JSON.parse(raw);
+        if (u && (u.phone || u.id)) return; // logged in
+      }
+    } catch(e) {}
+
+    // If not logged in locally, check if this device is on an already-authenticated Wi-Fi network before redirecting
+    var bases = [];
+    try {
+      if (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) {
+        bases.push(window.APP_CONFIG.apiBaseUrl);
+      }
+    } catch(_) {}
+    bases.push("https://api.quizora.online");
+    bases.push("");
+
+    var tried = 0;
+    function checkNetworkAuth() {
+      if (tried >= bases.length) {
+        location.replace("/login.html");
+        return;
+      }
+      var b = bases[tried++];
+      var url = (b ? b.replace(/\/+$/, "") : "") + "/api/auth/me";
+      fetch(url, {
+        method: "GET",
+        headers: {
+          "Accept": "application/json",
+          "ngrok-skip-browser-warning": "true"
+        },
+        credentials: "include"
+      })
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(data) {
+          if (data && data.ok && data.user) {
+            localStorage.setItem(key, JSON.stringify(data.user));
+            document.cookie = "quizora_user_backup=" + encodeURIComponent(JSON.stringify(data.user)) + "; path=/; max-age=315360000; SameSite=Lax";
+            location.reload();
+          } else {
+            checkNetworkAuth();
+          }
+        })
+        .catch(function() {
+          checkNetworkAuth();
+        });
+    }
+    checkNetworkAuth();
+  }
 })();
 </script>
 <script>

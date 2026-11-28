@@ -29,7 +29,7 @@ $isLocalRequest = in_array($forwardedIp, ['127.0.0.1', '::1', 'localhost'], true
     || str_starts_with($forwardedIp, '192.168.')
     || preg_match('/^172\\.(?:1[6-9]|2[0-9]|3[01])\\./', $forwardedIp) === 1;
 
-if (false && !$siteEnabled && !$isLocalRequest && in_array($uri, ['/', '/index.html', '/account', '/account.html', '/progress', '/progress.html'], true)) {
+if (!$siteEnabled && !$isLocalRequest && in_array($uri, ['/', '/index.html', '/login', '/login.html', '/account', '/account.html', '/progress', '/progress.html'], true)) {
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-store, max-age=0');
     http_response_code(503);

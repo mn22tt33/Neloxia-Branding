@@ -234,5 +234,28 @@
     
     <div class="version-tag">QUIZORA • v2.4.11</div>
   </main>
+
+  <script src="/config.js"></script>
+  <script>
+  (function() {
+    var base = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
+    function checkReopen() {
+      fetch(base.replace(/\/+$/, "") + "/api/health?_t=" + Date.now(), {
+        headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
+        cache: "no-store"
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data && data.ok && data.maintenance === false) {
+          // تم فتح الموقع من الإدارة: إعادة التوجيه للصفحة الرئيسية تلقائياً!
+          location.replace("/");
+        }
+      })
+      .catch(function() {});
+    }
+    // فحص دوري كل 4 ثوانٍ
+    setInterval(checkReopen, 4000);
+  })();
+  </script>
 </body>
 </html>

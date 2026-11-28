@@ -9,6 +9,26 @@
 <script src="/config.js"></script>
 <script>
 (function() {
+  var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
+  var base = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
+
+  // فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة وتمنع شاشة تسجيل الدخول
+  if (!isLocalHost) {
+    try {
+      fetch(base.replace(/\/+$/, "") + "/api/health?_t=" + Date.now(), {
+        headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
+        cache: "no-store"
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data && data.maintenance === true) {
+          location.replace("/maintenance.html");
+        }
+      })
+      .catch(function() {});
+    } catch(_) {}
+  }
+
   var key = "quizora_user_session_v1";
   try {
     var raw = localStorage.getItem(key);
@@ -38,8 +58,8 @@
   var tried = 0;
   function tryNextBase() {
     if (tried >= bases.length) return;
-    var base = bases[tried++];
-    var url = (base ? base.replace(/\/+$/, "") : "") + "/api/auth/me";
+    var b = bases[tried++];
+    var url = (b ? b.replace(/\/+$/, "") : "") + "/api/auth/me";
     fetch(url, {
       method: "GET",
       headers: {
