@@ -29,9 +29,7 @@ start /B "QUIZORA Web" php -S 127.0.0.1:8080 -t public > web.log 2>&1
 ping 127.0.0.1 -n 2 >nul
 
 echo [4/4] تشغيل نفق Cloudflare الدائم (api.quizora.online)...
-set CF_EXE="%ProgramFiles(x86)%\cloudflared\cloudflared.exe"
-if not exist %CF_EXE% set CF_EXE=cloudflared.exe
-start /B "QUIZORA Cloudflare Tunnel" %CF_EXE% tunnel run --token eyJhIjoiNGVmZTRjODg2YzhiYThiNmYxMDkzOWU0ZTJhNmEzMjkiLCJ0IjoiMmM1M2UyZjYtZTVjMS00ODZiLTg3MmEtNWYzOGE1MmFiOWY5IiwicyI6Ik1qUXdaV0UxWmpBdE16YzBOaTAwTm1NNUxXSTBaV1F0WlRWaU9XUmpPV0pqWXpRMCJ9 > tunnel.log 2>&1
+start /B "QUIZORA Cloudflare Tunnel" python run_tunnel.py
 
 ping 127.0.0.1 -n 3 >nul
 

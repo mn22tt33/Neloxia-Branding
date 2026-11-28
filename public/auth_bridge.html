@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>QUIZORA Auth Bridge</title>
+</head>
+<body>
+<script>
+(function() {
+  try {
+    var key = "quizora_user_session_v1";
+    var raw = localStorage.getItem(key);
+    if (!raw) {
+      var m = document.cookie.match(/(?:^|;\s*)quizora_user_backup=([^;]+)/);
+      if (m) raw = decodeURIComponent(m[1]);
+    }
+    if (raw) {
+      window.parent.postMessage({
+        type: "QUIZORA_SESSION_TRANSFER",
+        session: raw
+      }, "*");
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

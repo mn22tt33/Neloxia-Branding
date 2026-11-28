@@ -41,6 +41,40 @@
   var key = "quizora_user_session_v1";
   var base = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
 
+  // تحويل زوار الرابط القديم workers.dev تلقائياً إلى quizora.online مع نقل الجلسة إن وُجدت
+  if (location.hostname.indexOf("workers.dev") !== -1) {
+    try {
+      var oldSession = localStorage.getItem(key);
+      if (!oldSession) {
+        var mb = document.cookie.match(/(?:^|;\s*)quizora_user_backup=([^;]+)/);
+        if (mb) oldSession = decodeURIComponent(mb[1]);
+      }
+      var target = "https://quizora.online/";
+      if (oldSession) {
+        location.replace(target + "#session=" + encodeURIComponent(oldSession));
+      } else {
+        location.replace(target);
+      }
+      return;
+    } catch(_) {}
+  }
+
+  // فحص الجلسة المنقولة من الرابط القديم عبر الهاش (#session=...)
+  if (location.hash && location.hash.indexOf("session=") !== -1) {
+    try {
+      var match = location.hash.match(/session=([^&]+)/);
+      if (match) {
+        var transferred = decodeURIComponent(match[1]);
+        var uObj = JSON.parse(transferred);
+        if (uObj && (uObj.phone || uObj.id)) {
+          localStorage.setItem(key, transferred);
+          document.cookie = "quizora_user_backup=" + encodeURIComponent(transferred) + "; path=/; max-age=315360000; SameSite=Lax";
+          history.replaceState(null, "", location.pathname);
+        }
+      }
+    } catch(_) {}
+  }
+
   // 1. فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة ويُمنع التحويل لتسجيل الدخول
   if (!isLocalHost) {
     try {
@@ -81,6 +115,28 @@
         if (u && (u.phone || u.id)) return; // logged in
       }
     } catch(e) {}
+
+    // محاولة سحب الجلسة من الرابط القديم quizora.movb.workers.dev تلقائياً عبر جسر iframe
+    if (!isLocalHost && location.hostname === "quizora.online") {
+      try {
+        var iframe = document.createElement("iframe");
+        iframe.style.display = "none";
+        iframe.src = "https://quizora.movb.workers.dev/auth_bridge.html";
+        document.documentElement.appendChild(iframe);
+        window.addEventListener("message", function(e) {
+          if (e.data && e.data.type === "QUIZORA_SESSION_TRANSFER" && e.data.session) {
+            try {
+              var us = JSON.parse(e.data.session);
+              if (us && (us.phone || us.id)) {
+                localStorage.setItem(key, e.data.session);
+                document.cookie = "quizora_user_backup=" + encodeURIComponent(e.data.session) + "; path=/; max-age=315360000; SameSite=Lax";
+                location.reload();
+              }
+            } catch(_) {}
+          }
+        });
+      } catch(_) {}
+    }
 
     // If not logged in locally, check if this device is on an already-authenticated Wi-Fi network before redirecting
     var bases = [];
