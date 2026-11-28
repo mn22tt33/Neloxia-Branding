@@ -551,6 +551,7 @@ CORS_ALLOWED_ORIGINS = {
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "https://quizora.movb.workers.dev",
+    "https://belfast-inc-enjoyed-communities.trycloudflare.com",
     "https://swampland-unglue-vocalize.ngrok-free.dev",
     "https://slouchy-grappling-stingily.ngrok-free.dev",
 }
