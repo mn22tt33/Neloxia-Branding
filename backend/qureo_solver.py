@@ -1710,17 +1710,57 @@ class QureoSolver:
             code = str(val or "") if kind in ("description", "code") else ""
             if not code and stored and val is not None:
                 code = str(val)
+
+            # فحص المفاتيح التابعة للمحاضرة في بنك الإجابات
+            if not code or code == "print(\"programming\")":
+                lid_str = str(lid)
+                for k, v in key.items():
+                    k_str = str(k)
+                    if k_str != lid_str and k_str.startswith(lid_str):
+                        if isinstance(v, dict):
+                            c_cand = v.get("value") or v.get("code")
+                            if c_cand:
+                                code = str(c_cand)
+                                break
+                        elif isinstance(v, (list, tuple)) and len(v) > 1 and v[0] in ("description", "code"):
+                            code = str(v[1])
+                            break
+
+            # فحص إضافي: استخراج الكود النموذجي المطلوب مباشرة من واجهة التحدي بالصفحة
+            try:
+                code_locs = self.page.locator("code, pre, .example-code, .sample-code, [class*='code-block'], [class*='example']")
+                for idx in range(code_locs.count()):
+                    cand = code_locs.nth(idx)
+                    if cand.is_visible():
+                        txt = cand.inner_text().strip()
+                        if txt and ("print(" in txt or "console.log(" in txt or "def " in txt or "for " in txt):
+                            print(f"   📋 تم استخراج الكود المطلوب مباشرة من واجهة الصفحة: {txt!r}", flush=True)
+                            code = txt
+                            break
+            except Exception:
+                pass
+
             if not code:
                 return False
+
+            # كتابة الكود بحركة بوت طبيعية: النقر أولاً، تحديد الكل، مسح القديم، ثم إدخال الكود الجديد
             try:
-                editor.fill(code)
-            except Exception:
                 editor.click()
+                self.page.wait_for_timeout(250)
                 self.page.keyboard.press("Control+A")
+                self.page.wait_for_timeout(100)
+                self.page.keyboard.press("Backspace")
+                self.page.wait_for_timeout(150)
                 self.page.keyboard.insert_text(code)
+                self.page.wait_for_timeout(400)
+            except Exception:
+                try:
+                    editor.fill(code)
+                except Exception:
+                    pass
 
             clicked = False
-            for label in ("تشغيل", "Run", "إجابة", "Submit", "حفظ", "إرسال", "التالي", "تم"):
+            for label in ("تشغيل الكود", "تشغيل", "Run", "إجابة", "Submit", "حفظ", "إرسال", "التالي", "تم"):
                 try:
                     candidates = self.page.get_by_text(label, exact=False)
                     for index in range(candidates.count()):
@@ -1728,6 +1768,7 @@ class QureoSolver:
                         if candidate.is_visible():
                             candidate.click(timeout=5000)
                             clicked = True
+                            print(f"   ▶️ تم الضغط على زر [{label}] لتشغيل الكود", flush=True)
                             break
                 except Exception:
                     continue
@@ -1749,8 +1790,33 @@ class QureoSolver:
                     except Exception:
                         continue
             if clicked:
-                self.page.wait_for_timeout(350)
-                print(f"   💻 تم إرسال حل المحاضرة البرمجية {lid}.", flush=True)
+                # انتظار طبيعي لتنفيذ الكود وظهور النتيجة في المنصة
+                self.page.wait_for_timeout(2000)
+
+                # التحقق هل ظهر زر "أعد المحاولة" (يدل على خطأ النتيجة)
+                try:
+                    retry_btn = self.page.get_by_text("أعد المحاولة", exact=False)
+                    if retry_btn.count() > 0 and retry_btn.first.is_visible():
+                        print(f"   ⚠️ ظهر زر [أعد المحاولة] في المحاضرة {lid}؛ لن يتم احتساب المحاضرة كاكتمال.", flush=True)
+                        return False
+                except Exception:
+                    pass
+
+                # الضغط على زر "الانتقال إلى الدرس التالي" كحركة طبيعية
+                for next_label in ("الانتقال إلى الدرس التالي", "الدرس التالي", "التالي", "Next"):
+                    try:
+                        next_cands = self.page.get_by_text(next_label, exact=False)
+                        for i in range(next_cands.count()):
+                            nb = next_cands.nth(i)
+                            if nb.is_visible():
+                                self.page.wait_for_timeout(600)
+                                nb.click(timeout=5000)
+                                print(f"   ⏭️ تم النقر على زر [{next_label}] والانتقال للدرس التالي بنجاح.", flush=True)
+                                break
+                    except Exception:
+                        continue
+
+                print(f"   💻 تم حل واعتماد المحاضرة البرمجية {lid} بنجاح.", flush=True)
                 return True
             return False
         except Exception as error:
