@@ -2131,14 +2131,14 @@ class QureoSolver:
                 result[k_str] = (kind, val)
                 result[f"_obj_{k_str}"] = norm
 
-        # 1. الأسئلة المباشرة
-        _merge_dict(ch_data)
-        # 2. فقرات المحادثة والتحديات البرمجية داخل الدروس
-        if isinstance(ch_data.get("talks"), dict):
-            _merge_dict(ch_data["talks"])
-        # 3. أسئلة الاختبارات
+        # 1. أسئلة الاختبارات
         if isinstance(ch_data.get("tests"), dict):
             _merge_dict(ch_data["tests"])
+        # 2. الأسئلة المباشرة
+        _merge_dict(ch_data)
+        # 3. فقرات المحادثة والتحديات البرمجية داخل الدروس (الأعلى أولوية لتحديات المحاضرات)
+        if isinstance(ch_data.get("talks"), dict):
+            _merge_dict(ch_data["talks"])
 
         return result
 

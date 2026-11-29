@@ -40,7 +40,7 @@
       ],
       "511001030": [
         "description",
-        "print(\"Hello\")"
+        "print(\"programming\")"
       ],
       "511001040": [
         "description",
@@ -309,13 +309,13 @@
       },
       "51100103017": {
         "kind": "code",
-        "value": "print(\"Good morning\")",
-        "code": "print(\"Good morning\")"
+        "value": "print(\"Hello\")",
+        "code": "print(\"Hello\")"
       },
       "03017": {
         "kind": "code",
-        "value": "print(\"Good morning\")",
-        "code": "print(\"Good morning\")"
+        "value": "print(\"Hello\")",
+        "code": "print(\"Hello\")"
       },
       "5110010302": {
         "kind": "code",
