@@ -2247,9 +2247,11 @@
         }
 
         showToast(data.message || (confirmedEnabled ? "تم تشغيل الموقع للزوار بنجاح." : "تم إيقاف الموقع وتفعيل وضع الصيانة للزوار."));
+        return confirmedEnabled === nextValue;
       } catch (error) {
         await loadSiteSetting();
         showToast(error.message || "تعذّر حفظ حالة الموقع.");
+        return false;
       } finally {
         siteToggle.disabled = false;
       }
@@ -2469,8 +2471,18 @@
       window.open("/", "_blank", "noopener");
     });
     document.getElementById("openSiteControlButton").addEventListener("click", async () => {
-      await saveSiteSetting(true);
-      window.open("/", "_blank", "noopener");
+      const siteWindow = window.open("about:blank", "_blank");
+      if (siteWindow) siteWindow.opener = null;
+      const saved = await saveSiteSetting(true);
+      if (!saved) {
+        if (siteWindow) siteWindow.close();
+        return;
+      }
+      if (siteWindow) {
+        siteWindow.location.replace(new URL("/", window.location.href).href);
+      } else {
+        window.location.assign("/");
+      }
     });
     document.getElementById("openQueueControlButton").addEventListener("click", () => {
       selectView("overviewView");

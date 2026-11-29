@@ -39,7 +39,8 @@
 (function() {
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
   var key = "quizora_user_session_v1";
-  var base = (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string" && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
+  var appConfig = window.APP_CONFIG || {};
+  var base = (typeof appConfig.apiBaseUrl === "string" && appConfig.apiBaseUrl) ? appConfig.apiBaseUrl : "https://api.quizora.online";
 
   // تحويل زوار الرابط القديم workers.dev تلقائياً إلى quizora.online مع نقل الجلسة إن وُجدت
   if (location.hostname.indexOf("workers.dev") !== -1) {
@@ -76,6 +77,38 @@
   }
 
   // 1. فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة ويُمنع التحويل لتسجيل الدخول
+  function fallbackToStaticSiteStatus() {
+    fetch("/site_status.json?_t=" + Date.now(), {
+      headers: { "Accept": "application/json" },
+      cache: "no-store"
+    })
+      .then(function(response) { return response.ok ? response.json() : null; })
+      .then(function(status) {
+        if (!status || typeof status.enabled !== "boolean") {
+          location.replace("/maintenance.html");
+          return;
+        }
+        if (!status.enabled) {
+          location.replace("/maintenance.html");
+          return;
+        }
+        if (typeof status.tunnel === "string") {
+          try {
+            var tunnel = new URL(status.tunnel);
+            if (tunnel.protocol === "https:" &&
+                /^[a-z0-9-]+\.(trycloudflare\.com|ngrok-free\.dev|ngrok-free\.app|ngrok\.io)$/i.test(tunnel.hostname)) {
+              appConfig.apiBaseUrl = tunnel.origin;
+              window.APP_CONFIG = appConfig;
+            }
+          } catch(_) {}
+        }
+        checkLoginFlow();
+      })
+      .catch(function() {
+        location.replace("/maintenance.html");
+      });
+  }
+
   if (!isLocalHost) {
     try {
       var healthUrl = (base ? base.replace(/\/+$/, "") : "https://api.quizora.online") + "/api/health?_t=" + Date.now();
@@ -111,14 +144,14 @@
             checkLoginFlow();
             return;
           }
-          location.replace("/maintenance.html");
+          fallbackToStaticSiteStatus();
         })
         .catch(function() {
-          location.replace("/maintenance.html");
+          fallbackToStaticSiteStatus();
         });
       });
     } catch(_) {
-      location.replace("/maintenance.html");
+      fallbackToStaticSiteStatus();
     }
   } else {
     checkLoginFlow();
