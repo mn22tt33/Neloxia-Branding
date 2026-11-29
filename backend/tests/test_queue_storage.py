@@ -920,6 +920,40 @@ class QueueStorageTests(unittest.TestCase):
         self.assertEqual(after["queue_position"], 2)
         self.assertEqual(after["running_count"], 1)
 
+    def test_start_accepts_phone_header_when_profile_cookie_is_missing(self):
+        users = {
+            "01000000000": {
+                "id": "usr_phone",
+                "name": "مستخدم",
+                "phone": "01000000000",
+            }
+        }
+        with (
+            patch.object(server, "_load_auth_users", return_value=users),
+            patch.object(server, "_get_unlimited_mode", return_value=True),
+            patch.object(server, "_reconcile_confirmed_local_successes"),
+            patch.object(server, "_prune_dead_accounts"),
+            patch.object(server, "_accounts", []),
+            patch.object(server, "_queue_store", None),
+            self._running_api() as base,
+        ):
+            request = urllib.request.Request(
+                base + "/api/start",
+                data=b"{}",
+                headers={
+                    "Content-Type": "application/json",
+                    "X-User-Phone": "01000000000",
+                },
+                method="POST",
+            )
+            with self.assertRaises(urllib.error.HTTPError) as start_error:
+                urllib.request.urlopen(request)
+
+            self.assertEqual(start_error.exception.code, 400)
+            payload = json.loads(start_error.exception.read().decode("utf-8"))
+            self.assertIn("معرّف الجلسة", payload["message"])
+            start_error.exception.close()
+
     def test_public_status_and_stop_require_a_session_id(self):
         server._stop.clear()
         with patch.object(server, "_queue_store", None), self._running_api() as base:

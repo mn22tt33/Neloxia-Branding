@@ -4365,6 +4365,8 @@ def make_handler():
 
                 # استخراج والتحقق من حساب المستخدم المسجل برقم الهاتف
                 raw_user_phone = str(data.get("user_phone") or "").strip()
+                if not raw_user_phone:
+                    raw_user_phone = str(self.headers.get("X-User-Phone") or "").strip()
                 if not raw_user_phone and self._cookie("quizora_user_backup"):
                     try:
                         u_cookie = json.loads(unquote(self._cookie("quizora_user_backup")))
