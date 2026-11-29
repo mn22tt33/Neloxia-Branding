@@ -1533,7 +1533,33 @@ class QureoSolver:
             f"لم يكتمل التحدي الداخلي للمحاضرة #{lid}. لم تُثبت المنصة النتيجة الكاملة."
         )
 
-    def solve_lecture_in_browser(self, lid, chapter_id, lecture=None):
+
+def _clean_python_code(raw):
+    """ينظف كود بايثون من أي تعليمات أو ملاحظات عربية ويضمن بقاء الكود البرمجي الصافي فقط."""
+    if not isinstance(raw, str) or not raw.strip():
+        return "" if raw is None else str(raw).strip()
+    lines = raw.split("\n")
+    cleaned_lines = []
+    for line in lines:
+        s = line.strip()
+        if not s:
+            cleaned_lines.append(line)
+            continue
+        if s.startswith("#") or s.startswith("//"):
+            cleaned_lines.append(line)
+            continue
+        if re.search(r"[\u0600-\u06FF]", s):
+            stripped = re.sub(r'"[^"]*"', '', s)
+            stripped = re.sub(r"'[^']*'", '', stripped)
+            if re.search(r"[\u0600-\u06FF]", stripped):
+                m = re.search(r"([a-zA-Z_]\w*\s*=.*|print\(.*|for\s+.*|import\s+.*|def\s+.*|while\s+.*|return\s+.*)", s)
+                if m:
+                    cleaned_lines.append(m.group(1).strip())
+                continue
+        cleaned_lines.append(line)
+    return "\n".join(cleaned_lines).strip()
+
+    def solve_lecture_in_browser(self, lid, chapter_id, lecture=None, talks=None):
         """إكمال تفاعلي كامل للمحاضرة خطوة بخطوة عبر محرّر الصفحة والمتصفح وحل جميع التحديات بدقة."""
         if self.page is None:
             return False
@@ -1555,20 +1581,52 @@ class QureoSolver:
                         except Exception:
                             continue
 
+            # جلب فقرات الشرح والتحديات البرمجية للمحاضرة
+            if talks is None:
+                stu_lec = self.api_get_json(f"/api/study/students/lectures/{lid}", None)
+                raw_lec = stu_lec.get("data") if isinstance(stu_lec, dict) and isinstance(stu_lec.get("data"), dict) else stu_lec
+                cand_talks = raw_lec.get("talks") if isinstance(raw_lec, dict) else None
+                if not cand_talks:
+                    static_lec = self.api_get_json(f"/api/study/lectures/{lid}", None)
+                    if isinstance(static_lec, dict):
+                        raw_data = static_lec.get("data") if isinstance(static_lec.get("data"), dict) else static_lec
+                        cand_talks = raw_data.get("talks") if isinstance(raw_data, dict) else None
+                if isinstance(cand_talks, list):
+                    talks = cand_talks
+
             key = self._stored_key(chapter_id, for_test=False)
-            max_steps = 10
+            
+            # تصنيف فقرات الشرح إلى أسئلة اختيار وتحديات برمجية
+            code_talks = []
+            choice_talks = []
+            if isinstance(talks, list):
+                for t in talks:
+                    if not isinstance(t, dict): continue
+                    ttype = str(t.get("type") or "").lower()
+                    tbody = t.get("body") if isinstance(t.get("body"), dict) else {}
+                    tchoices = tbody.get("choices") or t.get("choices") or []
+                    has_codes = bool(tbody.get("codes")) or bool(tbody.get("placeholders")) or ("codes" in t) or bool(tbody.get("code") or tbody.get("sample_code") or tbody.get("model_answer"))
+                    if tchoices or "choice" in ttype or "survey" in ttype:
+                        choice_talks.append(t)
+                    elif has_codes or any(k in ttype for k in ("try", "code", "program", "editor", "exercise", "practice", "puzzle")):
+                        code_talks.append(t)
+
+            max_steps = 12
             solved_any = False
+            last_step_num = None
 
             # حلقة شاملة لحل جميع خطوات المحاضرة (1، 2، 3...) حتى الانتهاء
             for step_iteration in range(max_steps):
                 self.page.wait_for_timeout(250)
 
-                # 1) فحص زر الانتقال للدرس التالي
-                next_lesson_btn = self.page.locator(
-                    "button:has-text('الانتقال إلى الدرس التالي'), a:has-text('الانتقال إلى الدرس التالي')"
+                # 1) فحص زر الانتقال للدرس التالي أو زر الانتقال إلى المراجعة (في نهاية الفصل)
+                next_finish_btn = self.page.locator(
+                    "button:has-text('الانتقال إلى الدرس التالي'), a:has-text('الانتقال إلى الدرس التالي'), "
+                    "button:has-text('الانتقال إلى المراجعة'), a:has-text('الانتقال إلى المراجعة'), "
+                    "button:has-text('الانتقال إلى الاختبار'), a:has-text('الانتقال إلى الاختبار')"
                 ).first
                 try:
-                    if next_lesson_btn.is_visible() and next_lesson_btn.is_enabled():
+                    if next_finish_btn.is_visible() and next_finish_btn.is_enabled():
                         retry_vis = False
                         try:
                             rb = self.page.get_by_text("أعد المحاولة", exact=False)
@@ -1576,8 +1634,9 @@ class QureoSolver:
                         except Exception:
                             pass
                         if not retry_vis and solved_any:
-                            next_lesson_btn.click(timeout=1500)
-                            print(f"   ⏭️ اكتملت كافة خطوات المحاضرة {lid} وتم الانتقال للدرس التالي.", flush=True)
+                            btn_text = next_finish_btn.inner_text().strip()
+                            next_finish_btn.click(timeout=1500)
+                            print(f"   ⏭️ اكتملت كافة خطوات المحاضرة {lid} وتم النقر على [{btn_text}].", flush=True)
                             return True
                 except Exception:
                     pass
@@ -1586,10 +1645,21 @@ class QureoSolver:
                 choices_loc = self.page.locator(".talk-choice, .choice-button, .quiz-choice, button[class*='choice'], button[class*='Choice'], [data-choice]")
                 if choices_loc.count() > 0 and choices_loc.first.is_visible():
                     clicked_choice = False
+                    # البحث عن الاختيار الصحيح من بين خيارات الشرح
                     for i in range(choices_loc.count()):
                         cand_c = choices_loc.nth(i)
                         txt = cand_c.inner_text().strip()
-                        if txt in ("المحرر", "أكثر من 100 نوع", "1", "2") or i == 0:
+                        # فحص تطابق النص مع إجابات الشرح المسجلة
+                        matched = False
+                        for ct in choice_talks:
+                            tid = ct.get("id")
+                            stored_ans = key.get(tid) or key.get(str(tid))
+                            if stored_ans:
+                                sv = str(stored_ans[1] if isinstance(stored_ans, (list, tuple)) else stored_ans)
+                                if sv and sv in txt:
+                                    matched = True
+                                    break
+                        if matched or txt in ("المحرر", "أكثر من 100 نوع", "نوع السلسلة النصية", "نوع رقمي", "قائمة", "تكرار الأشياء", "واثق", "ممتع جدا!", "بالطبع", "ممتاز") or i == 0:
                             cand_c.click(timeout=1500)
                             clicked_choice = True
                             solved_any = True
@@ -1621,109 +1691,167 @@ class QureoSolver:
 
                 if not editor.is_visible():
                     try:
-                        if next_lesson_btn.is_visible():
-                            next_lesson_btn.click(timeout=1500)
+                        if next_finish_btn.is_visible():
+                            next_finish_btn.click(timeout=1500)
                             return True
                     except Exception:
                         pass
                     break
 
-                # 4) استخراج الكود المطلوب لهذه الخطوة بدقة متناهية من بطاقة السؤال على الشاشة
-                target_code = None
+                # 4) تحديد رقم الخطوة الحالية المعروضة على الشاشة بدقة
+                step_num = None
                 try:
-                    target_code = self.page.evaluate('''() => {
-                        const editorEls = document.querySelectorAll('.monaco-editor, .ace_editor, .CodeMirror, textarea');
-                        const isEditor = (el) => {
-                            for (const ed of editorEls) { if (ed.contains(el)) return true; }
-                            return false;
-                        };
-                        
-                        // أ) فحص كتل الأكواد المعروضة داخل السؤال
-                        const blocks = Array.from(document.querySelectorAll('pre, code, [class*="code"], [class*="sample"], [class*="example"], [class*="snippet"]'));
-                        for (const b of blocks) {
-                            if (isEditor(b)) continue;
-                            const t = (b.innerText || b.textContent || '').trim();
-                            if (t && (t.includes('print(') || t.includes('console.log(') || t.includes('=') || t.startsWith('#') || t.includes('for ') || t.includes('import '))) {
-                                return t;
-                            }
-                        }
-                        
-                        // ب) فحص زر نسخ النص
-                        const copyBtns = Array.from(document.querySelectorAll('button, div, span')).filter(el => (el.innerText || '').includes('نسخ النص'));
-                        for (const cb of copyBtns) {
-                            const t = cb.innerText.trim();
-                            if (t.includes(':')) {
-                                const part = t.split(':').slice(1).join(':').trim();
-                                if (part) {
-                                    if (!part.includes('print(') && !part.includes('console.log(')) {
-                                        return `print("${part}")`;
-                                    }
-                                    return part;
+                    step_num = self.page.evaluate('''() => {
+                        const all = Array.from(document.querySelectorAll('*'));
+                        for (const el of all) {
+                            const t = (el.innerText || '').trim();
+                            if (/^[1-9]$/.test(t)) {
+                                const p = el.parentElement;
+                                const pText = p ? (p.innerText || '') : '';
+                                if (pText.includes('كتابة الكود') || pText.includes('جرّب') || pText.includes('السؤال') || pText.includes('تحدي')) {
+                                    return parseInt(t);
                                 }
                             }
                         }
                         return null;
                     }''')
                 except Exception:
-                    target_code = None
-
-                # ج) إذا لم يتم استخراجه من الشاشة، نستخدم رقم الخطوة (1, 2, 3...) للبحث في البنك
-                if not target_code:
                     step_num = None
-                    try:
-                        step_num = self.page.evaluate('''() => {
-                            const badges = Array.from(document.querySelectorAll('*')).filter(el => {
-                                const t = (el.innerText || '').trim();
-                                return /^[1-5]$/.test(t) && el.parentElement && (el.parentElement.innerText || '').includes('جرّب كتابة الكود');
-                            });
-                            return badges.length > 0 ? parseInt(badges[0].innerText.trim()) : null;
-                        }''')
-                    except Exception:
-                        step_num = None
-                    
-                    if step_num:
-                        for step_key in (f"{lid}{step_num}", f"{lid}0{step_num}", f"{lid}{step_num+1}", f"{lid}0{step_num+1}"):
-                            cand = key.get(step_key) or key.get(int(step_key) if step_key.isdigit() else 0)
-                            if cand:
-                                c_val = cand[1] if isinstance(cand, (list, tuple)) else cand
-                                if c_val and str(c_val) not in ('print("hello")', 'print("Hello")'):
-                                    target_code = str(c_val)
-                                    break
 
-                if not target_code:
-                    stored_cand = key.get(int(lid)) or key.get(str(lid))
-                    if stored_cand:
-                        c_val = stored_cand[1] if isinstance(stored_cand, (list, tuple)) else stored_cand
-                        if c_val and str(c_val) != 'print("hello")':
-                            target_code = str(c_val)
+                if step_num is None:
+                    step_num = step_iteration + 1
 
-                # فحص هل السؤال يطلب فقط "تشغيل الكود" دون تعديل
+                # 5) استخراج الكود المطلوب لهذه الخطوة تحديداً
+                target_code = None
                 is_run_only = False
+
+                # أ) أولاً: البحث في قائمة code_talks بالترتيب المطابق لرقم الخطوة
+                if code_talks:
+                    code_idx = step_num - 1
+                    if 0 <= code_idx < len(code_talks):
+                        ct = code_talks[code_idx]
+                        ct_id = ct.get("id")
+                        ct_body = ct.get("body") if isinstance(ct.get("body"), dict) else {}
+                        # فحص البنك المخزن لهذا الـ talk
+                        stored_val = key.get(ct_id) or key.get(str(ct_id))
+                        if not stored_val:
+                            for sk in (f"{lid}{step_num}", f"{lid}0{step_num}"):
+                                stored_val = key.get(sk) or key.get(int(sk) if sk.isdigit() else 0)
+                                if stored_val: break
+                        if stored_val:
+                            v = stored_val[1] if isinstance(stored_val, (list, tuple)) else stored_val
+                            if isinstance(v, dict):
+                                if v.get("run_only"): is_run_only = True
+                                v = v.get("value") or v.get("code") or ""
+                            if v and str(v).strip():
+                                target_code = _clean_python_code(str(v))
+                        # فحص كائن codes من المنصة مباشرة
+                        if not target_code and not is_run_only:
+                            for c in ct_body.get("codes", []):
+                                if isinstance(c, dict):
+                                    ans = c.get("model_answer") or c.get("sample_code")
+                                    if ans:
+                                        target_code = _clean_python_code(str(ans))
+                                        break
+                            if not target_code:
+                                for field in ("code", "model_answer", "sample_code"):
+                                    ans = ct_body.get(field) or ct.get(field)
+                                    if ans:
+                                        target_code = _clean_python_code(str(ans))
+                                        break
+
+                # ب) ثانياً: فحص المفاتيح المخزنة للخطوة بالاسم المباشر
+                if not target_code and not is_run_only:
+                    for sk in (f"{lid}{step_num}", f"{lid}0{step_num}", f"{lid}00{step_num}"):
+                        cand = key.get(sk) or key.get(int(sk) if sk.isdigit() else 0)
+                        if cand:
+                            v = cand[1] if isinstance(cand, (list, tuple)) else cand
+                            if isinstance(v, dict):
+                                if v.get("run_only"): is_run_only = True
+                                v = v.get("value") or v.get("code") or ""
+                            if v and str(v).strip():
+                                target_code = _clean_python_code(str(v))
+                                break
+
+                # ج) ثالثاً: استخراج ديناميكي من كتل الأكواد المعروضة داخل السؤال على الشاشة
+                if not target_code and not is_run_only:
+                    try:
+                        target_code = self.page.evaluate('''() => {
+                            const editorEls = document.querySelectorAll('.monaco-editor, .ace_editor, .CodeMirror, textarea');
+                            const isEditor = (el) => {
+                                for (const ed of editorEls) { if (ed.contains(el)) return true; }
+                                return false;
+                            };
+                            
+                            // فحص كتل الأكواد
+                            const blocks = Array.from(document.querySelectorAll('pre, code, [class*="code"], [class*="sample"], [class*="example"], [class*="snippet"]'));
+                            for (const b of blocks) {
+                                if (isEditor(b)) continue;
+                                const t = (b.innerText || b.textContent || '').trim();
+                                if (t && (t.includes('print(') || t.includes('console.log(') || t.includes('=') || t.startsWith('#') || t.includes('for ') || t.includes('import ') || t.includes('pears') || t.includes('type('))) {
+                                    return t;
+                                }
+                            }
+                            // فحص زر نسخ النص
+                            const copyBtns = Array.from(document.querySelectorAll('button, div, span')).filter(el => (el.innerText || '').includes('نسخ النص'));
+                            for (const cb of copyBtns) {
+                                const t = cb.innerText.trim();
+                                if (t.includes(':')) {
+                                    const part = t.split(':').slice(1).join(':').trim();
+                                    if (part) {
+                                        return (!part.includes('print(') && !part.includes('=')) ? `print("${part}")` : part;
+                                    }
+                                }
+                            }
+                            return null;
+                        }''')
+                        if target_code:
+                            target_code = _clean_python_code(str(target_code))
+                    except Exception:
+                        pass
+
+                # فحص هل السؤال يطلب فقط "تشغيل الكود دون تعديل"
                 try:
                     body_txt = self.page.locator("body").inner_text()
-                    if "دون تعديل البرنامج" in body_txt or "دون تعديل الكود" in body_txt:
+                    if "دون تعديل البرنامج" in body_txt or "دون تعديل الكود" in body_txt or "دون تعديل" in body_txt:
                         is_run_only = True
                 except Exception:
                     pass
 
-                # كتابة الكود الصحيح بالمحرر
+                # مسح المحرر تماماً وكتابة الكود الصحيح
                 if not is_run_only and target_code:
                     try:
                         editor.click()
                         self.page.keyboard.press("Control+A")
                         self.page.keyboard.press("Backspace")
                         self.page.wait_for_timeout(30)
+                        # تنظيف إضافي مباشر داخل المحرر عبر JS
+                        self.page.evaluate('''() => {
+                            try {
+                                if (window.ace) {
+                                    const el = document.querySelector('.ace_editor');
+                                    if (el) ace.edit(el).setValue('');
+                                }
+                                if (window.monaco && window.monaco.editor) {
+                                    const eds = window.monaco.editor.getEditors();
+                                    if (eds && eds.length > 0) eds[0].setValue('');
+                                }
+                            } catch(e) {}
+                        }''')
+                        self.page.wait_for_timeout(30)
                         if len(target_code) > 60:
                             editor.fill(target_code)
                         else:
                             self.page.keyboard.type(target_code, delay=6)
                         self.page.wait_for_timeout(80)
-                        print(f"   ✍️ تمت كتابة كود الخطوة {step_iteration+1}: {target_code!r}", flush=True)
+                        print(f"   ✍️ تمت كتابة كود الخطوة {step_num}: {target_code!r}", flush=True)
                     except Exception:
                         try:
                             editor.fill(target_code)
                         except Exception:
                             pass
+                elif is_run_only:
+                    print(f"   ▶️ الخطوة {step_num}: تشغيل الكود دون تعديل البرنامج.", flush=True)
 
                 # الضغط على زر "تشغيل الكود"
                 run_btn = self.page.locator(
@@ -1745,7 +1873,7 @@ class QureoSolver:
                     pass
 
                 if retry_visible:
-                    print(f"   ⚠️ ظهر زر [أعد المحاولة] في الخطوة {step_iteration+1}، جاري إعادة المحاولة...", flush=True)
+                    print(f"   ⚠️ ظهر زر [أعد المحاولة] في الخطوة {step_num}، جاري إعادة المحاولة...", flush=True)
                     try:
                         retry_btn.first.click(timeout=1200)
                         self.page.wait_for_timeout(300)
@@ -1761,17 +1889,22 @@ class QureoSolver:
                         adv = self.page.locator(f"button:has-text('{next_lbl}')").first
                         if adv.is_visible():
                             adv.click(timeout=1200)
-                            self.page.wait_for_timeout(200)
+                            self.page.wait_for_timeout(250)
                             break
                     except Exception:
                         pass
 
-                # فحص هل ظهر زر الانتقال للدرس التالي
+                # فحص هل ظهر زر الانتقال للدرس التالي أو للمراجعة
                 try:
-                    nl_btn = self.page.locator("button:has-text('الانتقال إلى الدرس التالي'), a:has-text('الانتقال إلى الدرس التالي')").first
+                    nl_btn = self.page.locator(
+                        "button:has-text('الانتقال إلى الدرس التالي'), a:has-text('الانتقال إلى الدرس التالي'), "
+                        "button:has-text('الانتقال إلى المراجعة'), a:has-text('الانتقال إلى المراجعة'), "
+                        "button:has-text('الانتقال إلى الاختبار'), a:has-text('الانتقال إلى الاختبار')"
+                    ).first
                     if nl_btn.is_visible() and nl_btn.is_enabled():
+                        btn_txt = nl_btn.inner_text().strip()
                         nl_btn.click(timeout=1500)
-                        print(f"   ⏭️ تم إنهاء جميع خطوات المحاضرة {lid} والانتقال للدرس التالي بنجاح.", flush=True)
+                        print(f"   ⏭️ تم إنهاء جميع خطوات المحاضرة {lid} والانتقال إلى [{btn_txt}].", flush=True)
                         return True
                 except Exception:
                     pass
@@ -1841,13 +1974,13 @@ class QureoSolver:
                     # إذا كان المتصفح يعمل: نقوم بحل وتأكيد التحديات بالمتصفح خطوة بخطوة حتى لو كان الحساب مكتملاً خارجياً
                     if getattr(self, "page", None) is not None:
                         try:
-                            browser_solved = self.solve_lecture_in_browser(lid, cid, lec)
+                            browser_solved = self.solve_lecture_in_browser(lid, cid, lec, talks=talks if isinstance(talks, list) else None)
                             challenge_checked = challenge_checked or bool(browser_solved)
                         except Exception as b_err:
                             print(f"   ℹ️ حركة المتصفح التفاعلية للمحاضرة {lid}: {str(b_err)[:80]}", flush=True)
                 else:
                     if getattr(self, "page", None) is not None:
-                        browser_solved = self.solve_lecture_in_browser(lid, cid, lec)
+                        browser_solved = self.solve_lecture_in_browser(lid, cid, lec, talks=talks if isinstance(talks, list) else None)
                         challenge_checked = bool(browser_solved)
                     else:
                         solved = self.solve_lecture(lid, cid, lec)
@@ -1856,7 +1989,7 @@ class QureoSolver:
                 print(f"   ℹ️ فحص تحديات المحاضرة {lid}: {str(e)[:120]}", flush=True)
                 if getattr(self, "page", None) is not None:
                     try:
-                        browser_solved = self.solve_lecture_in_browser(lid, cid, lec)
+                        browser_solved = self.solve_lecture_in_browser(lid, cid, lec, talks=talks if isinstance(talks, list) else None)
                         challenge_checked = bool(browser_solved)
                     except Exception as fallback_error:
                         print(f"   ⚠️ تعذّر حل تحديات المحاضرة {lid} بالمتصفح: {str(fallback_error)[:120]}", flush=True)

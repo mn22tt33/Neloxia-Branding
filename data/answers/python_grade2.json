@@ -53,18 +53,18 @@
     },
     "51100102021": {
       "kind": "code",
-      "value": "أكثر من 100 نوع",
-      "code": "أكثر من 100 نوع"
+      "value": "",
+      "code": ""
     },
     "5110010201": {
       "kind": "code",
-      "value": "أكثر من 100 نوع",
-      "code": "أكثر من 100 نوع"
+      "value": "",
+      "code": ""
     },
     "51100102": {
       "kind": "code",
-      "value": "أكثر من 100 نوع",
-      "code": "أكثر من 100 نوع"
+      "value": "",
+      "code": ""
     },
     "51100103012": {
       "kind": "code",
@@ -93,18 +93,18 @@
     },
     "51100104004": {
       "kind": "code",
-      "value": "المحرر",
-      "code": "المحرر"
+      "value": "",
+      "code": ""
     },
     "5110010401": {
       "kind": "code",
-      "value": "المحرر",
-      "code": "المحرر"
+      "value": "",
+      "code": ""
     },
     "51100104": {
       "kind": "code",
-      "value": "المحرر",
-      "code": "المحرر"
+      "value": "",
+      "code": ""
     },
     "51100104007": {
       "kind": "code",
@@ -259,28 +259,28 @@
     "talks": {
       "51100102021": {
         "kind": "code",
-        "value": "أكثر من 100 نوع",
-        "code": "أكثر من 100 نوع"
+        "value": "",
+        "code": ""
       },
       "02021": {
         "kind": "code",
-        "value": "أكثر من 100 نوع",
-        "code": "أكثر من 100 نوع"
+        "value": "",
+        "code": ""
       },
       "5110010201": {
         "kind": "code",
-        "value": "أكثر من 100 نوع",
-        "code": "أكثر من 100 نوع"
+        "value": "",
+        "code": ""
       },
       "51100102": {
         "kind": "code",
-        "value": "أكثر من 100 نوع",
-        "code": "أكثر من 100 نوع"
+        "value": "",
+        "code": ""
       },
       "step_1": {
         "kind": "code",
-        "value": "أكثر من 100 نوع",
-        "code": "أكثر من 100 نوع"
+        "value": "",
+        "code": ""
       },
       "51100103012": {
         "kind": "code",
@@ -329,28 +329,28 @@
       },
       "51100104004": {
         "kind": "code",
-        "value": "المحرر",
-        "code": "المحرر"
+        "value": "",
+        "code": ""
       },
       "04004": {
         "kind": "code",
-        "value": "المحرر",
-        "code": "المحرر"
+        "value": "",
+        "code": ""
       },
       "5110010401": {
         "kind": "code",
-        "value": "المحرر",
-        "code": "المحرر"
+        "value": "",
+        "code": ""
       },
       "51100104": {
         "kind": "code",
-        "value": "المحرر",
-        "code": "المحرر"
+        "value": "",
+        "code": ""
       },
       "step_4": {
         "kind": "code",
-        "value": "المحرر",
-        "code": "المحرر"
+        "value": "",
+        "code": ""
       },
       "51100104007": {
         "kind": "code",
@@ -932,28 +932,28 @@
     },
     "51100204014": {
       "kind": "code",
-      "value": "نوع السلسلة النصية",
-      "code": "نوع السلسلة النصية"
+      "value": "",
+      "code": ""
     },
     "5110020501": {
       "kind": "code",
-      "value": "نوع السلسلة النصية",
-      "code": "نوع السلسلة النصية"
+      "value": "",
+      "code": ""
     },
     "51100205": {
       "kind": "code",
-      "value": "نوع السلسلة النصية",
-      "code": "نوع السلسلة النصية"
+      "value": "",
+      "code": ""
     },
     "5110020502": {
       "kind": "code",
-      "value": "نوع رقمي",
-      "code": "نوع رقمي"
+      "value": "",
+      "code": ""
     },
     "5110020503": {
       "kind": "code",
-      "value": "نوع السلسلة النصية",
-      "code": "نوع السلسلة النصية"
+      "value": "",
+      "code": ""
     },
     "5110020504": {
       "kind": "code",
@@ -967,8 +967,8 @@
     },
     "5110020506": {
       "kind": "code",
-      "value": "وهذا ينطبق علي كل الاجابات القادمة في حميع مستويات بايثون\nprint(type(500))\nprint(type(\"500codycoins\"))",
-      "code": "وهذا ينطبق علي كل الاجابات القادمة في حميع مستويات بايثون\nprint(type(500))\nprint(type(\"500codycoins\"))"
+      "value": "print(type(500))\nprint(type(\"500codycoins\"))",
+      "code": "print(type(500))\nprint(type(\"500codycoins\"))"
     },
     "5110020507": {
       "kind": "code",
@@ -1388,48 +1388,48 @@
       },
       "51100204014": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "04014": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "5110020501": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "51100205": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "step_17": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "5110020502": {
         "kind": "code",
-        "value": "نوع رقمي",
-        "code": "نوع رقمي"
+        "value": "",
+        "code": ""
       },
       "step_18": {
         "kind": "code",
-        "value": "نوع رقمي",
-        "code": "نوع رقمي"
+        "value": "",
+        "code": ""
       },
       "5110020503": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "step_19": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "5110020504": {
         "kind": "code",
@@ -1453,13 +1453,13 @@
       },
       "5110020506": {
         "kind": "code",
-        "value": "وهذا ينطبق علي كل الاجابات القادمة في حميع مستويات بايثون\nprint(type(500))\nprint(type(\"500codycoins\"))",
-        "code": "وهذا ينطبق علي كل الاجابات القادمة في حميع مستويات بايثون\nprint(type(500))\nprint(type(\"500codycoins\"))"
+        "value": "print(type(500))\nprint(type(\"500codycoins\"))",
+        "code": "print(type(500))\nprint(type(\"500codycoins\"))"
       },
       "step_22": {
         "kind": "code",
-        "value": "وهذا ينطبق علي كل الاجابات القادمة في حميع مستويات بايثون\nprint(type(500))\nprint(type(\"500codycoins\"))",
-        "code": "وهذا ينطبق علي كل الاجابات القادمة في حميع مستويات بايثون\nprint(type(500))\nprint(type(\"500codycoins\"))"
+        "value": "print(type(500))\nprint(type(\"500codycoins\"))",
+        "code": "print(type(500))\nprint(type(\"500codycoins\"))"
       },
       "5110020507": {
         "kind": "code",
@@ -1577,18 +1577,18 @@
     },
     "51100302010": {
       "kind": "code",
-      "value": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
-      "code": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
+      "value": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
+      "code": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
     },
     "5110030201": {
       "kind": "code",
-      "value": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
-      "code": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
+      "value": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
+      "code": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
     },
     "51100302": {
       "kind": "code",
-      "value": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
-      "code": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
+      "value": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
+      "code": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
     },
     "51100302018": {
       "kind": "code",
@@ -1703,28 +1703,28 @@
       },
       "51100302010": {
         "kind": "code",
-        "value": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
-        "code": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
+        "value": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
+        "code": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
       },
       "02010": {
         "kind": "code",
-        "value": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
-        "code": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
+        "value": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
+        "code": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
       },
       "5110030201": {
         "kind": "code",
-        "value": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
-        "code": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
+        "value": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
+        "code": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
       },
       "51100302": {
         "kind": "code",
-        "value": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
-        "code": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
+        "value": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
+        "code": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
       },
       "step_2": {
         "kind": "code",
-        "value": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
-        "code": "لنجاح النسخ انسخ كل سطر في مرة منفصلة او اول سطر في مرة والباقي في مرة\ngrapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
+        "value": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)",
+        "code": "grapes = 0\ngrapes = grapes + 8\ngrapes = grapes + 12\nprint(grapes)"
       },
       "51100302018": {
         "kind": "code",
@@ -1838,18 +1838,18 @@
     },
     "51100401005": {
       "kind": "code",
-      "value": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة",
-      "code": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة"
+      "value": "#\n# Write the program on the line below\nprint(\"Good evening\")",
+      "code": "#\n# Write the program on the line below\nprint(\"Good evening\")"
     },
     "5110040101": {
       "kind": "code",
-      "value": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة",
-      "code": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة"
+      "value": "#\n# Write the program on the line below\nprint(\"Good evening\")",
+      "code": "#\n# Write the program on the line below\nprint(\"Good evening\")"
     },
     "51100401": {
       "kind": "code",
-      "value": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة",
-      "code": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة"
+      "value": "#\n# Write the program on the line below\nprint(\"Good evening\")",
+      "code": "#\n# Write the program on the line below\nprint(\"Good evening\")"
     },
     "51100401009": {
       "kind": "code",
@@ -1874,28 +1874,28 @@
     "talks": {
       "51100401005": {
         "kind": "code",
-        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة",
-        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة"
+        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")",
+        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")"
       },
       "01005": {
         "kind": "code",
-        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة",
-        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة"
+        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")",
+        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")"
       },
       "5110040101": {
         "kind": "code",
-        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة",
-        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة"
+        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")",
+        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")"
       },
       "51100401": {
         "kind": "code",
-        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة",
-        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة"
+        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")",
+        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")"
       },
       "step_0": {
         "kind": "code",
-        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة",
-        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")\nمسح اى اسطر زيادة"
+        "value": "#\n# Write the program on the line below\nprint(\"Good evening\")",
+        "code": "#\n# Write the program on the line below\nprint(\"Good evening\")"
       },
       "51100401009": {
         "kind": "code",
@@ -2412,28 +2412,28 @@
     },
     "51100601002": {
       "kind": "code",
-      "value": "واثق",
-      "code": "واثق"
+      "value": "",
+      "code": ""
     },
     "5110060101": {
       "kind": "code",
-      "value": "واثق",
-      "code": "واثق"
+      "value": "",
+      "code": ""
     },
     "51100601": {
       "kind": "code",
-      "value": "واثق",
-      "code": "واثق"
+      "value": "",
+      "code": ""
     },
     "51100601016": {
       "kind": "code",
-      "value": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-      "code": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+      "value": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
+      "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
     },
     "5110060102": {
       "kind": "code",
-      "value": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-      "code": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+      "value": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
+      "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
     },
     "51100601029": {
       "kind": "partial",
@@ -2637,13 +2637,13 @@
     },
     "51100604037": {
       "kind": "code",
-      "value": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
-      "code": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
+      "value": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
+      "code": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
     },
     "5110060404": {
       "kind": "code",
-      "value": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
-      "code": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
+      "value": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
+      "code": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
     },
     "5110060501": {
       "kind": "partial",
@@ -2678,48 +2678,48 @@
     "talks": {
       "51100601002": {
         "kind": "code",
-        "value": "واثق",
-        "code": "واثق"
+        "value": "",
+        "code": ""
       },
       "01002": {
         "kind": "code",
-        "value": "واثق",
-        "code": "واثق"
+        "value": "",
+        "code": ""
       },
       "5110060101": {
         "kind": "code",
-        "value": "واثق",
-        "code": "واثق"
+        "value": "",
+        "code": ""
       },
       "51100601": {
         "kind": "code",
-        "value": "واثق",
-        "code": "واثق"
+        "value": "",
+        "code": ""
       },
       "step_0": {
         "kind": "code",
-        "value": "واثق",
-        "code": "واثق"
+        "value": "",
+        "code": ""
       },
       "51100601016": {
         "kind": "code",
-        "value": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-        "code": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+        "value": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
+        "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
       },
       "01016": {
         "kind": "code",
-        "value": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-        "code": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+        "value": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
+        "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
       },
       "5110060102": {
         "kind": "code",
-        "value": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-        "code": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+        "value": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
+        "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
       },
       "step_1": {
         "kind": "code",
-        "value": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-        "code": "نسخ الكود كل سطر في مرة منفصلة\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+        "value": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
+        "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
       },
       "51100601029": {
         "kind": "partial",
@@ -3093,23 +3093,23 @@
       },
       "51100604037": {
         "kind": "code",
-        "value": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
-        "code": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
+        "value": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
+        "code": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
       },
       "04037": {
         "kind": "code",
-        "value": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
-        "code": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
+        "value": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
+        "code": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
       },
       "5110060404": {
         "kind": "code",
-        "value": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
-        "code": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
+        "value": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
+        "code": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
       },
       "step_12": {
         "kind": "code",
-        "value": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
-        "code": "انسخ اول سطر في مرة والباقي في مرة\nage = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
+        "value": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")",
+        "code": "age = 15\nif age >= 65:\n    print(\"Tube dive closed\")\nelse:\n    print(\"Tube dive OK\")"
       },
       "5110060501": {
         "kind": "partial",
@@ -3309,18 +3309,18 @@
     },
     "51100703012": {
       "kind": "code",
-      "value": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
-      "code": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
+      "value": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
+      "code": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
     },
     "5110070301": {
       "kind": "code",
-      "value": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
-      "code": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
+      "value": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
+      "code": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
     },
     "51100703": {
       "kind": "code",
-      "value": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
-      "code": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
+      "value": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
+      "code": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
     },
     "51100703017": {
       "kind": "partial",
@@ -3344,13 +3344,13 @@
     },
     "51100703025": {
       "kind": "code",
-      "value": "تتم طباعة \"10",
-      "code": "تتم طباعة \"10"
+      "value": "",
+      "code": ""
     },
     "5110070303": {
       "kind": "code",
-      "value": "تتم طباعة \"10",
-      "code": "تتم طباعة \"10"
+      "value": "",
+      "code": ""
     },
     "51100703027": {
       "kind": "code",
@@ -3545,28 +3545,28 @@
       },
       "51100703012": {
         "kind": "code",
-        "value": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
-        "code": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
+        "value": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
+        "code": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
       },
       "03012": {
         "kind": "code",
-        "value": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
-        "code": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
+        "value": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
+        "code": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
       },
       "5110070301": {
         "kind": "code",
-        "value": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
-        "code": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
+        "value": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
+        "code": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
       },
       "51100703": {
         "kind": "code",
-        "value": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
-        "code": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
+        "value": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
+        "code": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
       },
       "step_4": {
         "kind": "code",
-        "value": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
-        "code": "نسخ كل سطر منفصل  لتجنب الاخطاء\npeople = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
+        "value": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")",
+        "code": "people = 3\nif people == 2:\n    print(\"Save 10%\")\nelif people >= 3:\n    print(\"Save 20%\")\nelse:\n    print(\"Regular price\")"
       },
       "51100703017": {
         "kind": "partial",
@@ -3610,23 +3610,23 @@
       },
       "51100703025": {
         "kind": "code",
-        "value": "تتم طباعة \"10",
-        "code": "تتم طباعة \"10"
+        "value": "",
+        "code": ""
       },
       "03025": {
         "kind": "code",
-        "value": "تتم طباعة \"10",
-        "code": "تتم طباعة \"10"
+        "value": "",
+        "code": ""
       },
       "5110070303": {
         "kind": "code",
-        "value": "تتم طباعة \"10",
-        "code": "تتم طباعة \"10"
+        "value": "",
+        "code": ""
       },
       "step_6": {
         "kind": "code",
-        "value": "تتم طباعة \"10",
-        "code": "تتم طباعة \"10"
+        "value": "",
+        "code": ""
       },
       "51100703027": {
         "kind": "code",
@@ -3737,13 +3737,13 @@
     },
     "51100801015": {
       "kind": "code",
-      "value": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-      "code": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+      "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
+      "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
     },
     "5110080103": {
       "kind": "code",
-      "value": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-      "code": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+      "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
+      "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
     },
     "51100801021": {
       "kind": "code",
@@ -3813,23 +3813,23 @@
       },
       "51100801015": {
         "kind": "code",
-        "value": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-        "code": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+        "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
+        "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
       },
       "01015": {
         "kind": "code",
-        "value": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-        "code": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+        "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
+        "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
       },
       "5110080103": {
         "kind": "code",
-        "value": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-        "code": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+        "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
+        "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
       },
       "step_2": {
         "kind": "code",
-        "value": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-        "code": "else:\n    print(\"Let's try a little harder\")\nالكود الكامل\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+        "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
+        "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
       },
       "51100801021": {
         "kind": "code",
@@ -3969,28 +3969,28 @@
     },
     "51100902006": {
       "kind": "code",
-      "value": "التعبير الشرطي 1 and التعبير الشرطي 2",
-      "code": "التعبير الشرطي 1 and التعبير الشرطي 2"
+      "value": "",
+      "code": ""
     },
     "5110090201": {
       "kind": "code",
-      "value": "التعبير الشرطي 1 and التعبير الشرطي 2",
-      "code": "التعبير الشرطي 1 and التعبير الشرطي 2"
+      "value": "",
+      "code": ""
     },
     "51100902": {
       "kind": "code",
-      "value": "التعبير الشرطي 1 and التعبير الشرطي 2",
-      "code": "التعبير الشرطي 1 and التعبير الشرطي 2"
+      "value": "",
+      "code": ""
     },
     "51100902009": {
       "kind": "code",
-      "value": "التعبير الشرطي 1 or التعبير الشرطي 2",
-      "code": "التعبير الشرطي 1 or التعبير الشرطي 2"
+      "value": "",
+      "code": ""
     },
     "5110090202": {
       "kind": "code",
-      "value": "التعبير الشرطي 1 or التعبير الشرطي 2",
-      "code": "التعبير الشرطي 1 or التعبير الشرطي 2"
+      "value": "",
+      "code": ""
     },
     "51100902020": {
       "kind": "choice",
@@ -4105,48 +4105,48 @@
       },
       "51100902006": {
         "kind": "code",
-        "value": "التعبير الشرطي 1 and التعبير الشرطي 2",
-        "code": "التعبير الشرطي 1 and التعبير الشرطي 2"
+        "value": "",
+        "code": ""
       },
       "02006": {
         "kind": "code",
-        "value": "التعبير الشرطي 1 and التعبير الشرطي 2",
-        "code": "التعبير الشرطي 1 and التعبير الشرطي 2"
+        "value": "",
+        "code": ""
       },
       "5110090201": {
         "kind": "code",
-        "value": "التعبير الشرطي 1 and التعبير الشرطي 2",
-        "code": "التعبير الشرطي 1 and التعبير الشرطي 2"
+        "value": "",
+        "code": ""
       },
       "51100902": {
         "kind": "code",
-        "value": "التعبير الشرطي 1 and التعبير الشرطي 2",
-        "code": "التعبير الشرطي 1 and التعبير الشرطي 2"
+        "value": "",
+        "code": ""
       },
       "step_2": {
         "kind": "code",
-        "value": "التعبير الشرطي 1 and التعبير الشرطي 2",
-        "code": "التعبير الشرطي 1 and التعبير الشرطي 2"
+        "value": "",
+        "code": ""
       },
       "51100902009": {
         "kind": "code",
-        "value": "التعبير الشرطي 1 or التعبير الشرطي 2",
-        "code": "التعبير الشرطي 1 or التعبير الشرطي 2"
+        "value": "",
+        "code": ""
       },
       "02009": {
         "kind": "code",
-        "value": "التعبير الشرطي 1 or التعبير الشرطي 2",
-        "code": "التعبير الشرطي 1 or التعبير الشرطي 2"
+        "value": "",
+        "code": ""
       },
       "5110090202": {
         "kind": "code",
-        "value": "التعبير الشرطي 1 or التعبير الشرطي 2",
-        "code": "التعبير الشرطي 1 or التعبير الشرطي 2"
+        "value": "",
+        "code": ""
       },
       "step_3": {
         "kind": "code",
-        "value": "التعبير الشرطي 1 or التعبير الشرطي 2",
-        "code": "التعبير الشرطي 1 or التعبير الشرطي 2"
+        "value": "",
+        "code": ""
       },
       "51100902020": {
         "kind": "choice",
@@ -4316,23 +4316,23 @@
     },
     "51101003031": {
       "kind": "code",
-      "value": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")",
-      "code": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")"
+      "value": "for count in range(10):\n    print(\"deer\")",
+      "code": "for count in range(10):\n    print(\"deer\")"
     },
     "5110100302": {
       "kind": "code",
-      "value": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")",
-      "code": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")"
+      "value": "for count in range(10):\n    print(\"deer\")",
+      "code": "for count in range(10):\n    print(\"deer\")"
     },
     "51101003033": {
       "kind": "code",
-      "value": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")",
-      "code": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")"
+      "value": "for count in range(10):\n    print(\"campus\")",
+      "code": "for count in range(10):\n    print(\"campus\")"
     },
     "5110100303": {
       "kind": "code",
-      "value": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")",
-      "code": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")"
+      "value": "for count in range(10):\n    print(\"campus\")",
+      "code": "for count in range(10):\n    print(\"campus\")"
     },
     "51101004004": {
       "kind": "partial",
@@ -4366,23 +4366,23 @@
     },
     "51101004013": {
       "kind": "code",
-      "value": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-      "code": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+      "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+      "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
     },
     "5110100402": {
       "kind": "code",
-      "value": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-      "code": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+      "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+      "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
     },
     "51101004029": {
       "kind": "code",
-      "value": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")",
-      "code": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")"
+      "value": "for i in range(100):\n    print(\"She sells seashells\")",
+      "code": "for i in range(100):\n    print(\"She sells seashells\")"
     },
     "5110100403": {
       "kind": "code",
-      "value": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")",
-      "code": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")"
+      "value": "for i in range(100):\n    print(\"She sells seashells\")",
+      "code": "for i in range(100):\n    print(\"She sells seashells\")"
     },
     "talks": {
       "51101001018": {
@@ -4527,43 +4527,43 @@
       },
       "51101003031": {
         "kind": "code",
-        "value": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")",
-        "code": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")"
+        "value": "for count in range(10):\n    print(\"deer\")",
+        "code": "for count in range(10):\n    print(\"deer\")"
       },
       "03031": {
         "kind": "code",
-        "value": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")",
-        "code": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")"
+        "value": "for count in range(10):\n    print(\"deer\")",
+        "code": "for count in range(10):\n    print(\"deer\")"
       },
       "5110100302": {
         "kind": "code",
-        "value": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")",
-        "code": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")"
+        "value": "for count in range(10):\n    print(\"deer\")",
+        "code": "for count in range(10):\n    print(\"deer\")"
       },
       "step_5": {
         "kind": "code",
-        "value": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")",
-        "code": "ونفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"deer\")"
+        "value": "for count in range(10):\n    print(\"deer\")",
+        "code": "for count in range(10):\n    print(\"deer\")"
       },
       "51101003033": {
         "kind": "code",
-        "value": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")",
-        "code": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")"
+        "value": "for count in range(10):\n    print(\"campus\")",
+        "code": "for count in range(10):\n    print(\"campus\")"
       },
       "03033": {
         "kind": "code",
-        "value": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")",
-        "code": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")"
+        "value": "for count in range(10):\n    print(\"campus\")",
+        "code": "for count in range(10):\n    print(\"campus\")"
       },
       "5110100303": {
         "kind": "code",
-        "value": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")",
-        "code": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")"
+        "value": "for count in range(10):\n    print(\"campus\")",
+        "code": "for count in range(10):\n    print(\"campus\")"
       },
       "step_6": {
         "kind": "code",
-        "value": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")",
-        "code": "نفس التعليمات السابقة للنسخ\nfor count in range(10):\n    print(\"campus\")"
+        "value": "for count in range(10):\n    print(\"campus\")",
+        "code": "for count in range(10):\n    print(\"campus\")"
       },
       "51101004004": {
         "kind": "partial",
@@ -4617,43 +4617,43 @@
       },
       "51101004013": {
         "kind": "code",
-        "value": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-        "code": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+        "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+        "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
       },
       "04013": {
         "kind": "code",
-        "value": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-        "code": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+        "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+        "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
       },
       "5110100402": {
         "kind": "code",
-        "value": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-        "code": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+        "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+        "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
       },
       "step_8": {
         "kind": "code",
-        "value": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-        "code": "نفس التعليمات السابقة للنسخ\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+        "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+        "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
       },
       "51101004029": {
         "kind": "code",
-        "value": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")",
-        "code": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")"
+        "value": "for i in range(100):\n    print(\"She sells seashells\")",
+        "code": "for i in range(100):\n    print(\"She sells seashells\")"
       },
       "04029": {
         "kind": "code",
-        "value": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")",
-        "code": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")"
+        "value": "for i in range(100):\n    print(\"She sells seashells\")",
+        "code": "for i in range(100):\n    print(\"She sells seashells\")"
       },
       "5110100403": {
         "kind": "code",
-        "value": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")",
-        "code": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")"
+        "value": "for i in range(100):\n    print(\"She sells seashells\")",
+        "code": "for i in range(100):\n    print(\"She sells seashells\")"
       },
       "step_9": {
         "kind": "code",
-        "value": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")",
-        "code": "نفس تعليمات النسخ السابقة \nfor i in range(100):\n    print(\"She sells seashells\")"
+        "value": "for i in range(100):\n    print(\"She sells seashells\")",
+        "code": "for i in range(100):\n    print(\"She sells seashells\")"
       }
     }
   },
@@ -5027,13 +5027,13 @@
     },
     "51101205008": {
       "kind": "code",
-      "value": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:",
-      "code": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:"
+      "value": "import random\nrandom.random() >= 0.5:",
+      "code": "import random\nrandom.random() >= 0.5:"
     },
     "5110120403": {
       "kind": "code",
-      "value": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:",
-      "code": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:"
+      "value": "import random\nrandom.random() >= 0.5:",
+      "code": "import random\nrandom.random() >= 0.5:"
     },
     "51101205011": {
       "kind": "code",
@@ -5288,23 +5288,23 @@
       },
       "51101205008": {
         "kind": "code",
-        "value": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:",
-        "code": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:"
+        "value": "import random\nrandom.random() >= 0.5:",
+        "code": "import random\nrandom.random() >= 0.5:"
       },
       "05008": {
         "kind": "code",
-        "value": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:",
-        "code": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:"
+        "value": "import random\nrandom.random() >= 0.5:",
+        "code": "import random\nrandom.random() >= 0.5:"
       },
       "5110120403": {
         "kind": "code",
-        "value": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:",
-        "code": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:"
+        "value": "import random\nrandom.random() >= 0.5:",
+        "code": "import random\nrandom.random() >= 0.5:"
       },
       "step_10": {
         "kind": "code",
-        "value": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:",
-        "code": "كتابة الاكواد الاتيه في الاماكن المخصصة لكتابة الكود \nimport random\nrandom.random() >= 0.5:"
+        "value": "import random\nrandom.random() >= 0.5:",
+        "code": "import random\nrandom.random() >= 0.5:"
       },
       "51101205011": {
         "kind": "code",
@@ -5474,18 +5474,18 @@
     },
     "51101302021": {
       "kind": "code",
-      "value": "أريد أن يقسم المبلغ الإجمالي على 7",
-      "code": "أريد أن يقسم المبلغ الإجمالي على 7"
+      "value": "",
+      "code": ""
     },
     "5110130301": {
       "kind": "code",
-      "value": "أريد أن يقسم المبلغ الإجمالي على 7",
-      "code": "أريد أن يقسم المبلغ الإجمالي على 7"
+      "value": "",
+      "code": ""
     },
     "51101303": {
       "kind": "code",
-      "value": "أريد أن يقسم المبلغ الإجمالي على 7",
-      "code": "أريد أن يقسم المبلغ الإجمالي على 7"
+      "value": "",
+      "code": ""
     },
     "51101303016": {
       "kind": "code",
@@ -5725,28 +5725,28 @@
       },
       "51101302021": {
         "kind": "code",
-        "value": "أريد أن يقسم المبلغ الإجمالي على 7",
-        "code": "أريد أن يقسم المبلغ الإجمالي على 7"
+        "value": "",
+        "code": ""
       },
       "02021": {
         "kind": "code",
-        "value": "أريد أن يقسم المبلغ الإجمالي على 7",
-        "code": "أريد أن يقسم المبلغ الإجمالي على 7"
+        "value": "",
+        "code": ""
       },
       "5110130301": {
         "kind": "code",
-        "value": "أريد أن يقسم المبلغ الإجمالي على 7",
-        "code": "أريد أن يقسم المبلغ الإجمالي على 7"
+        "value": "",
+        "code": ""
       },
       "51101303": {
         "kind": "code",
-        "value": "أريد أن يقسم المبلغ الإجمالي على 7",
-        "code": "أريد أن يقسم المبلغ الإجمالي على 7"
+        "value": "",
+        "code": ""
       },
       "step_6": {
         "kind": "code",
-        "value": "أريد أن يقسم المبلغ الإجمالي على 7",
-        "code": "أريد أن يقسم المبلغ الإجمالي على 7"
+        "value": "",
+        "code": ""
       },
       "51101303016": {
         "kind": "code",
@@ -6125,13 +6125,13 @@
     },
     "51101401034": {
       "kind": "code",
-      "value": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
-      "code": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
+      "value": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
+      "code": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
     },
     "5110140105": {
       "kind": "code",
-      "value": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
-      "code": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
+      "value": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
+      "code": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
     },
     "talks": {
       "51101401011": {
@@ -6221,23 +6221,23 @@
       },
       "51101401034": {
         "kind": "code",
-        "value": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
-        "code": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
+        "value": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
+        "code": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
       },
       "01034": {
         "kind": "code",
-        "value": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
-        "code": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
+        "value": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
+        "code": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
       },
       "5110140105": {
         "kind": "code",
-        "value": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
-        "code": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
+        "value": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
+        "code": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
       },
       "step_4": {
         "kind": "code",
-        "value": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
-        "code": "نسخ ولصق الكود وفي حالة كتابة الكود مراعاه المسافات والسطر الفارغ كما هو موضح امامك\ndef split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
+        "value": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))",
+        "code": "def split4(total):\n    result = total / 4\n    return result\nprint(split4(1200))"
       }
     }
   },
@@ -7926,23 +7926,23 @@
     },
     "51101803014": {
       "kind": "code",
-      "value": "نوع السلسلة النصية",
-      "code": "نوع السلسلة النصية"
+      "value": "",
+      "code": ""
     },
     "5110180204": {
       "kind": "code",
-      "value": "نوع السلسلة النصية",
-      "code": "نوع السلسلة النصية"
+      "value": "",
+      "code": ""
     },
     "51101803021": {
       "kind": "code",
-      "value": "نوع bool",
-      "code": "نوع bool"
+      "value": "",
+      "code": ""
     },
     "5110180205": {
       "kind": "code",
-      "value": "نوع bool",
-      "code": "نوع bool"
+      "value": "",
+      "code": ""
     },
     "51101803025": {
       "kind": "partial",
@@ -8187,43 +8187,43 @@
       },
       "51101803014": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "03014": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "5110180204": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "step_5": {
         "kind": "code",
-        "value": "نوع السلسلة النصية",
-        "code": "نوع السلسلة النصية"
+        "value": "",
+        "code": ""
       },
       "51101803021": {
         "kind": "code",
-        "value": "نوع bool",
-        "code": "نوع bool"
+        "value": "",
+        "code": ""
       },
       "03021": {
         "kind": "code",
-        "value": "نوع bool",
-        "code": "نوع bool"
+        "value": "",
+        "code": ""
       },
       "5110180205": {
         "kind": "code",
-        "value": "نوع bool",
-        "code": "نوع bool"
+        "value": "",
+        "code": ""
       },
       "step_6": {
         "kind": "code",
-        "value": "نوع bool",
-        "code": "نوع bool"
+        "value": "",
+        "code": ""
       },
       "51101803025": {
         "kind": "partial",
@@ -8868,13 +8868,13 @@
     },
     "51102001024": {
       "kind": "code",
-      "value": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))",
-      "code": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))"
+      "value": "import math\nprint(math.floor(64.8 / 9.5))",
+      "code": "import math\nprint(math.floor(64.8 / 9.5))"
     },
     "5110200104": {
       "kind": "code",
-      "value": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))",
-      "code": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))"
+      "value": "import math\nprint(math.floor(64.8 / 9.5))",
+      "code": "import math\nprint(math.floor(64.8 / 9.5))"
     },
     "51102001027": {
       "kind": "code",
@@ -9019,23 +9019,23 @@
       },
       "51102001024": {
         "kind": "code",
-        "value": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))",
-        "code": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))"
+        "value": "import math\nprint(math.floor(64.8 / 9.5))",
+        "code": "import math\nprint(math.floor(64.8 / 9.5))"
       },
       "01024": {
         "kind": "code",
-        "value": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))",
-        "code": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))"
+        "value": "import math\nprint(math.floor(64.8 / 9.5))",
+        "code": "import math\nprint(math.floor(64.8 / 9.5))"
       },
       "5110200104": {
         "kind": "code",
-        "value": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))",
-        "code": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))"
+        "value": "import math\nprint(math.floor(64.8 / 9.5))",
+        "code": "import math\nprint(math.floor(64.8 / 9.5))"
       },
       "step_3": {
         "kind": "code",
-        "value": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))",
-        "code": "يفضل نسخ كل سطر في مرة منفصلة \nimport math\nprint(math.floor(64.8 / 9.5))"
+        "value": "import math\nprint(math.floor(64.8 / 9.5))",
+        "code": "import math\nprint(math.floor(64.8 / 9.5))"
       },
       "51102001027": {
         "kind": "code",
@@ -9290,28 +9290,28 @@
     },
     "51102103044": {
       "kind": "code",
-      "value": "لن يتسبب ذلك في حدوث خطأ",
-      "code": "لن يتسبب ذلك في حدوث خطأ"
+      "value": "",
+      "code": ""
     },
     "5110210303": {
       "kind": "code",
-      "value": "لن يتسبب ذلك في حدوث خطأ",
-      "code": "لن يتسبب ذلك في حدوث خطأ"
+      "value": "",
+      "code": ""
     },
     "51102103": {
       "kind": "code",
-      "value": "لن يتسبب ذلك في حدوث خطأ",
-      "code": "لن يتسبب ذلك في حدوث خطأ"
+      "value": "",
+      "code": ""
     },
     "51102105009": {
       "kind": "code",
-      "value": "سيؤدي ذلك إلى حدوث خطأ",
-      "code": "سيؤدي ذلك إلى حدوث خطأ"
+      "value": "",
+      "code": ""
     },
     "5110210304": {
       "kind": "code",
-      "value": "سيؤدي ذلك إلى حدوث خطأ",
-      "code": "سيؤدي ذلك إلى حدوث خطأ"
+      "value": "",
+      "code": ""
     },
     "51102105012": {
       "kind": "code",
@@ -9325,13 +9325,13 @@
     },
     "51102105021": {
       "kind": "code",
-      "value": "سيؤدي ذلك إلى حدوث خطأ",
-      "code": "سيؤدي ذلك إلى حدوث خطأ"
+      "value": "",
+      "code": ""
     },
     "5110210306": {
       "kind": "code",
-      "value": "سيؤدي ذلك إلى حدوث خطأ",
-      "code": "سيؤدي ذلك إلى حدوث خطأ"
+      "value": "",
+      "code": ""
     },
     "51102105025": {
       "kind": "code",
@@ -9425,8 +9425,8 @@
     },
     "5110210604": {
       "kind": "code",
-      "value": "في حاله اي مشاكل في النسخ يرجي نسخ كل سطر في مره \nfor i in range(7):\n    print(\"Yay\")",
-      "code": "في حاله اي مشاكل في النسخ يرجي نسخ كل سطر في مره \nfor i in range(7):\n    print(\"Yay\")"
+      "value": "for i in range(7):\n    print(\"Yay\")",
+      "code": "for i in range(7):\n    print(\"Yay\")"
     },
     "5110210701": {
       "kind": "code",
@@ -9440,38 +9440,38 @@
     },
     "5110210703": {
       "kind": "code",
-      "value": "نِطَاق",
-      "code": "نِطَاق"
+      "value": "",
+      "code": ""
     },
     "51102107": {
       "kind": "code",
-      "value": "نِطَاق",
-      "code": "نِطَاق"
+      "value": "",
+      "code": ""
     },
     "5110210704": {
       "kind": "code",
-      "value": "لا ينتج عن ذلك خطأ",
-      "code": "لا ينتج عن ذلك خطأ"
+      "value": "",
+      "code": ""
     },
     "5110210705": {
       "kind": "code",
-      "value": "لا ينتج عن ذلك خطأ",
-      "code": "لا ينتج عن ذلك خطأ"
+      "value": "",
+      "code": ""
     },
     "5110210706": {
       "kind": "code",
-      "value": "لا ينتج عن ذلك خطأ",
-      "code": "لا ينتج عن ذلك خطأ"
+      "value": "",
+      "code": ""
     },
     "5110210801": {
       "kind": "code",
-      "value": "تمارين صوتية warm-up",
-      "code": "تمارين صوتية warm-up"
+      "value": "",
+      "code": ""
     },
     "51102108": {
       "kind": "code",
-      "value": "تمارين صوتية warm-up",
-      "code": "تمارين صوتية warm-up"
+      "value": "",
+      "code": ""
     },
     "5110210802": {
       "kind": "code",
@@ -9480,8 +9480,8 @@
     },
     "5110210803": {
       "kind": "code",
-      "value": "لا تنسي\nنسخ كل سطر منفصل وتشغيل في كلا مرة\nfor i in range(5):\n    print(\"vocal warm-up\")",
-      "code": "لا تنسي\nنسخ كل سطر منفصل وتشغيل في كلا مرة\nfor i in range(5):\n    print(\"vocal warm-up\")"
+      "value": "for i in range(5):\n    print(\"vocal warm-up\")",
+      "code": "for i in range(5):\n    print(\"vocal warm-up\")"
     },
     "5110210804": {
       "kind": "partial",
@@ -9580,23 +9580,23 @@
     },
     "5110211202": {
       "kind": "code",
-      "value": "نِطَاق",
-      "code": "نِطَاق"
+      "value": "",
+      "code": ""
     },
     "51102112": {
       "kind": "code",
-      "value": "نِطَاق",
-      "code": "نِطَاق"
+      "value": "",
+      "code": ""
     },
     "5110211203": {
       "kind": "code",
-      "value": "يُسبب خطأً",
-      "code": "يُسبب خطأً"
+      "value": "",
+      "code": ""
     },
     "5110211204": {
       "kind": "code",
-      "value": "لا يتسبب في حدوث خطأ",
-      "code": "لا يتسبب في حدوث خطأ"
+      "value": "",
+      "code": ""
     },
     "5110211301": {
       "kind": "code",
@@ -9645,23 +9645,23 @@
     },
     "5110211502": {
       "kind": "code",
-      "value": "يُسبب خطأً",
-      "code": "يُسبب خطأً"
+      "value": "",
+      "code": ""
     },
     "5110211503": {
       "kind": "code",
-      "value": "لا يتسبب في حدوث خطأ",
-      "code": "لا يتسبب في حدوث خطأ"
+      "value": "",
+      "code": ""
     },
     "5110211504": {
       "kind": "code",
-      "value": "يُسبب خطأً",
-      "code": "يُسبب خطأً"
+      "value": "",
+      "code": ""
     },
     "5110211505": {
       "kind": "code",
-      "value": "لا تنسي التعليمات السابقة للنسخ تتطبق علي كل مستويات بايثون\nscore = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")",
-      "code": "لا تنسي التعليمات السابقة للنسخ تتطبق علي كل مستويات بايثون\nscore = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")"
+      "value": "score = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")",
+      "code": "score = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")"
     },
     "5110211506": {
       "kind": "code",
@@ -9956,48 +9956,48 @@
       },
       "51102103044": {
         "kind": "code",
-        "value": "لن يتسبب ذلك في حدوث خطأ",
-        "code": "لن يتسبب ذلك في حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "03044": {
         "kind": "code",
-        "value": "لن يتسبب ذلك في حدوث خطأ",
-        "code": "لن يتسبب ذلك في حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "5110210303": {
         "kind": "code",
-        "value": "لن يتسبب ذلك في حدوث خطأ",
-        "code": "لن يتسبب ذلك في حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "51102103": {
         "kind": "code",
-        "value": "لن يتسبب ذلك في حدوث خطأ",
-        "code": "لن يتسبب ذلك في حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "step_8": {
         "kind": "code",
-        "value": "لن يتسبب ذلك في حدوث خطأ",
-        "code": "لن يتسبب ذلك في حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "51102105009": {
         "kind": "code",
-        "value": "سيؤدي ذلك إلى حدوث خطأ",
-        "code": "سيؤدي ذلك إلى حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "05009": {
         "kind": "code",
-        "value": "سيؤدي ذلك إلى حدوث خطأ",
-        "code": "سيؤدي ذلك إلى حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "5110210304": {
         "kind": "code",
-        "value": "سيؤدي ذلك إلى حدوث خطأ",
-        "code": "سيؤدي ذلك إلى حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "step_9": {
         "kind": "code",
-        "value": "سيؤدي ذلك إلى حدوث خطأ",
-        "code": "سيؤدي ذلك إلى حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "51102105012": {
         "kind": "code",
@@ -10021,23 +10021,23 @@
       },
       "51102105021": {
         "kind": "code",
-        "value": "سيؤدي ذلك إلى حدوث خطأ",
-        "code": "سيؤدي ذلك إلى حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "05021": {
         "kind": "code",
-        "value": "سيؤدي ذلك إلى حدوث خطأ",
-        "code": "سيؤدي ذلك إلى حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "5110210306": {
         "kind": "code",
-        "value": "سيؤدي ذلك إلى حدوث خطأ",
-        "code": "سيؤدي ذلك إلى حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "step_11": {
         "kind": "code",
-        "value": "سيؤدي ذلك إلى حدوث خطأ",
-        "code": "سيؤدي ذلك إلى حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "51102105025": {
         "kind": "code",
@@ -10206,13 +10206,13 @@
       },
       "5110210604": {
         "kind": "code",
-        "value": "في حاله اي مشاكل في النسخ يرجي نسخ كل سطر في مره \nfor i in range(7):\n    print(\"Yay\")",
-        "code": "في حاله اي مشاكل في النسخ يرجي نسخ كل سطر في مره \nfor i in range(7):\n    print(\"Yay\")"
+        "value": "for i in range(7):\n    print(\"Yay\")",
+        "code": "for i in range(7):\n    print(\"Yay\")"
       },
       "step_22": {
         "kind": "code",
-        "value": "في حاله اي مشاكل في النسخ يرجي نسخ كل سطر في مره \nfor i in range(7):\n    print(\"Yay\")",
-        "code": "في حاله اي مشاكل في النسخ يرجي نسخ كل سطر في مره \nfor i in range(7):\n    print(\"Yay\")"
+        "value": "for i in range(7):\n    print(\"Yay\")",
+        "code": "for i in range(7):\n    print(\"Yay\")"
       },
       "5110210701": {
         "kind": "code",
@@ -10236,63 +10236,63 @@
       },
       "5110210703": {
         "kind": "code",
-        "value": "نِطَاق",
-        "code": "نِطَاق"
+        "value": "",
+        "code": ""
       },
       "51102107": {
         "kind": "code",
-        "value": "نِطَاق",
-        "code": "نِطَاق"
+        "value": "",
+        "code": ""
       },
       "step_25": {
         "kind": "code",
-        "value": "نِطَاق",
-        "code": "نِطَاق"
+        "value": "",
+        "code": ""
       },
       "5110210704": {
         "kind": "code",
-        "value": "لا ينتج عن ذلك خطأ",
-        "code": "لا ينتج عن ذلك خطأ"
+        "value": "",
+        "code": ""
       },
       "step_26": {
         "kind": "code",
-        "value": "لا ينتج عن ذلك خطأ",
-        "code": "لا ينتج عن ذلك خطأ"
+        "value": "",
+        "code": ""
       },
       "5110210705": {
         "kind": "code",
-        "value": "لا ينتج عن ذلك خطأ",
-        "code": "لا ينتج عن ذلك خطأ"
+        "value": "",
+        "code": ""
       },
       "step_27": {
         "kind": "code",
-        "value": "لا ينتج عن ذلك خطأ",
-        "code": "لا ينتج عن ذلك خطأ"
+        "value": "",
+        "code": ""
       },
       "5110210706": {
         "kind": "code",
-        "value": "لا ينتج عن ذلك خطأ",
-        "code": "لا ينتج عن ذلك خطأ"
+        "value": "",
+        "code": ""
       },
       "step_28": {
         "kind": "code",
-        "value": "لا ينتج عن ذلك خطأ",
-        "code": "لا ينتج عن ذلك خطأ"
+        "value": "",
+        "code": ""
       },
       "5110210801": {
         "kind": "code",
-        "value": "تمارين صوتية warm-up",
-        "code": "تمارين صوتية warm-up"
+        "value": "",
+        "code": ""
       },
       "51102108": {
         "kind": "code",
-        "value": "تمارين صوتية warm-up",
-        "code": "تمارين صوتية warm-up"
+        "value": "",
+        "code": ""
       },
       "step_29": {
         "kind": "code",
-        "value": "تمارين صوتية warm-up",
-        "code": "تمارين صوتية warm-up"
+        "value": "",
+        "code": ""
       },
       "5110210802": {
         "kind": "code",
@@ -10306,13 +10306,13 @@
       },
       "5110210803": {
         "kind": "code",
-        "value": "لا تنسي\nنسخ كل سطر منفصل وتشغيل في كلا مرة\nfor i in range(5):\n    print(\"vocal warm-up\")",
-        "code": "لا تنسي\nنسخ كل سطر منفصل وتشغيل في كلا مرة\nfor i in range(5):\n    print(\"vocal warm-up\")"
+        "value": "for i in range(5):\n    print(\"vocal warm-up\")",
+        "code": "for i in range(5):\n    print(\"vocal warm-up\")"
       },
       "step_31": {
         "kind": "code",
-        "value": "لا تنسي\nنسخ كل سطر منفصل وتشغيل في كلا مرة\nfor i in range(5):\n    print(\"vocal warm-up\")",
-        "code": "لا تنسي\nنسخ كل سطر منفصل وتشغيل في كلا مرة\nfor i in range(5):\n    print(\"vocal warm-up\")"
+        "value": "for i in range(5):\n    print(\"vocal warm-up\")",
+        "code": "for i in range(5):\n    print(\"vocal warm-up\")"
       },
       "5110210804": {
         "kind": "partial",
@@ -10486,38 +10486,38 @@
       },
       "5110211202": {
         "kind": "code",
-        "value": "نِطَاق",
-        "code": "نِطَاق"
+        "value": "",
+        "code": ""
       },
       "51102112": {
         "kind": "code",
-        "value": "نِطَاق",
-        "code": "نِطَاق"
+        "value": "",
+        "code": ""
       },
       "step_42": {
         "kind": "code",
-        "value": "نِطَاق",
-        "code": "نِطَاق"
+        "value": "",
+        "code": ""
       },
       "5110211203": {
         "kind": "code",
-        "value": "يُسبب خطأً",
-        "code": "يُسبب خطأً"
+        "value": "",
+        "code": ""
       },
       "step_43": {
         "kind": "code",
-        "value": "يُسبب خطأً",
-        "code": "يُسبب خطأً"
+        "value": "",
+        "code": ""
       },
       "5110211204": {
         "kind": "code",
-        "value": "لا يتسبب في حدوث خطأ",
-        "code": "لا يتسبب في حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "step_44": {
         "kind": "code",
-        "value": "لا يتسبب في حدوث خطأ",
-        "code": "لا يتسبب في حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "5110211301": {
         "kind": "code",
@@ -10596,43 +10596,43 @@
       },
       "5110211502": {
         "kind": "code",
-        "value": "يُسبب خطأً",
-        "code": "يُسبب خطأً"
+        "value": "",
+        "code": ""
       },
       "step_50": {
         "kind": "code",
-        "value": "يُسبب خطأً",
-        "code": "يُسبب خطأً"
+        "value": "",
+        "code": ""
       },
       "5110211503": {
         "kind": "code",
-        "value": "لا يتسبب في حدوث خطأ",
-        "code": "لا يتسبب في حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "step_51": {
         "kind": "code",
-        "value": "لا يتسبب في حدوث خطأ",
-        "code": "لا يتسبب في حدوث خطأ"
+        "value": "",
+        "code": ""
       },
       "5110211504": {
         "kind": "code",
-        "value": "يُسبب خطأً",
-        "code": "يُسبب خطأً"
+        "value": "",
+        "code": ""
       },
       "step_52": {
         "kind": "code",
-        "value": "يُسبب خطأً",
-        "code": "يُسبب خطأً"
+        "value": "",
+        "code": ""
       },
       "5110211505": {
         "kind": "code",
-        "value": "لا تنسي التعليمات السابقة للنسخ تتطبق علي كل مستويات بايثون\nscore = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")",
-        "code": "لا تنسي التعليمات السابقة للنسخ تتطبق علي كل مستويات بايثون\nscore = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")"
+        "value": "score = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")",
+        "code": "score = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")"
       },
       "step_53": {
         "kind": "code",
-        "value": "لا تنسي التعليمات السابقة للنسخ تتطبق علي كل مستويات بايثون\nscore = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")",
-        "code": "لا تنسي التعليمات السابقة للنسخ تتطبق علي كل مستويات بايثون\nscore = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")"
+        "value": "score = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")",
+        "code": "score = 90\nrank = 1\nif score >= 85:\n    print(\"Certification passed\")\n    if rank == 1:\n        print(\"Trophy earned\")"
       },
       "5110211506": {
         "kind": "code",
@@ -10835,18 +10835,18 @@
     },
     "51102204009": {
       "kind": "code",
-      "value": "قائمة",
-      "code": "قائمة"
+      "value": "",
+      "code": ""
     },
     "5110220401": {
       "kind": "code",
-      "value": "قائمة",
-      "code": "قائمة"
+      "value": "",
+      "code": ""
     },
     "51102204": {
       "kind": "code",
-      "value": "قائمة",
-      "code": "قائمة"
+      "value": "",
+      "code": ""
     },
     "51102204011": {
       "kind": "code",
@@ -10930,8 +10930,8 @@
     },
     "5110220503": {
       "kind": "code",
-      "value": "اختر اي واحده",
-      "code": "اختر اي واحده"
+      "value": "",
+      "code": ""
     },
     "5110220601": {
       "kind": "partial",
@@ -11276,28 +11276,28 @@
       },
       "51102204009": {
         "kind": "code",
-        "value": "قائمة",
-        "code": "قائمة"
+        "value": "",
+        "code": ""
       },
       "04009": {
         "kind": "code",
-        "value": "قائمة",
-        "code": "قائمة"
+        "value": "",
+        "code": ""
       },
       "5110220401": {
         "kind": "code",
-        "value": "قائمة",
-        "code": "قائمة"
+        "value": "",
+        "code": ""
       },
       "51102204": {
         "kind": "code",
-        "value": "قائمة",
-        "code": "قائمة"
+        "value": "",
+        "code": ""
       },
       "step_10": {
         "kind": "code",
-        "value": "قائمة",
-        "code": "قائمة"
+        "value": "",
+        "code": ""
       },
       "51102204011": {
         "kind": "code",
@@ -11456,13 +11456,13 @@
       },
       "5110220503": {
         "kind": "code",
-        "value": "اختر اي واحده",
-        "code": "اختر اي واحده"
+        "value": "",
+        "code": ""
       },
       "step_17": {
         "kind": "code",
-        "value": "اختر اي واحده",
-        "code": "اختر اي واحده"
+        "value": "",
+        "code": ""
       },
       "5110220601": {
         "kind": "partial",
@@ -11752,13 +11752,13 @@
     },
     "51102301031": {
       "kind": "code",
-      "value": "تكرار الأشياء",
-      "code": "تكرار الأشياء"
+      "value": "",
+      "code": ""
     },
     "5110230102": {
       "kind": "code",
-      "value": "تكرار الأشياء",
-      "code": "تكرار الأشياء"
+      "value": "",
+      "code": ""
     },
     "51102301047": {
       "kind": "partial",
@@ -11908,23 +11908,23 @@
       },
       "51102301031": {
         "kind": "code",
-        "value": "تكرار الأشياء",
-        "code": "تكرار الأشياء"
+        "value": "",
+        "code": ""
       },
       "01031": {
         "kind": "code",
-        "value": "تكرار الأشياء",
-        "code": "تكرار الأشياء"
+        "value": "",
+        "code": ""
       },
       "5110230102": {
         "kind": "code",
-        "value": "تكرار الأشياء",
-        "code": "تكرار الأشياء"
+        "value": "",
+        "code": ""
       },
       "step_1": {
         "kind": "code",
-        "value": "تكرار الأشياء",
-        "code": "تكرار الأشياء"
+        "value": "",
+        "code": ""
       },
       "51102301047": {
         "kind": "partial",
@@ -13200,13 +13200,13 @@
     },
     "5110250402": {
       "kind": "code",
-      "value": "if day == \"present\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)",
-      "code": "if day == \"present\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)"
+      "value": "if day == \"present\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)",
+      "code": "if day == \"present\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)"
     },
     "5110250403": {
       "kind": "code",
-      "value": "if day == \"absent\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)",
-      "code": "if day == \"absent\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)"
+      "value": "if day == \"absent\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)",
+      "code": "if day == \"absent\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)"
     },
     "5110250601": {
       "kind": "partial",
@@ -13646,23 +13646,23 @@
       },
       "5110250402": {
         "kind": "code",
-        "value": "if day == \"present\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)",
-        "code": "if day == \"present\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)"
+        "value": "if day == \"present\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)",
+        "code": "if day == \"present\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)"
       },
       "step_10": {
         "kind": "code",
-        "value": "if day == \"present\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)",
-        "code": "if day == \"present\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)"
+        "value": "if day == \"present\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)",
+        "code": "if day == \"present\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"present\":\n        count = count + 1\nprint(count)"
       },
       "5110250403": {
         "kind": "code",
-        "value": "if day == \"absent\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)",
-        "code": "if day == \"absent\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)"
+        "value": "if day == \"absent\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)",
+        "code": "if day == \"absent\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)"
       },
       "step_11": {
         "kind": "code",
-        "value": "if day == \"absent\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)",
-        "code": "if day == \"absent\":\n        count = count + 1\nالكود الكامل\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)"
+        "value": "if day == \"absent\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)",
+        "code": "if day == \"absent\":\n        count = count + 1\nrecord_list = [\"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"absent\", \"present\", \"present\", \"present\", \"absent\", \"present\", \"present\", \"absent\"]\ncount = 0\nfor day in record_list:\n    if day == \"absent\":\n        count = count + 1\nprint(count)"
       },
       "5110250601": {
         "kind": "partial",
