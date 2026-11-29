@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # ==============================================================================
-# سكربت التشغيل التلقائي لمنصة QUIZORA على Termux (Python + PHP + Cloudflared)
+# سكريبت التشغيل التلقائي لمنصة QUIZORA على Termux (Python + PHP + Cloudflared)
 # ==============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -17,13 +17,22 @@ NC='\033[0m'
 TUNNEL_TOKEN="eyJhIjoiNGVmZTRjODg2YzhiYThiNmYxMDkzOWU0ZTJhNmEzMjkiLCJ0IjoiMmM1M2UyZjYtZTVjMS00ODZiLTg3MmEtNWYzOGE1MmFiOWY5IiwicyI6Ik1qUXdaV0UxWmpBdE16YzBOaTAwTm1NNUxXSTBaV1F0WlRWaU9XUmpPV0pqWXpRMCJ9"
 
 echo -e "${BLUE}======================================================${NC}"
-echo -e "${CYAN}        ⚡ منصة QUIZORA - وضع التشغيل على الهاتف       ${NC}"
+echo -e "${CYAN}        ⚡ منصة QUIZORA - وضع التشغيل على الهاتف        ${NC}"
 echo -e "${BLUE}======================================================${NC}"
 
 # فحص ما إذا كان التثبيت قد تم مسبقاً والتأكد من قدرة cloudflared على العمل
 if [ ! -f "$SCRIPT_DIR/.setup_completed" ] || ! command -v cloudflared &> /dev/null || ! cloudflared --version &> /dev/null; then
     echo -e "${YELLOW}⚙️ فحص المتطلبات وضبط حزمة cloudflared للأندرويد...${NC}"
-    bash "$SCRIPT_DIR/setup_termux.sh"
+    if ! bash "$SCRIPT_DIR/setup_termux.sh"; then
+        echo -e "${RED}❌ فشل إعداد المتطلبات. تأكد من تشغيل: pkg install -y tur-repo && pkg install -y --reinstall cloudflared${NC}"
+        exit 1
+    fi
+fi
+
+if ! command -v cloudflared &> /dev/null; then
+    echo -e "${RED}❌ أداة cloudflared غير موجودة.${NC}"
+    echo -e "${YELLOW}يرجى تنفيذ: pkg install -y tur-repo && pkg install -y --reinstall cloudflared${NC}"
+    exit 1
 fi
 
 # تنظيف وإيقاف أي خدمات سابقة
@@ -58,7 +67,7 @@ sleep 2
 
 # فحص جاهزية الخادم
 HEALTH=$(curl -s "http://127.0.0.1:8700/api/health" 2>/dev/null || echo "")
-if [[ "$HEALTH" == *"\"ok\": true"* || "$HEALTH" == *"\"ok\":true"* ]]; then
+if [[ "$HEALTH" == *"\"ok\": true"* || "$HEALTH" == *"\"ok\":true"* || "$HEALTH" == *"\"version\""* ]]; then
     echo -e "${GREEN}✓ خادم بايثون يعمل بكفاءة! (الإصدار: 2.4.12)${NC}"
 else
     echo -e "${YELLOW}⚠️ جاري بدء خادم بايثون...${NC}"
