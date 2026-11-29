@@ -624,7 +624,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">Q</div>
-        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.11</p></div>
+        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.13</p></div>
       </div>
       <div class="topbar-actions"></div>
     </header>
@@ -2236,16 +2236,6 @@
         const confirmedEnabled = typeof data.enabled === "boolean" ? data.enabled : nextValue;
         renderSiteSetting(confirmedEnabled);
 
-        // Notify web server in the background without blocking the UI
-        if (confirmedEnabled) {
-          adminFetch("/api/admin/start-web", {
-            method: "POST",
-            cache: "no-store",
-            headers: { "Content-Type": "application/json" },
-            body: "{}"
-          }).catch(() => {});
-        }
-
         showToast(data.message || (confirmedEnabled ? "تم تشغيل الموقع للزوار بنجاح." : "تم إيقاف الموقع وتفعيل وضع الصيانة للزوار."));
         return confirmedEnabled === nextValue;
       } catch (error) {
@@ -2471,18 +2461,9 @@
       window.open("/", "_blank", "noopener");
     });
     document.getElementById("openSiteControlButton").addEventListener("click", async () => {
-      const siteWindow = window.open("about:blank", "_blank");
-      if (siteWindow) siteWindow.opener = null;
       const saved = await saveSiteSetting(true);
-      if (!saved) {
-        if (siteWindow) siteWindow.close();
-        return;
-      }
-      if (siteWindow) {
-        siteWindow.location.replace(new URL("/", window.location.href).href);
-      } else {
-        window.location.assign("/");
-      }
+      if (!saved) return;
+      window.location.assign(new URL("/", localPythonBase || window.location.origin).href);
     });
     document.getElementById("openQueueControlButton").addEventListener("click", () => {
       selectView("overviewView");

@@ -68,7 +68,7 @@ sleep 2
 # فحص جاهزية الخادم
 HEALTH=$(curl -s "http://127.0.0.1:8700/api/health" 2>/dev/null || echo "")
 if [[ "$HEALTH" == *"\"ok\": true"* || "$HEALTH" == *"\"ok\":true"* || "$HEALTH" == *"\"version\""* ]]; then
-    echo -e "${GREEN}✓ خادم بايثون يعمل بكفاءة! (الإصدار: 2.4.12)${NC}"
+    echo -e "${GREEN}✓ خادم بايثون يعمل بكفاءة! (الإصدار: 2.4.13)${NC}"
 else
     echo -e "${YELLOW}⚠️ جاري بدء خادم بايثون...${NC}"
 fi

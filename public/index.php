@@ -13,6 +13,7 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED & ~E_NOTICE & ~E_WARN
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $rootDir = dirname(__DIR__);
+$appVersion = '2.4.13';
 $localRunDir = $rootDir . '/.local-run';
 
 if (!is_dir($localRunDir)) {
@@ -147,7 +148,7 @@ if (str_starts_with($uri, '/api/')) {
             'ok' => true,
             'ready' => true,
             'maintenance' => false,
-            'version' => '2.4.10'
+            'version' => $appVersion
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }
@@ -169,7 +170,7 @@ if (str_starts_with($uri, '/api/')) {
             $publicStatusFile = __DIR__ . '/site_status.json';
             @file_put_contents($publicStatusFile, json_encode([
                 'enabled' => $statusData['enabled'],
-                'version' => '2.4.10'
+                'version' => $appVersion
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
             @clearstatcache(true, $publicStatusFile);
 
@@ -190,14 +191,14 @@ if (str_starts_with($uri, '/api/')) {
                 'ok' => true,
                 'enabled' => $statusData['enabled'],
                 'message' => $statusData['enabled'] ? 'تم تشغيل الموقع للزوار بنجاح.' : 'تم إيقاف الموقع؛ ستظهر صفحة الصيانة للزوار.',
-                'version' => '2.4.10'
+                'version' => $appVersion
             ], JSON_UNESCAPED_UNICODE);
             exit;
         }
         echo json_encode([
             'ok' => true,
             'enabled' => (bool)($statusData['enabled'] ?? true),
-            'version' => '2.4.10',
+            'version' => $appVersion,
             'message' => 'تم تحميل حالة الموقع.'
         ], JSON_UNESCAPED_UNICODE);
         exit;
@@ -224,7 +225,7 @@ if (str_starts_with($uri, '/api/')) {
     if ($uri === '/api/health') {
         $enabled = (bool)($statusData['enabled'] ?? true);
         header('Cache-Control: no-store, max-age=0');
-        echo json_encode(['ok' => true, 'ready' => true, 'maintenance' => !$enabled, 'version' => '2.4.10'], JSON_UNESCAPED_UNICODE);
+        echo json_encode(['ok' => true, 'ready' => true, 'maintenance' => !$enabled, 'version' => $appVersion], JSON_UNESCAPED_UNICODE);
         exit;
     }
 
