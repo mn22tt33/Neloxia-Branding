@@ -1711,48 +1711,55 @@ class QureoSolver:
             if not code and stored and val is not None:
                 code = str(val)
 
+            # استبعاد أي قيمة قديمة غير صحيحة
+            if code == 'print("programming")':
+                code = 'print("Hello")'
+
             # فحص المفاتيح التابعة للمحاضرة في بنك الإجابات
-            if not code or code == "print(\"programming\")":
+            if not code:
                 lid_str = str(lid)
                 for k, v in key.items():
                     k_str = str(k)
                     if k_str != lid_str and k_str.startswith(lid_str):
                         if isinstance(v, dict):
                             c_cand = v.get("value") or v.get("code")
-                            if c_cand:
+                            if c_cand and str(c_cand) != 'print("programming")':
                                 code = str(c_cand)
                                 break
                         elif isinstance(v, (list, tuple)) and len(v) > 1 and v[0] in ("description", "code"):
-                            code = str(v[1])
-                            break
+                            if str(v[1]) != 'print("programming")':
+                                code = str(v[1])
+                                break
 
-            # فحص إضافي: استخراج الكود النموذجي المطلوب مباشرة من واجهة التحدي بالصفحة
-            try:
-                code_locs = self.page.locator("code, pre, .example-code, .sample-code, [class*='code-block'], [class*='example']")
-                for idx in range(code_locs.count()):
-                    cand = code_locs.nth(idx)
-                    if cand.is_visible():
-                        txt = cand.inner_text().strip()
-                        if txt and ("print(" in txt or "console.log(" in txt or "def " in txt or "for " in txt):
-                            print(f"   📋 تم استخراج الكود المطلوب مباشرة من واجهة الصفحة: {txt!r}", flush=True)
-                            code = txt
-                            break
-            except Exception:
-                pass
+            # فحص إضافي: استخراج الكود المطلوب من واجهة الصفحة في حال غيابه
+            if not code:
+                try:
+                    code_locs = self.page.locator("code, pre, .example-code, .sample-code, [class*='code-block'], [class*='example']")
+                    for idx in range(code_locs.count()):
+                        cand = code_locs.nth(idx)
+                        if cand.is_visible():
+                            txt = cand.inner_text().strip()
+                            if txt and ("print(" in txt or "console.log(" in txt or "def " in txt or "for " in txt):
+                                print(f"   📋 تم استخراج الكود المطلوب مباشرة من واجهة الصفحة: {txt!r}", flush=True)
+                                code = txt
+                                break
+                except Exception:
+                    pass
 
             if not code:
                 return False
 
-            # كتابة الكود بحركة بوت طبيعية: النقر أولاً، تحديد الكل، مسح القديم، ثم إدخال الكود الجديد
+            # كتابة الكود بحركة بوت بشرية طبيعية: النقر بالماوس، تحديد الكل، المسح، ثم الكتابة حرفاً بحرف
             try:
                 editor.click()
-                self.page.wait_for_timeout(250)
+                self.page.wait_for_timeout(350)
                 self.page.keyboard.press("Control+A")
-                self.page.wait_for_timeout(100)
-                self.page.keyboard.press("Backspace")
                 self.page.wait_for_timeout(150)
-                self.page.keyboard.insert_text(code)
-                self.page.wait_for_timeout(400)
+                self.page.keyboard.press("Backspace")
+                self.page.wait_for_timeout(200)
+                # كتابة طبيعية مع تأخير زمني بين الحروف لمحاكاة المستخدم البشري
+                self.page.keyboard.type(code, delay=40)
+                self.page.wait_for_timeout(500)
             except Exception:
                 try:
                     editor.fill(code)
@@ -1766,9 +1773,10 @@ class QureoSolver:
                     for index in range(candidates.count()):
                         candidate = candidates.nth(index)
                         if candidate.is_visible():
+                            self.page.wait_for_timeout(300)
                             candidate.click(timeout=5000)
                             clicked = True
-                            print(f"   ▶️ تم الضغط على زر [{label}] لتشغيل الكود", flush=True)
+                            print(f"   ▶️ تم الضغط على زر [{label}] لتشغيل الكود بحركة طبيعية", flush=True)
                             break
                 except Exception:
                     continue
@@ -1791,13 +1799,13 @@ class QureoSolver:
                         continue
             if clicked:
                 # انتظار طبيعي لتنفيذ الكود وظهور النتيجة في المنصة
-                self.page.wait_for_timeout(2000)
+                self.page.wait_for_timeout(2500)
 
                 # التحقق هل ظهر زر "أعد المحاولة" (يدل على خطأ النتيجة)
                 try:
                     retry_btn = self.page.get_by_text("أعد المحاولة", exact=False)
                     if retry_btn.count() > 0 and retry_btn.first.is_visible():
-                        print(f"   ⚠️ ظهر زر [أعد المحاولة] في المحاضرة {lid}؛ لن يتم احتساب المحاضرة كاكتمال.", flush=True)
+                        print(f"   ⚠️ ظهر زر [أعد المحاولة] في المحاضرة {lid}؛ النتيجة غير صحيحة، لن يتم احتساب المحاضرة كاكتمال.", flush=True)
                         return False
                 except Exception:
                     pass
@@ -1809,7 +1817,7 @@ class QureoSolver:
                         for i in range(next_cands.count()):
                             nb = next_cands.nth(i)
                             if nb.is_visible():
-                                self.page.wait_for_timeout(600)
+                                self.page.wait_for_timeout(700)
                                 nb.click(timeout=5000)
                                 print(f"   ⏭️ تم النقر على زر [{next_label}] والانتقال للدرس التالي بنجاح.", flush=True)
                                 break
@@ -1875,15 +1883,18 @@ class QureoSolver:
                     if isinstance(raw, dict):
                         lecture_data = raw
                 talks = lecture_data.get("talks") if isinstance(lecture_data, dict) else None
-                cnt = self._solve_lecture_talks(lid, cid, talks if isinstance(talks, list) else None)
-                if not talks:
+                if talks:
+                    cnt = self._solve_lecture_talks(lid, cid, talks if isinstance(talks, list) else None)
+                    challenge_checked = True
+                    if cnt:
+                        print(f"   ✅ محاضرة {lec.get('seq')}: تم حل {cnt} تحدي وفقرة داخل الشرح", flush=True)
+                else:
                     try:
-                        self.solve_lecture(lid, cid, lec)
-                    except Exception:
-                        pass
-                challenge_checked = True
-                if cnt:
-                    print(f"   ✅ محاضرة {lec.get('seq')}: تم حل {cnt} تحدي وفقرة داخل الشرح", flush=True)
+                        solved = self.solve_lecture(lid, cid, lec)
+                        challenge_checked = bool(solved)
+                    except Exception as lec_err:
+                        print(f"   ⚠️ تعذّر حل تحديات المحاضرة {lid}: {str(lec_err)[:100]}", flush=True)
+                        challenge_checked = False
             except Exception as e:
                 print(f"   ℹ️ فحص API لتحديات المحاضرة {lid}: {str(e)[:120]}", flush=True)
                 if getattr(self, "page", None) is not None:
@@ -1892,8 +1903,14 @@ class QureoSolver:
                         challenge_checked = browser_solved is True
                     except Exception as fallback_error:
                         print(f"   ⚠️ تعذّر حل تحديات المحاضرة {lid} بالمتصفح: {str(fallback_error)[:120]}", flush=True)
+                        challenge_checked = False
                 else:
-                    challenge_checked = True
+                    challenge_checked = False
+
+            # منع الاعتماد الخارجي إذا كان التحدي البرمجي الداخلي فاشلاً أو غير محلول
+            if not challenge_checked:
+                print(f"   ⛔ تم حجب اعتماد المحاضرة {lid} خارجياً لمنع التخطي الخاطئ بدون حل الكود بالداخل بنجاح.", flush=True)
+                continue
 
             if is_new:
                 r = self._req("PUT", f"/api/study/students/lectures/{lid}/complete", {})
