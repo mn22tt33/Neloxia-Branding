@@ -17,31 +17,44 @@ export default {
 
     // Proxy all /api/* requests server-side to the backend tunnel
     if (url.pathname.startsWith('/api/')) {
-      const targetUrl = new URL(request.url);
-      targetUrl.hostname = 'api.quizora.online';
-      targetUrl.protocol = 'https:';
-
-      const forwardHeaders = new Headers(request.headers);
-      forwardHeaders.set('Host', 'api.quizora.online');
-      forwardHeaders.delete('cf-connecting-ip');
-      forwardHeaders.delete('cf-ipcountry');
-      forwardHeaders.delete('cf-ray');
-      forwardHeaders.delete('cf-visitor');
-      const clientIP = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || '';
-      forwardHeaders.set('X-Real-IP', clientIP);
-      forwardHeaders.set('X-Forwarded-For', clientIP);
-
-      const proxyRequest = new Request(targetUrl.toString(), {
-        method: request.method,
-        headers: forwardHeaders,
-        body: (request.method !== 'GET' && request.method !== 'HEAD') ? request.body : undefined,
-        redirect: 'manual',
-      });
-
       try {
+        const statusUrl = new URL('/site_status.json', request.url);
+        const statusResponse = await env.ASSETS.fetch(new Request(statusUrl.toString(), {
+          headers: { Accept: 'application/json' },
+        }));
+        if (!statusResponse.ok) {
+          throw new Error(`site_status.json returned ${statusResponse.status}`);
+        }
+        const status = await statusResponse.json();
+        const tunnel = new URL(status.tunnel);
+        if (
+          tunnel.protocol !== 'https:' ||
+          !/^[a-z0-9-]+\.(trycloudflare\.com|ngrok-free\.dev|ngrok-free\.app|ngrok\.io)$/i.test(tunnel.hostname)
+        ) {
+          throw new Error('site_status.json does not contain a valid HTTPS tunnel');
+        }
+
+        const targetUrl = new URL(url.pathname + url.search, tunnel.origin);
+        const forwardHeaders = new Headers(request.headers);
+        forwardHeaders.set('ngrok-skip-browser-warning', '1');
+        forwardHeaders.delete('host');
+        forwardHeaders.delete('cf-connecting-ip');
+        forwardHeaders.delete('cf-ipcountry');
+        forwardHeaders.delete('cf-ray');
+        forwardHeaders.delete('cf-visitor');
+        const clientIP = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || '';
+        forwardHeaders.set('X-Real-IP', clientIP);
+        forwardHeaders.set('X-Forwarded-For', clientIP);
+
+        const proxyRequest = new Request(targetUrl.toString(), {
+          method: request.method,
+          headers: forwardHeaders,
+          body: (request.method !== 'GET' && request.method !== 'HEAD') ? request.body : undefined,
+          redirect: 'manual',
+        });
         const response = await fetch(proxyRequest);
         const newHeaders = new Headers(response.headers);
-        newHeaders.set('Access-Control-Allow-Origin', '*');
+        newHeaders.set('Access-Control-Allow-Origin', url.origin);
 
         const contentType = response.headers.get('content-type') || '';
         if ((response.status === 403 || response.status === 503) && contentType.includes('text/html')) {
@@ -65,9 +78,10 @@ export default {
           headers: newHeaders,
         });
       } catch (err) {
+        console.error('API tunnel proxy failed:', err);
         return new Response(JSON.stringify({
           ok: false,
-          message: 'فشل الاتصال بالخادم الرئيسي: ' + err.message,
+          message: 'تعذّر الوصول إلى نفق الخادم. تحقّق من حالة الموقع ورابط النفق.',
           retry: true
         }), {
           status: 502,

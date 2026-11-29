@@ -4,13 +4,13 @@
   var hostname = location.hostname.toLowerCase();
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(hostname);
   var isTunnel = /^[a-z0-9-]+\.(ngrok-free\.dev|ngrok-free\.app|ngrok\.io|trycloudflare\.com)$/i.test(hostname);
+  var isOfficialSite = hostname === "quizora.online" || hostname === "www.quizora.online";
   var backendTunnel = "https://api.quizora.online";
 
   var appConfig = window.APP_CONFIG || {};
 
-  // When loaded on localhost, tunnel origin, or quizora.online directly, use relative API calls.
-  // This completely eliminates cross-origin issues and keeps all cookies on the verified domain.
-  if (isLocalHost || isTunnel || location.origin === backendTunnel) {
+  // Use same-origin API routes on the official site; the Worker forwards them to the live tunnel.
+  if (isLocalHost || isTunnel || isOfficialSite || location.origin === backendTunnel) {
     appConfig.apiBaseUrl = "";
   } else {
     appConfig.apiBaseUrl = backendTunnel;
