@@ -11,6 +11,14 @@ from backend import qureo_solver, server, spx_solver
 
 
 class CompletionReportingTests(unittest.TestCase):
+    def test_qureo_solver_initializes_answer_bank_and_class_methods(self):
+        solver = qureo_solver.QureoSolver(turbo=True)
+
+        self.assertIsInstance(solver.answers, dict)
+        self.assertTrue(callable(solver.solve_lecture_in_browser))
+        self.assertTrue(callable(solver.complete_chapter_lectures))
+        self.assertEqual(solver._clean_python_code("print('ready')"), "print('ready')")
+
     def test_spx_run_does_not_create_a_progress_tab(self):
         captured = {}
 

@@ -1534,30 +1534,31 @@ class QureoSolver:
         )
 
 
-def _clean_python_code(raw):
-    """ينظف كود بايثون من أي تعليمات أو ملاحظات عربية ويضمن بقاء الكود البرمجي الصافي فقط."""
-    if not isinstance(raw, str) or not raw.strip():
-        return "" if raw is None else str(raw).strip()
-    lines = raw.split("\n")
-    cleaned_lines = []
-    for line in lines:
-        s = line.strip()
-        if not s:
-            cleaned_lines.append(line)
-            continue
-        if s.startswith("#") or s.startswith("//"):
-            cleaned_lines.append(line)
-            continue
-        if re.search(r"[\u0600-\u06FF]", s):
-            stripped = re.sub(r'"[^"]*"', '', s)
-            stripped = re.sub(r"'[^']*'", '', stripped)
-            if re.search(r"[\u0600-\u06FF]", stripped):
-                m = re.search(r"([a-zA-Z_]\w*\s*=.*|print\(.*|for\s+.*|import\s+.*|def\s+.*|while\s+.*|return\s+.*)", s)
-                if m:
-                    cleaned_lines.append(m.group(1).strip())
+    @staticmethod
+    def _clean_python_code(raw):
+        """ينظف كود بايثون من أي تعليمات أو ملاحظات عربية ويضمن بقاء الكود البرمجي الصافي فقط."""
+        if not isinstance(raw, str) or not raw.strip():
+            return "" if raw is None else str(raw).strip()
+        lines = raw.split("\n")
+        cleaned_lines = []
+        for line in lines:
+            s = line.strip()
+            if not s:
+                cleaned_lines.append(line)
                 continue
-        cleaned_lines.append(line)
-    return "\n".join(cleaned_lines).strip()
+            if s.startswith("#") or s.startswith("//"):
+                cleaned_lines.append(line)
+                continue
+            if re.search(r"[\u0600-\u06FF]", s):
+                stripped = re.sub(r'"[^"]*"', '', s)
+                stripped = re.sub(r"'[^']*'", '', stripped)
+                if re.search(r"[\u0600-\u06FF]", stripped):
+                    m = re.search(r"([a-zA-Z_]\w*\s*=.*|print\(.*|for\s+.*|import\s+.*|def\s+.*|while\s+.*|return\s+.*)", s)
+                    if m:
+                        cleaned_lines.append(m.group(1).strip())
+                    continue
+            cleaned_lines.append(line)
+        return "\n".join(cleaned_lines).strip()
 
     def solve_lecture_in_browser(self, lid, chapter_id, lecture=None, talks=None):
         """إكمال تفاعلي كامل للمحاضرة خطوة بخطوة عبر محرّر الصفحة والمتصفح وحل جميع التحديات بدقة."""
@@ -1744,20 +1745,20 @@ def _clean_python_code(raw):
                                 if v.get("run_only"): is_run_only = True
                                 v = v.get("value") or v.get("code") or ""
                             if v and str(v).strip():
-                                target_code = _clean_python_code(str(v))
+                                target_code = self._clean_python_code(str(v))
                         # فحص كائن codes من المنصة مباشرة
                         if not target_code and not is_run_only:
                             for c in ct_body.get("codes", []):
                                 if isinstance(c, dict):
                                     ans = c.get("model_answer") or c.get("sample_code")
                                     if ans:
-                                        target_code = _clean_python_code(str(ans))
+                                        target_code = self._clean_python_code(str(ans))
                                         break
                             if not target_code:
                                 for field in ("code", "model_answer", "sample_code"):
                                     ans = ct_body.get(field) or ct.get(field)
                                     if ans:
-                                        target_code = _clean_python_code(str(ans))
+                                        target_code = self._clean_python_code(str(ans))
                                         break
 
                 # ب) ثانياً: فحص المفاتيح المخزنة للخطوة بالاسم المباشر
@@ -1770,7 +1771,7 @@ def _clean_python_code(raw):
                                 if v.get("run_only"): is_run_only = True
                                 v = v.get("value") or v.get("code") or ""
                             if v and str(v).strip():
-                                target_code = _clean_python_code(str(v))
+                                target_code = self._clean_python_code(str(v))
                                 break
 
                 # ج) ثالثاً: استخراج ديناميكي من كتل الأكواد المعروضة داخل السؤال على الشاشة
@@ -1806,7 +1807,7 @@ def _clean_python_code(raw):
                             return null;
                         }''')
                         if target_code:
-                            target_code = _clean_python_code(str(target_code))
+                            target_code = self._clean_python_code(str(target_code))
                     except Exception:
                         pass
 
