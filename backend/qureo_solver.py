@@ -1030,18 +1030,27 @@ class QureoSolver:
         مما يضمن حل التحديات داخل الشرح بنسبة 100% كما كان يفعل محرك PHP الأصلي.
         """
         student_answers = {}
-        if talks is None:
+        if isinstance(talks, list):
+            for t in talks:
+                if isinstance(t, dict):
+                    tid = t.get("talk_id") or t.get("id")
+                    val = t.get("value")
+                    if tid is not None and val is not None:
+                        student_answers[int(tid) if str(tid).isdigit() else str(tid)] = val
+        if talks is None or not student_answers:
             stu_data = self.api_get_json(f"/api/study/students/lectures/{lid}", None)
             if isinstance(stu_data, dict):
                 raw_stu = stu_data.get("data") if isinstance(stu_data.get("data"), dict) else stu_data
                 cand_talks = raw_stu.get("talks")
                 if isinstance(cand_talks, list) and cand_talks:
-                    talks = cand_talks
+                    if talks is None:
+                        talks = cand_talks
                 for t in (raw_stu.get("talks") or []):
                     if isinstance(t, dict):
                         tid = t.get("talk_id") or t.get("id")
-                        if tid is not None:
-                            student_answers[int(tid) if str(tid).isdigit() else str(tid)] = t.get("value") or t
+                        val = t.get("value")
+                        if tid is not None and val is not None:
+                            student_answers[int(tid) if str(tid).isdigit() else str(tid)] = val
             if talks is None:
                 lecture_data = self.api_get_json(f"/api/study/lectures/{lid}", None)
                 if isinstance(lecture_data, dict):
@@ -1049,18 +1058,6 @@ class QureoSolver:
                     cand_talks = raw.get("talks")
                     if isinstance(cand_talks, list) and cand_talks:
                         talks = cand_talks
-        elif not student_answers:
-            try:
-                stu_data = self.api_get_json(f"/api/study/students/lectures/{lid}", None)
-                if isinstance(stu_data, dict):
-                    raw_stu = stu_data.get("data") if isinstance(stu_data.get("data"), dict) else stu_data
-                    for t in (raw_stu.get("talks") or []):
-                        if isinstance(t, dict):
-                            tid = t.get("talk_id") or t.get("id")
-                            if tid is not None:
-                                student_answers[int(tid) if str(tid).isdigit() else str(tid)] = t.get("value") or t
-            except Exception:
-                pass
 
         if not isinstance(talks, list) or not talks:
             return 0
@@ -1345,20 +1342,20 @@ class QureoSolver:
                     r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", {
                         "value": str(code_val)
                     })
-                # ضمان إرسال كود التحدي إلى مسارات المحاضرة التراكمية في المنصة
-                for ans_kind in ("description", "code"):
-                    try:
-                        self._req("PUT", f"/api/study/students/lectures/{lid}/answer/{ans_kind}", {"answer_code": str(code_val)})
-                    except Exception:
-                        pass
-                try:
-                    self._req("PUT", f"/api/study/students/lectures/{lid}/code", {"code": str(code_val), "lang": lang_str})
-                except Exception:
-                    pass
                 if r.status in (200, 201, 204):
                     solved_count += 1
                     print(f"   💻 [تحدي برمجي داخل الشرح] المحاضرة {lid} - تم إرسال كود التحدي للفقرة {talk_id}", flush=True)
                 else:
+                    # محاولة المسارات البديلة فقط في حال تعذّر إرسال الفقرة الأساسية
+                    for ans_kind in ("description", "code"):
+                        try:
+                            self._req("PUT", f"/api/study/students/lectures/{lid}/answer/{ans_kind}", {"answer_code": str(code_val)})
+                        except Exception:
+                            pass
+                    try:
+                        self._req("PUT", f"/api/study/students/lectures/{lid}/code", {"code": str(code_val), "lang": lang_str})
+                    except Exception:
+                        pass
                     unresolved_talk_ids.append(talk_id)
 
         if unresolved_talk_ids:
@@ -1537,47 +1534,35 @@ class QureoSolver:
         )
 
     def solve_lecture_in_browser(self, lid, chapter_id, lecture=None):
-        """إكمال تفاعلي للمحاضرة عبر محرّر الصفحة أو حل أسئلة محادثة الشرح."""
+        """إكمال تفاعلي للمحاضرة عبر محرّر الصفحة بحركة بوت طبيعية وسريعة دون بطء."""
         if self.page is None:
             return False
         try:
-            lecture_url = ""
-            if isinstance(lecture, dict):
-                lecture_url = str(
-                    lecture.get("url")
-                    or lecture.get("href")
-                    or lecture.get("path")
-                    or ""
-                )
-            urls = []
-            if lecture_url:
-                urls.append(
-                    lecture_url
-                    if lecture_url.startswith("http")
-                    else BASE + (lecture_url if lecture_url.startswith("/") else "/" + lecture_url)
-                )
-            urls.extend((
-                f"{BASE}/chapter/{chapter_id}/lecture/{lid}",
-                f"{BASE}/lecture/{lid}",
-                f"{BASE}/lectures/{lid}",
-            ))
-            opened = False
-            for url in urls:
+            current_url = str(getattr(self.page, "url", "") or "")
+            lid_str = str(lid)
+            # إذا كانت الصفحة الحالية موجودة بالفعل داخل المحاضرة نتفادى إعادة التحميل البطيء
+            if f"/lecture/{lid_str}" in current_url or current_url.endswith(lid_str):
+                opened = True
+            else:
+                target_url = f"{BASE}/chapter/{chapter_id}/lecture/{lid}"
                 try:
-                    self.page.goto(
-                        url,
-                        wait_until="domcontentloaded",
-                        timeout=30000,
-                    )
-                    self.page.wait_for_timeout(250)
+                    self.page.goto(target_url, wait_until="domcontentloaded", timeout=12000)
+                    self.page.wait_for_timeout(150)
                     opened = True
-                    break
                 except Exception:
-                    continue
+                    opened = False
+                    for alt_url in (f"{BASE}/lecture/{lid}", f"{BASE}/lectures/{lid}"):
+                        try:
+                            self.page.goto(alt_url, wait_until="domcontentloaded", timeout=10000)
+                            self.page.wait_for_timeout(100)
+                            opened = True
+                            break
+                        except Exception:
+                            continue
             if not opened:
                 return False
 
-            key = self._stored_key(chapter_id)
+            key = self._stored_key(chapter_id, for_test=False)
             stored = key.get(int(lid)) or key.get(str(lid))
             if not stored:
                 answers = getattr(self, "answers", None)
@@ -1593,7 +1578,7 @@ class QureoSolver:
             val = stored[1] if stored and isinstance(stored, (list, tuple)) and len(stored) > 1 else None
 
             # -------------------------------------------------------------
-            # الحالة 1: سؤال اختيار من متعدد داخل محادثة الشرح (choice)
+            # الحالة 1: أسئلة الاختيار من متعدد داخل الشرح
             # -------------------------------------------------------------
             if kind in ("choice", "survey"):
                 target_idx = 0
@@ -1603,121 +1588,71 @@ class QureoSolver:
                         target_idx = int(last_digit) - 1
 
                 choice_clicked = False
-                choice_selectors = (
-                    f"[data-choice-id='{val}']",
-                    f"[data-id='{val}']",
-                    f"[value='{val}']",
-                    ".talk-choice",
-                    ".dialogue-choice",
-                    ".choice-button",
-                    ".choice-item",
-                    ".quiz-choice",
-                    "button.choice",
-                    "[data-choice]",
-                    ".quiz-options button",
-                    ".choices button",
-                    "div[class*='choice'] button",
-                    "button[class*='choice']",
-                    "button[class*='Choice']",
-                )
+                target_btn = self.page.locator(f"[data-choice-id='{val}'], [data-id='{val}'], [value='{val}']").first
+                try:
+                    if target_btn.is_visible():
+                        target_btn.click(timeout=1500)
+                        choice_clicked = True
+                except Exception:
+                    pass
 
-                # محاولة الضغط على زر التقدم في المحادثة أولاً إن كان معروضاً
-                for adv_label in ("التالي", "Next", "متابعة", "Continue"):
+                if not choice_clicked:
                     try:
-                        cands = self.page.get_by_text(adv_label, exact=False)
-                        for i in range(cands.count()):
-                            c = cands.nth(i)
-                            if c.is_visible():
-                                c.click(timeout=3000)
-                                self.page.wait_for_timeout(100)
-                                break
-                    except Exception:
-                        pass
-
-                # البحث عن أزرار الاختيار والنقر على الاختيار المطلوب
-                for sel in choice_selectors:
-                    try:
-                        loc = self.page.locator(sel)
+                        loc = self.page.locator(".talk-choice, .choice-button, .quiz-choice, button[class*='choice'], button[class*='Choice']")
                         cnt = loc.count()
                         if cnt > 0:
                             click_idx = min(target_idx, cnt - 1)
-                            target_btn = loc.nth(click_idx)
-                            if target_btn.is_visible():
-                                target_btn.click(timeout=5000)
-                                choice_clicked = True
-                                self.page.wait_for_timeout(150)
-                                break
-                    except Exception:
-                        continue
-
-                # نقر أزرار الخيارات بالأرقام إذا لم تتطابق محددات الكلاسات
-                if not choice_clicked:
-                    try:
-                        generic_btns = self.page.locator("button, [role='button']")
-                        for i in range(generic_btns.count()):
-                            btn = generic_btns.nth(i)
-                            txt = btn.inner_text().strip()
-                            if txt in ("1", "2", "3", "4", "A", "B", "C", "D") and btn.is_visible():
-                                if (i == target_idx) or (txt == str(target_idx + 1)):
-                                    btn.click(timeout=5000)
-                                    choice_clicked = True
-                                    self.page.wait_for_timeout(150)
-                                    break
+                            loc.nth(click_idx).click(timeout=1500)
+                            choice_clicked = True
                     except Exception:
                         pass
 
-                # إنهاء المحادثة بالضغط على التالي أو تم
-                for finish_label in ("التالي", "Next", "تم", "إنهاء", "Submit", "إرسال", "حفظ"):
+                # النقر على زر التقدم إن وجد
+                for adv in ("التالي", "Next", "متابعة", "تم"):
                     try:
-                        cands = self.page.get_by_text(finish_label, exact=False)
-                        for i in range(cands.count()):
-                            c = cands.nth(i)
-                            if c.is_visible():
-                                c.click(timeout=4000)
-                                self.page.wait_for_timeout(100)
-                                break
+                        cand = self.page.locator(f"button:has-text('{adv}')").first
+                        if cand.is_visible():
+                            cand.click(timeout=1200)
+                            break
                     except Exception:
-                        continue
+                        pass
 
                 if choice_clicked:
                     print(f"   💬 تم حل سؤال محادثة الشرح للمحاضرة {lid}.", flush=True)
                     return True
 
             # -------------------------------------------------------------
-            # الحالة 2: التحدي البرمجي وكتابة الكود (description)
+            # الحالة 2: التحدي البرمجي وكتابة الكود في المحرر
             # -------------------------------------------------------------
             editor = None
-            editor_selectors = (
-                ".monaco-editor textarea",
-                "textarea[aria-label*='Editor']",
-                ".cm-editor .cm-content",
-                ".CodeMirror textarea",
-                "[contenteditable='true']",
-                ".ace_text-input",
-                "textarea",
-            )
-            for selector in editor_selectors:
-                try:
-                    candidate = self.page.locator(selector).last
-                    candidate.wait_for(state="visible", timeout=12000)
-                    editor = candidate
-                    break
-                except Exception:
-                    continue
+            unified_editor = self.page.locator(
+                ".monaco-editor textarea, textarea[aria-label*='Editor'], .cm-editor .cm-content, .CodeMirror textarea, .ace_text-input, textarea, [contenteditable='true']"
+            ).last
+            try:
+                unified_editor.wait_for(state="visible", timeout=2500)
+                editor = unified_editor
+            except Exception:
+                for sel in (".ace_text-input", "textarea", "[contenteditable='true']"):
+                    try:
+                        cand = self.page.locator(sel).last
+                        if cand.is_visible():
+                            editor = cand
+                            break
+                    except Exception:
+                        continue
+
             if editor is None:
-                return bool(kind == "choice" and choice_clicked)
+                return bool(kind == "choice")
 
             code = str(val or "") if kind in ("description", "code") else ""
             if not code and stored and val is not None:
                 code = str(val)
 
-            # استبعاد أي قيمة قديمة غير صحيحة
+            # ضمان الكود الصحيح للمحاضرة
             if code == 'print("programming")':
                 code = 'print("Hello")'
 
-            # فحص المفاتيح التابعة للمحاضرة في بنك الإجابات
             if not code:
-                lid_str = str(lid)
                 for k, v in key.items():
                     k_str = str(k)
                     if k_str != lid_str and k_str.startswith(lid_str):
@@ -1731,16 +1666,14 @@ class QureoSolver:
                                 code = str(v[1])
                                 break
 
-            # فحص إضافي: استخراج الكود المطلوب من واجهة الصفحة في حال غيابه
             if not code:
                 try:
-                    code_locs = self.page.locator("code, pre, .example-code, .sample-code, [class*='code-block'], [class*='example']")
-                    for idx in range(code_locs.count()):
+                    code_locs = self.page.locator("code, pre, .example-code, .sample-code, [class*='code-block']")
+                    for idx in range(min(code_locs.count(), 3)):
                         cand = code_locs.nth(idx)
                         if cand.is_visible():
                             txt = cand.inner_text().strip()
-                            if txt and ("print(" in txt or "console.log(" in txt or "def " in txt or "for " in txt):
-                                print(f"   📋 تم استخراج الكود المطلوب مباشرة من واجهة الصفحة: {txt!r}", flush=True)
+                            if txt and ("print(" in txt or "console.log(" in txt or "def " in txt):
                                 code = txt
                                 break
                 except Exception:
@@ -1749,57 +1682,49 @@ class QureoSolver:
             if not code:
                 return False
 
-            # كتابة الكود بحركة بوت بشرية طبيعية: النقر بالماوس، تحديد الكل، المسح، ثم الكتابة حرفاً بحرف
+            # كتابة طبيعية سلسة وسريعة بحركة بوت بشرية احترافية
             try:
                 editor.click()
-                self.page.wait_for_timeout(350)
                 self.page.keyboard.press("Control+A")
-                self.page.wait_for_timeout(150)
                 self.page.keyboard.press("Backspace")
-                self.page.wait_for_timeout(200)
-                # كتابة طبيعية مع تأخير زمني بين الحروف لمحاكاة المستخدم البشري
-                self.page.keyboard.type(code, delay=40)
-                self.page.wait_for_timeout(500)
+                self.page.wait_for_timeout(30)
+                # سرعة طبيعية ممتازة (delay=6ms)
+                if len(code) > 60:
+                    editor.fill(code)
+                else:
+                    self.page.keyboard.type(code, delay=6)
+                self.page.wait_for_timeout(80)
             except Exception:
                 try:
                     editor.fill(code)
                 except Exception:
                     pass
 
+            # النقر الفوري على زر تشغيل الكود
             clicked = False
-            for label in ("تشغيل الكود", "تشغيل", "Run", "إجابة", "Submit", "حفظ", "إرسال", "التالي", "تم"):
-                try:
-                    candidates = self.page.get_by_text(label, exact=False)
-                    for index in range(candidates.count()):
-                        candidate = candidates.nth(index)
-                        if candidate.is_visible():
-                            self.page.wait_for_timeout(300)
-                            candidate.click(timeout=5000)
-                            clicked = True
-                            print(f"   ▶️ تم الضغط على زر [{label}] لتشغيل الكود بحركة طبيعية", flush=True)
-                            break
-                except Exception:
-                    continue
-                if clicked:
-                    break
-            if not clicked:
-                for selector in (
-                    "button[type='submit']",
-                    "button.run-button",
-                    "button[aria-label*='Run']",
-                    "button[aria-label*='تشغيل']",
-                ):
+            run_btn = self.page.locator(
+                "button:has-text('تشغيل الكود'), button:has-text('تشغيل'), button:has-text('Run'), button.run-button, button[aria-label*='تشغيل'], button[type='submit']"
+            ).first
+            try:
+                run_btn.wait_for(state="visible", timeout=1500)
+                self.page.wait_for_timeout(50)
+                run_btn.click(timeout=1500)
+                clicked = True
+                print(f"   ▶️ تم الضغط على زر تشغيل الكود", flush=True)
+            except Exception:
+                for label in ("تشغيل الكود", "تشغيل", "Run"):
                     try:
-                        candidate = self.page.locator(selector).last
-                        candidate.wait_for(state="visible", timeout=3000)
-                        candidate.click(timeout=5000)
-                        clicked = True
-                        break
+                        cand = self.page.get_by_text(label, exact=False).first
+                        if cand.is_visible():
+                            cand.click(timeout=1500)
+                            clicked = True
+                            break
                     except Exception:
                         continue
+
             if clicked:
-                # انتظار طبيعي لتنفيذ الكود وظهور النتيجة في المنصة
-                self.page.wait_for_timeout(2500)
+                # انتظار قصير لظهور نتيجة التنفيذ
+                self.page.wait_for_timeout(450)
 
                 # التحقق هل ظهر زر "أعد المحاولة" (يدل على خطأ النتيجة)
                 try:
@@ -1811,18 +1736,16 @@ class QureoSolver:
                     pass
 
                 # الضغط على زر "الانتقال إلى الدرس التالي" كحركة طبيعية
-                for next_label in ("الانتقال إلى الدرس التالي", "الدرس التالي", "التالي", "Next"):
-                    try:
-                        next_cands = self.page.get_by_text(next_label, exact=False)
-                        for i in range(next_cands.count()):
-                            nb = next_cands.nth(i)
-                            if nb.is_visible():
-                                self.page.wait_for_timeout(700)
-                                nb.click(timeout=5000)
-                                print(f"   ⏭️ تم النقر على زر [{next_label}] والانتقال للدرس التالي بنجاح.", flush=True)
-                                break
-                    except Exception:
-                        continue
+                next_btn = self.page.locator(
+                    "button:has-text('الانتقال إلى الدرس التالي'), button:has-text('الدرس التالي'), button:has-text('Next')"
+                ).first
+                try:
+                    if next_btn.is_visible():
+                        self.page.wait_for_timeout(100)
+                        next_btn.click(timeout=1500)
+                        print(f"   ⏭️ تم النقر على زر الانتقال إلى الدرس التالي بنجاح.", flush=True)
+                except Exception:
+                    pass
 
                 print(f"   💻 تم حل واعتماد المحاضرة البرمجية {lid} بنجاح.", flush=True)
                 return True
@@ -1872,35 +1795,45 @@ class QureoSolver:
             if is_new:
                 self._req("PUT", f"/api/study/students/lectures/{lid}", {})
 
-            # حل التحديات البرمجية وفقرات الشرح داخل المحاضرة قبل اعتماد المحاضرة.
+            # حل وفحص التحديات البرمجية وفقرات الشرح داخل المحاضرة بدقة وسرعة
             challenge_checked = False
             try:
-                lecture_data = self.api_get_json(f"/api/study/lectures/{lid}", None)
-                if lecture_data is None or not isinstance(lecture_data, dict):
-                    lecture_data = self.api_get_json(f"/api/study/students/lectures/{lid}", None)
-                if isinstance(lecture_data, dict):
-                    raw = lecture_data.get("data")
-                    if isinstance(raw, dict):
-                        lecture_data = raw
-                talks = lecture_data.get("talks") if isinstance(lecture_data, dict) else None
-                if talks:
-                    cnt = self._solve_lecture_talks(lid, cid, talks if isinstance(talks, list) else None)
+                # جلب حالة المحاضرة وفقرات الشرح في طلب واحد
+                stu_lec = self.api_get_json(f"/api/study/students/lectures/{lid}", None)
+                raw_lec = stu_lec.get("data") if isinstance(stu_lec, dict) and isinstance(stu_lec.get("data"), dict) else stu_lec
+                talks = raw_lec.get("talks") if isinstance(raw_lec, dict) else None
+                if not talks:
+                    static_lec = self.api_get_json(f"/api/study/lectures/{lid}", None)
+                    if isinstance(static_lec, dict):
+                        raw_data = static_lec.get("data") if isinstance(static_lec.get("data"), dict) else static_lec
+                        talks = raw_data.get("talks") if isinstance(raw_data, dict) else None
+
+                if isinstance(talks, list) and talks:
+                    cnt = self._solve_lecture_talks(lid, cid, talks)
                     challenge_checked = True
                     if cnt:
-                        print(f"   ✅ محاضرة {lec.get('seq')}: تم حل {cnt} تحدي وفقرة داخل الشرح", flush=True)
+                        print(f"   ✅ محاضرة {lec.get('seq')}: تم حل وتأكيد {cnt} تحدي وفقرة داخل الشرح", flush=True)
+
+                    # إذا كانت المحاضرة جديدة وغير مكتملة سابقاً وكان المتصفح يعمل:
+                    # ننفذ حركة البوت الطبيعية لكتابة الكود والتشغيل
+                    if is_new and getattr(self, "page", None) is not None:
+                        try:
+                            self.solve_lecture_in_browser(lid, cid, lec)
+                        except Exception as b_err:
+                            print(f"   ℹ️ حركة المتصفح التفاعلية للمحاضرة {lid}: {str(b_err)[:80]}", flush=True)
                 else:
-                    try:
+                    if getattr(self, "page", None) is not None:
+                        browser_solved = self.solve_lecture_in_browser(lid, cid, lec)
+                        challenge_checked = bool(browser_solved)
+                    else:
                         solved = self.solve_lecture(lid, cid, lec)
                         challenge_checked = bool(solved)
-                    except Exception as lec_err:
-                        print(f"   ⚠️ تعذّر حل تحديات المحاضرة {lid}: {str(lec_err)[:100]}", flush=True)
-                        challenge_checked = False
             except Exception as e:
-                print(f"   ℹ️ فحص API لتحديات المحاضرة {lid}: {str(e)[:120]}", flush=True)
+                print(f"   ℹ️ فحص تحديات المحاضرة {lid}: {str(e)[:120]}", flush=True)
                 if getattr(self, "page", None) is not None:
                     try:
                         browser_solved = self.solve_lecture_in_browser(lid, cid, lec)
-                        challenge_checked = browser_solved is True
+                        challenge_checked = bool(browser_solved)
                     except Exception as fallback_error:
                         print(f"   ⚠️ تعذّر حل تحديات المحاضرة {lid} بالمتصفح: {str(fallback_error)[:120]}", flush=True)
                         challenge_checked = False
@@ -2090,7 +2023,7 @@ class QureoSolver:
         except Exception as e:
             print(f"⚠️ تعذّر حفظ بنك الإجابات ({self.answer_file}): {e}", flush=True)
 
-    def _stored_key(self, cid):
+    def _stored_key(self, cid, for_test=False):
         """الإجابات المحفوظة لفصل معيّن بصيغة {qid: (kind, value)}.
         
         ملاحظة معمارية للمطورين:
@@ -2131,14 +2064,20 @@ class QureoSolver:
                 result[k_str] = (kind, val)
                 result[f"_obj_{k_str}"] = norm
 
-        # 1. أسئلة الاختبارات
-        if isinstance(ch_data.get("tests"), dict):
-            _merge_dict(ch_data["tests"])
-        # 2. الأسئلة المباشرة
-        _merge_dict(ch_data)
-        # 3. فقرات المحادثة والتحديات البرمجية داخل الدروس (الأعلى أولوية لتحديات المحاضرات)
-        if isinstance(ch_data.get("talks"), dict):
-            _merge_dict(ch_data["talks"])
+        if for_test:
+            # عند حل الاختبار النهائي: أسئلة الاختبارات لها الأولوية القصوى
+            if isinstance(ch_data.get("talks"), dict):
+                _merge_dict(ch_data["talks"])
+            _merge_dict(ch_data)
+            if isinstance(ch_data.get("tests"), dict):
+                _merge_dict(ch_data["tests"])
+        else:
+            # عند حل المحاضرات والتحديات البرمجية الداخلية: فقرات الشرح لها الأولوية القصوى
+            if isinstance(ch_data.get("tests"), dict):
+                _merge_dict(ch_data["tests"])
+            _merge_dict(ch_data)
+            if isinstance(ch_data.get("talks"), dict):
+                _merge_dict(ch_data["talks"])
 
         return result
 
@@ -2295,7 +2234,7 @@ class QureoSolver:
         result_path = self._result_path(cid, test_type)
         total = len(questions)
 
-        key = self._stored_key(cid)
+        key = self._stored_key(cid, for_test=True)
         cached_complete = all(
             (item.get("question", {}).get("id") if isinstance(item, dict) and isinstance(item.get("question"), dict) else item.get("id")) in key
             for item in questions if isinstance(item, dict)
