@@ -80,48 +80,63 @@
 
   // فحص حالة إتاحة الموقع أولاً: إذا كان الموقع مغلقاً من الإدارة، يتم التحويل فوراً لصفحة الصيانة وتمنع شاشة تسجيل الدخول نهائياً
   if (!isLocalHost) {
-    var healthUrl = (base ? base.replace(/\/+$/, "") : "https://api.quizora.online") + "/api/health?_t=" + Date.now();
-    fetch(healthUrl, {
+    fetch("/site_status.json?_t=" + Date.now(), { cache: "no-store" })
+      .then(function(response) { return response.ok ? response.json() : null; })
+      .catch(function() { return null; })
+      .then(function(status) {
+        if (status && status.enabled === false) {
+          location.replace("/maintenance.html");
+          return;
+        }
+
+        var bases = [];
+        if (status && typeof status.tunnel === "string") {
+          try {
+            var tunnel = new URL(status.tunnel);
+            if (tunnel.protocol === "https:" &&
+                /^[a-z0-9-]+\.(trycloudflare\.com|ngrok-free\.dev|ngrok-free\.app|ngrok\.io)$/i.test(tunnel.hostname)) {
+              bases.push(tunnel.origin);
+              if (window.APP_CONFIG) window.APP_CONFIG.apiBaseUrl = tunnel.origin;
+            }
+          } catch(_) {}
+        }
+        [base, "https://api.quizora.online"].forEach(function(candidate) {
+          if (candidate && bases.indexOf(candidate.replace(/\/+$/, "")) === -1) {
+            bases.push(candidate.replace(/\/+$/, ""));
+          }
+        });
+        checkAvailabilityAt(bases, 0);
+      });
+  } else {
+    checkNetworkAndShow();
+  }
+
+  function checkAvailabilityAt(bases, index) {
+    if (index >= bases.length) {
+      location.replace("/maintenance.html");
+      return;
+    }
+    fetch(bases[index] + "/api/health?_t=" + Date.now(), {
       headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
       cache: "no-store",
       credentials: "include"
     })
-    .then(function(r) {
-      if (!r.ok) throw new Error("Health status " + r.status);
-      return r.json();
+    .then(function(response) {
+      if (!response.ok) throw new Error("Health status " + response.status);
+      return response.json();
     })
     .then(function(data) {
       if (data && data.maintenance === true) {
         location.replace("/maintenance.html");
-        return;
+      } else if (data && data.ok === true) {
+        checkNetworkAndShow();
+      } else {
+        checkAvailabilityAt(bases, index + 1);
       }
-      // الموقع متاح! نتحقق من الشبكة (Wi-Fi IP)
-      checkNetworkAndShow();
     })
     .catch(function() {
-      fetch("https://api.quizora.online/api/health?_t=" + Date.now(), {
-        headers: { "Accept": "application/json", "ngrok-skip-browser-warning": "1" },
-        cache: "no-store",
-        credentials: "include"
-      })
-      .then(function(r2) { return r2.ok ? r2.json() : null; })
-      .then(function(d2) {
-        if (d2 && d2.maintenance === true) {
-          location.replace("/maintenance.html");
-          return;
-        }
-        if (d2 && d2.ok === true) {
-          checkNetworkAndShow();
-          return;
-        }
-        location.replace("/maintenance.html");
-      })
-      .catch(function() {
-        location.replace("/maintenance.html");
-      });
+      checkAvailabilityAt(bases, index + 1);
     });
-  } else {
-    checkNetworkAndShow();
   }
 
   function checkNetworkAndShow() {
@@ -131,6 +146,7 @@
         bases.push(window.APP_CONFIG.apiBaseUrl);
       }
     } catch(_) {}
+    if (base) bases.push(base);
     bases.push("https://api.quizora.online");
     if (isLocalHost) {
       bases.unshift("");

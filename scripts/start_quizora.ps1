@@ -75,7 +75,7 @@ if ($tunnelUrl) {
         }
     }
     $statusData["tunnel"] = $tunnelUrl
-    $statusData["version"] = "2.4.13"
+    $statusData["version"] = "2.4.14"
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     foreach ($statusPath in @("$projectRoot\.local-run\site_status.json", "$projectRoot\public\site_status.json")) {
         $statusDirectory = Split-Path -Parent $statusPath
