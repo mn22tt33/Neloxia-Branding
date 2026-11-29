@@ -4789,10 +4789,14 @@ def main():
             threading.Timer(1.2, lambda: webbrowser.open("http://127.0.0.1:%d/" % port)).start()
         except Exception:
             pass
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
+    while not _worker_shutdown.is_set():
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            break
+        except Exception as server_err:
+            _ORIG_STDOUT.write(f"[app] تنبيه السيرفر: {server_err}\n")
+            time.sleep(0.5)
     finally:
         _worker_shutdown.set()
         if _queue_store:
