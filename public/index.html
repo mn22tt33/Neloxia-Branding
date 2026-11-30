@@ -2370,9 +2370,10 @@
     ? window.APP_CONFIG.apiBaseUrl.trim()
     : "";
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
+  var isOfficialSite = /^(quizora\.online|www\.quizora\.online)$/i.test(location.hostname);
   var localPythonBase = isLocalHost ? (location.port === "8700" ? "" : location.protocol + "//" + location.hostname + ":8700") : "";
 
-  var API_BASE_CANDIDATES = [
+  var API_BASE_CANDIDATES = isOfficialSite ? [""] : [
     configuredApiBase,
     "https://api.quizora.online"
   ].filter(function(base){
@@ -2997,7 +2998,7 @@
       var base = bases[index].replace(/\/+$/, "");
       var requestOptions = Object.assign({}, options);
       var headers = new Headers(requestOptions.headers || {});
-      if (base !== location.origin) {
+      if (base && base !== location.origin) {
         headers.set("ngrok-skip-browser-warning", "true");
       }
       try {
@@ -3014,7 +3015,7 @@
       requestOptions.headers = headers;
 
       return fetch(base + path, requestOptions).then(function(res){
-        if ((res.status === 404 || res.status === 403 || res.status === 502) && index + 1 < bases.length) {
+        if ((res.status === 404 || res.status === 403 || res.status === 502 || res.status === 503 || res.status === 504 || res.status === 530) && index + 1 < bases.length) {
           return tryBase(index + 1);
         }
         return res;
@@ -3196,6 +3197,24 @@
       if (subscriptionBannerButton) subscriptionBannerButton.textContent = "عرض الباقات";
     }
 
+    if (q && q.unavailable) {
+      var connectionMessage = "تعذّر الاتصال بالخادم. تأكد من تشغيل QUIZORA في Termux ثم حدّث الصفحة.";
+      if (headBadge) {
+        headBadge.style.display = "inline-flex";
+        headBadge.style.background = "rgba(248, 113, 113, 0.12)";
+        headBadge.style.borderColor = "rgba(248, 113, 113, 0.35)";
+        headBadge.style.color = "#F87171";
+      }
+      if (headDot) headDot.style.background = "#F87171";
+      if (headText) headText.textContent = "الخادم غير متصل";
+      if (banner) banner.style.display = "none";
+      if (profStatus) profStatus.innerHTML = '<span style="color:#F87171;font-weight:800;">' + connectionMessage + '</span>';
+      if (quotaTicker) { clearInterval(quotaTicker); quotaTicker = null; }
+      renderSubscriptionStatus();
+      renderActionBar();
+      return;
+    }
+
     if (q && q.loading) {
       if (headBadge) {
         headBadge.style.display = "inline-flex";
@@ -3331,13 +3350,29 @@
 
   function checkUserStatusOnline(phone) {
     if (!phone) return;
-    apiFetch("/api/auth/me?phone=" + encodeURIComponent(phone))
+    var controller = window.AbortController ? new AbortController() : null;
+    var timeout = window.setTimeout(function(){
+      if (controller) controller.abort();
+    }, 10000);
+    var options = { cache: "no-store" };
+    if (controller) options.signal = controller.signal;
+    function markUnavailable(){
+      state.userQuota = {
+        can_solve: false,
+        remaining_seconds: 0,
+        unavailable: true
+      };
+      updateQuotaUI();
+    }
+    apiFetch("/api/auth/me?phone=" + encodeURIComponent(phone), options)
       .then(function(res) {
         if (res.status === 403) {
           return res.json().then(function(data) {
             if (data && data.banned) {
               var overlay = document.getElementById("bannedOverlay");
               if (overlay) overlay.style.display = "flex";
+            } else {
+              markUnavailable();
             }
           });
         }
@@ -3380,11 +3415,17 @@
               };
               saveQuotaCache(state.userQuota);
               updateQuotaUI();
+            } else {
+              markUnavailable();
             }
           });
         }
+        markUnavailable();
       })
-      .catch(function() {});
+      .catch(markUnavailable)
+      .finally(function(){
+        window.clearTimeout(timeout);
+      });
   }
 
   // Profile Dialog Handlers
@@ -4131,7 +4172,11 @@
     if (isQuotaLocked) {
       nextDisabled = "disabled";
     }
-    var nextLabel = state.step === 4 ? (isQuotaLocked ? ("⏳ استنفدت المحاولة (متبقي: " + formatQuotaCountdown(state.userQuota.remaining_seconds) + ")") : "حل دلوقتي") : "كمّل ←";
+    var nextLabel = state.step === 4
+      ? (state.userQuota && state.userQuota.unavailable
+        ? "الخادم غير متصل"
+        : (isQuotaLocked ? ("⏳ استنفدت المحاولة (متبقي: " + formatQuotaCountdown(state.userQuota.remaining_seconds) + ")") : "حل دلوقتي"))
+      : "كمّل ←";
     var phtml = '<button class="btn primary" type="button" data-action="next" ' + nextDisabled + (state.starting ? " disabled" : "") + '>' +
       (state.starting ? "جارٍ التحقق من البيانات..." : nextLabel) + '</button>';
     if (state.serverRunningCount > 0){
@@ -4383,6 +4428,10 @@
     if (!user) {
       toast("يجب تسجيل الدخول أولاً قبل بدء الحل.");
       window.location.href = "/login.html";
+      return;
+    }
+    if (state.userQuota && state.userQuota.unavailable) {
+      showAlert("runAlert", "الخادم غير متصل حالياً. تأكد من تشغيل QUIZORA في Termux ثم حدّث الصفحة.");
       return;
     }
     if (!hasActiveSubscription() && state.userQuota && !state.userQuota.can_solve && !state.userQuota.unlimited && !state.userQuota.unlimited_quota && !state.userQuota.global_unlimited) {

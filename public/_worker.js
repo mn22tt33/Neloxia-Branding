@@ -1,6 +1,7 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const backendOrigin = 'https://api.quizora.online';
 
     // Handle CORS preflight for /api/* paths
     if (url.pathname.startsWith('/api/') && request.method === 'OPTIONS') {
@@ -9,34 +10,17 @@ export default {
         headers: {
           'Access-Control-Allow-Origin': '*',
           'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, PATCH, OPTIONS',
-          'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept, ngrok-skip-browser-warning, X-Requested-With',
+          'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept, X-User-Phone, X-Requested-With',
           'Access-Control-Max-Age': '86400',
         }
       });
     }
 
-    // Proxy all /api/* requests server-side to the backend tunnel
+    // Proxy API requests through the stable Cloudflare Tunnel hostname.
     if (url.pathname.startsWith('/api/')) {
       try {
-        const statusUrl = new URL('/site_status.json', request.url);
-        const statusResponse = await env.ASSETS.fetch(new Request(statusUrl.toString(), {
-          headers: { Accept: 'application/json' },
-        }));
-        if (!statusResponse.ok) {
-          throw new Error(`site_status.json returned ${statusResponse.status}`);
-        }
-        const status = await statusResponse.json();
-        const tunnel = new URL(status.tunnel);
-        if (
-          tunnel.protocol !== 'https:' ||
-          !/^[a-z0-9-]+\.(trycloudflare\.com|ngrok-free\.dev|ngrok-free\.app|ngrok\.io)$/i.test(tunnel.hostname)
-        ) {
-          throw new Error('site_status.json does not contain a valid HTTPS tunnel');
-        }
-
-        const targetUrl = new URL(url.pathname + url.search, tunnel.origin);
+        const targetUrl = new URL(url.pathname + url.search, backendOrigin);
         const forwardHeaders = new Headers(request.headers);
-        forwardHeaders.set('ngrok-skip-browser-warning', '1');
         forwardHeaders.delete('host');
         forwardHeaders.delete('cf-connecting-ip');
         forwardHeaders.delete('cf-ipcountry');
@@ -53,11 +37,25 @@ export default {
           redirect: 'manual',
         });
         const response = await fetch(proxyRequest);
+        if (response.status >= 500) {
+          return new Response(JSON.stringify({
+            ok: false,
+            message: 'الخادم الرئيسي غير متاح حالياً. تأكد من تشغيل خادم QUIZORA.',
+            retry: true
+          }), {
+            status: 503,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Access-Control-Allow-Origin': url.origin,
+              'Retry-After': '5'
+            }
+          });
+        }
         const newHeaders = new Headers(response.headers);
         newHeaders.set('Access-Control-Allow-Origin', url.origin);
 
         const contentType = response.headers.get('content-type') || '';
-        if ((response.status === 403 || response.status === 503) && contentType.includes('text/html')) {
+        if (response.status === 403 && contentType.includes('text/html')) {
           return new Response(JSON.stringify({
             ok: false,
             message: 'الخادم قيد الحماية، يرجى المحاولة بعد لحظات',
@@ -81,7 +79,7 @@ export default {
         console.error('API tunnel proxy failed:', err);
         return new Response(JSON.stringify({
           ok: false,
-          message: 'تعذّر الوصول إلى نفق الخادم. تحقّق من حالة الموقع ورابط النفق.',
+          message: 'تعذّر الاتصال بالخادم الرئيسي. تحقّق من تشغيل خادم QUIZORA.',
           retry: true
         }), {
           status: 502,
