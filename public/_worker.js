@@ -16,7 +16,7 @@ export default {
       });
     }
 
-    // Proxy API requests through the stable Cloudflare Tunnel hostname.
+    // Proxy API requests through the configured Cloudflare Tunnel hostname.
     if (url.pathname.startsWith('/api/')) {
       try {
         const targetUrl = new URL(url.pathname + url.search, backendOrigin);
@@ -40,7 +40,7 @@ export default {
         if (response.status >= 500) {
           return new Response(JSON.stringify({
             ok: false,
-            message: 'الخادم الرئيسي غير متاح حالياً. تأكد من تشغيل خادم QUIZORA.',
+            message: 'الخادم الرئيسي غير متاح حالياً. حاول مرة أخرى بعد قليل.',
             retry: true
           }), {
             status: 503,
@@ -79,7 +79,7 @@ export default {
         console.error('API tunnel proxy failed:', err);
         return new Response(JSON.stringify({
           ok: false,
-          message: 'تعذّر الاتصال بالخادم الرئيسي. تحقّق من تشغيل خادم QUIZORA.',
+          message: 'تعذّر الاتصال بالخادم الرئيسي. حاول مرة أخرى بعد قليل.',
           retry: true
         }), {
           status: 502,

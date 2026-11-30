@@ -11,7 +11,8 @@
 (function() {
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
   var key = "quizora_user_session_v1";
-  var base = (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string" && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : "https://api.quizora.online";
+  var isOfficialSite = /^(quizora\.online|www\.quizora\.online)$/i.test(location.hostname);
+  var base = (window.APP_CONFIG && typeof window.APP_CONFIG.apiBaseUrl === "string" && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl : (isOfficialSite ? location.origin : "https://api.quizora.online");
 
   function showLoginForm() {
     var overlay = document.getElementById("loginGateOverlay");

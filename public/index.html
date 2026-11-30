@@ -3199,7 +3199,7 @@
     }
 
     if (q && q.unavailable) {
-      var connectionMessage = "تعذّر الاتصال بالخادم. تأكد من تشغيل QUIZORA في Termux ثم حدّث الصفحة.";
+      var connectionMessage = "تعذّر الاتصال بالخادم الرئيسي. حدّث الصفحة بعد قليل.";
       if (headBadge) {
         headBadge.style.display = "inline-flex";
         headBadge.style.background = "rgba(248, 113, 113, 0.12)";
@@ -4432,7 +4432,7 @@
       return;
     }
     if (state.userQuota && state.userQuota.unavailable) {
-      showAlert("runAlert", "الخادم غير متصل حالياً. تأكد من تشغيل QUIZORA في Termux ثم حدّث الصفحة.");
+      showAlert("runAlert", "الخادم الرئيسي غير متصل حالياً. حدّث الصفحة بعد قليل.");
       return;
     }
     if (!hasActiveSubscription() && state.userQuota && !state.userQuota.can_solve && !state.userQuota.unlimited && !state.userQuota.unlimited_quota && !state.userQuota.global_unlimited) {

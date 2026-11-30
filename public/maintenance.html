@@ -238,7 +238,8 @@
   <script src="/config.js"></script>
   <script>
   (function() {
-    var configuredBase = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl.replace(/\/+$/, "") : "";
+    var isOfficialSite = /^(quizora\.online|www\.quizora\.online)$/i.test(location.hostname);
+    var configuredBase = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) ? window.APP_CONFIG.apiBaseUrl.replace(/\/+$/, "") : (isOfficialSite ? location.origin : "");
     var tunnelPattern = /^[a-z0-9-]+\.(trycloudflare\.com|ngrok-free\.dev|ngrok-free\.app|ngrok\.io)$/i;
     var checking = false;
 
