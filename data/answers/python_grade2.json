@@ -40,11 +40,11 @@
       ],
       "511001030": [
         "description",
-        "print(\"programming\")"
+        "print(\"Hello\")"
       ],
       "511001040": [
-        "description",
-        "print(\"hello\")"
+        "code",
+        "print(\"Good evening\")"
       ],
       "511001060": [
         "description",
@@ -53,13 +53,13 @@
     },
     "51100102021": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "100",
+      "code": "100"
     },
     "5110010201": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "100",
+      "code": "100"
     },
     "51100102": {
       "kind": "code",
@@ -92,14 +92,14 @@
       "code": "print(\"Good morning\")"
     },
     "51100104004": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "المحرر"
     },
     "5110010401": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "المحرر"
     },
     "51100104": {
       "kind": "code",
@@ -161,27 +161,27 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "#\nليكون"
+          "code": "#"
         }
       ],
-      "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
+      "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
     },
     "5110010502": {
       "kind": "partial",
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "#\nليكون"
+          "code": "#"
         }
       ],
-      "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
+      "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
     },
     "51100105": {
       "kind": "partial",
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "#\nليكون"
+          "code": "#"
         }
       ],
       "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
@@ -191,7 +191,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "#\nليكون"
+          "code": "#"
         }
       ],
       "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
@@ -201,7 +201,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "#\nليكون"
+          "code": "#"
         }
       ],
       "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
@@ -211,7 +211,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "#\nليكون"
+          "code": "#"
         }
       ],
       "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
@@ -221,7 +221,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "#\nليكون"
+          "code": "#"
         }
       ],
       "code": "print(\"Bread\")\n#print(\"Grapes\")\nprint(\"Yogurt\")"
@@ -231,7 +231,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "#\nليكون"
+          "code": "#"
         }
       ],
       "code": "print(\"Bread\")\n#print(\"Grapes\")\nprint(\"Yogurt\")"
@@ -259,18 +259,18 @@
     "talks": {
       "51100102021": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "100",
+        "code": "100"
       },
       "02021": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "100",
+        "code": "100"
       },
       "5110010201": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "100",
+        "code": "100"
       },
       "51100102": {
         "kind": "code",
@@ -279,8 +279,8 @@
       },
       "step_1": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "100",
+        "code": "100"
       },
       "51100103012": {
         "kind": "code",
@@ -309,13 +309,13 @@
       },
       "51100103017": {
         "kind": "code",
-        "value": "print(\"Hello\")",
-        "code": "print(\"Hello\")"
+        "value": "print(\"Good morning\")",
+        "code": "print(\"Good morning\")"
       },
       "03017": {
         "kind": "code",
-        "value": "print(\"Hello\")",
-        "code": "print(\"Hello\")"
+        "value": "print(\"Good morning\")",
+        "code": "print(\"Good morning\")"
       },
       "5110010302": {
         "kind": "code",
@@ -328,19 +328,19 @@
         "code": "print(\"Good morning\")"
       },
       "51100104004": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "المحرر"
       },
       "04004": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "المحرر"
       },
       "5110010401": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "المحرر"
       },
       "51100104": {
         "kind": "code",
@@ -348,9 +348,9 @@
         "code": ""
       },
       "step_4": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "المحرر"
       },
       "51100104007": {
         "kind": "code",
@@ -457,37 +457,37 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
-        "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
+        "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
       },
       "05013": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
-        "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
+        "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
       },
       "5110010502": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
-        "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
+        "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
       },
       "51100105": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
@@ -497,17 +497,17 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
-        "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
+        "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
       },
       "51100106004": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
@@ -517,7 +517,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
@@ -527,7 +527,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
@@ -537,7 +537,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
@@ -547,7 +547,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
@@ -557,7 +557,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "print(\"Bread\")\n#print(\"Grapes\")\nprint(\"Yogurt\")"
@@ -567,7 +567,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "print(\"Bread\")\n#print(\"Grapes\")\nprint(\"Yogurt\")"
@@ -577,7 +577,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "print(\"Bread\")\n#print(\"Grapes\")\nprint(\"Yogurt\")"
@@ -587,7 +587,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "#\nليكون"
+            "code": "#"
           }
         ],
         "code": "print(\"Bread\")\n#print(\"Grapes\")\nprint(\"Yogurt\")"
@@ -821,23 +821,13 @@
       "run_only": true
     },
     "51100203017": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "+\n+\nليكون"
-        }
-      ],
+      "kind": "code",
+      "value": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")",
       "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")"
     },
     "5110020302": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "+\n+\nليكون"
-        }
-      ],
+      "kind": "code",
+      "value": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")",
       "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")"
     },
     "51100203": {
@@ -845,7 +835,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "+\n+\nليكون"
+          "code": "+\n+"
         }
       ],
       "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")"
@@ -865,7 +855,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "str(350 * 3)\nليكون"
+          "code": "str(350 * 3)"
         }
       ],
       "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")\nprint(\"3 crepes\" + str(350 * 3) + \"codycoins\")"
@@ -875,7 +865,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "str(350 * 3)\nليكون"
+          "code": "str(350 * 3)"
         }
       ],
       "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")\nprint(\"3 crepes\" + str(350 * 3) + \"codycoins\")"
@@ -885,7 +875,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "str(350 * 3)\nليكون"
+          "code": "str(350 * 3)"
         }
       ],
       "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")\nprint(\"3 crepes\" + str(350 * 3) + \"codycoins\")"
@@ -895,7 +885,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "str(200 * 1)\nليكون"
+          "code": "str(200 * 1)"
         }
       ],
       "code": "print(\"1 bottle of juice\" + str(200 * 1) + \"codycoins\")"
@@ -905,7 +895,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "str(200 * 1)\nليكون"
+          "code": "str(200 * 1)"
         }
       ],
       "code": "print(\"1 bottle of juice\" + str(200 * 1) + \"codycoins\")"
@@ -915,7 +905,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "+ str(200 * 2) +\nليكون"
+          "code": "+ str(200 * 2) +"
         }
       ],
       "code": "print(\"2 bottles of juice\" + str(200 * 2) + \"codycoins\")"
@@ -925,20 +915,20 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "+ str(200 * 2) +\nليكون"
+          "code": "+ str(200 * 2) +"
         }
       ],
       "code": "print(\"2 bottles of juice\" + str(200 * 2) + \"codycoins\")"
     },
     "51100204014": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "نوع السلسلة النصية"
     },
     "5110020501": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "نوع السلسلة النصية"
     },
     "51100205": {
       "kind": "code",
@@ -946,14 +936,14 @@
       "code": ""
     },
     "5110020502": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "نوع رقمي"
     },
     "5110020503": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "نوع السلسلة النصية"
     },
     "5110020504": {
       "kind": "code",
@@ -1187,33 +1177,18 @@
         "run_only": true
       },
       "51100203017": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "+\n+\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")",
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")"
       },
       "03017": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "+\n+\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")",
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")"
       },
       "5110020302": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "+\n+\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")",
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")"
       },
       "51100203": {
@@ -1221,19 +1196,14 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "+\n+\nليكون"
+            "code": "+\n+"
           }
         ],
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")"
       },
       "step_11": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "+\n+\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")",
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")"
       },
       "51100203023": {
@@ -1261,7 +1231,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "str(350 * 3)\nليكون"
+            "code": "str(350 * 3)"
           }
         ],
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")\nprint(\"3 crepes\" + str(350 * 3) + \"codycoins\")"
@@ -1271,7 +1241,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "str(350 * 3)\nليكون"
+            "code": "str(350 * 3)"
           }
         ],
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")\nprint(\"3 crepes\" + str(350 * 3) + \"codycoins\")"
@@ -1281,7 +1251,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "str(350 * 3)\nليكون"
+            "code": "str(350 * 3)"
           }
         ],
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")\nprint(\"3 crepes\" + str(350 * 3) + \"codycoins\")"
@@ -1291,7 +1261,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "str(350 * 3)\nليكون"
+            "code": "str(350 * 3)"
           }
         ],
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")\nprint(\"3 crepes\" + str(350 * 3) + \"codycoins\")"
@@ -1301,7 +1271,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "str(350 * 3)\nليكون"
+            "code": "str(350 * 3)"
           }
         ],
         "code": "print(\"2 crepes\" + str(350 * 2) + \"codycoins\")\nprint(\"3 crepes\" + str(350 * 3) + \"codycoins\")"
@@ -1311,7 +1281,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "str(200 * 1)\nليكون"
+            "code": "str(200 * 1)"
           }
         ],
         "code": "print(\"1 bottle of juice\" + str(200 * 1) + \"codycoins\")"
@@ -1321,7 +1291,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "str(200 * 1)\nليكون"
+            "code": "str(200 * 1)"
           }
         ],
         "code": "print(\"1 bottle of juice\" + str(200 * 1) + \"codycoins\")"
@@ -1331,7 +1301,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "str(200 * 1)\nليكون"
+            "code": "str(200 * 1)"
           }
         ],
         "code": "print(\"1 bottle of juice\" + str(200 * 1) + \"codycoins\")"
@@ -1341,7 +1311,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "str(200 * 1)\nليكون"
+            "code": "str(200 * 1)"
           }
         ],
         "code": "print(\"1 bottle of juice\" + str(200 * 1) + \"codycoins\")"
@@ -1351,7 +1321,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "+ str(200 * 2) +\nليكون"
+            "code": "+ str(200 * 2) +"
           }
         ],
         "code": "print(\"2 bottles of juice\" + str(200 * 2) + \"codycoins\")"
@@ -1361,7 +1331,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "+ str(200 * 2) +\nليكون"
+            "code": "+ str(200 * 2) +"
           }
         ],
         "code": "print(\"2 bottles of juice\" + str(200 * 2) + \"codycoins\")"
@@ -1371,7 +1341,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "+ str(200 * 2) +\nليكون"
+            "code": "+ str(200 * 2) +"
           }
         ],
         "code": "print(\"2 bottles of juice\" + str(200 * 2) + \"codycoins\")"
@@ -1381,25 +1351,25 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "+ str(200 * 2) +\nليكون"
+            "code": "+ str(200 * 2) +"
           }
         ],
         "code": "print(\"2 bottles of juice\" + str(200 * 2) + \"codycoins\")"
       },
       "51100204014": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "04014": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "5110020501": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "51100205": {
         "kind": "code",
@@ -1407,29 +1377,29 @@
         "code": ""
       },
       "step_17": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "5110020502": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع رقمي"
       },
       "step_18": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع رقمي"
       },
       "5110020503": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "step_19": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "5110020504": {
         "kind": "code",
@@ -1530,7 +1500,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(apples)\nليكون"
+          "code": "print(apples)"
         }
       ],
       "code": "apples = 0\napples = apples + 3\napples = apples + 7\nprint(apples)"
@@ -1540,7 +1510,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(apples)\nليكون"
+          "code": "print(apples)"
         }
       ],
       "code": "apples = 0\napples = apples + 3\napples = apples + 7\nprint(apples)"
@@ -1550,7 +1520,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(apples)\nليكون"
+          "code": "print(apples)"
         }
       ],
       "code": "apples = 0\napples = apples + 3\napples = apples + 7\nprint(apples)"
@@ -1616,7 +1586,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(apples)\nليكون"
+            "code": "print(apples)"
           }
         ],
         "code": "apples = 0\napples = apples + 3\napples = apples + 7\nprint(apples)"
@@ -1626,7 +1596,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(apples)\nليكون"
+            "code": "print(apples)"
           }
         ],
         "code": "apples = 0\napples = apples + 3\napples = apples + 7\nprint(apples)"
@@ -1636,7 +1606,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(apples)\nليكون"
+            "code": "print(apples)"
           }
         ],
         "code": "apples = 0\napples = apples + 3\napples = apples + 7\nprint(apples)"
@@ -1646,7 +1616,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(apples)\nليكون"
+            "code": "print(apples)"
           }
         ],
         "code": "apples = 0\napples = apples + 3\napples = apples + 7\nprint(apples)"
@@ -1656,7 +1626,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(apples)\nليكون"
+            "code": "print(apples)"
           }
         ],
         "code": "apples = 0\napples = apples + 3\napples = apples + 7\nprint(apples)"
@@ -2054,14 +2024,24 @@
       "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge!\")"
     },
     "51100502003": {
-      "kind": "code",
-      "value": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-      "code": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+      "kind": "partial",
+      "answers": [
+        {
+          "name": "fitbBlock1",
+          "code": "print(\"Reading Champion Badge\")"
+        }
+      ],
+      "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
     },
     "5110050202": {
-      "kind": "code",
-      "value": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-      "code": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+      "kind": "partial",
+      "answers": [
+        {
+          "name": "fitbBlock1",
+          "code": "print(\"Reading Champion Badge\")"
+        }
+      ],
+      "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
     },
     "51100502030": {
       "kind": "code",
@@ -2240,24 +2220,44 @@
         "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge!\")"
       },
       "51100502003": {
-        "kind": "code",
-        "value": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-        "code": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "print(\"Reading Champion Badge\")"
+          }
+        ],
+        "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
       },
       "02003": {
-        "kind": "code",
-        "value": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-        "code": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "print(\"Reading Champion Badge\")"
+          }
+        ],
+        "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
       },
       "5110050202": {
-        "kind": "code",
-        "value": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-        "code": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "print(\"Reading Champion Badge\")"
+          }
+        ],
+        "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
       },
       "step_3": {
-        "kind": "code",
-        "value": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")",
-        "code": "print(\"Reading Champion Badge\")\nbooks = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "print(\"Reading Champion Badge\")"
+          }
+        ],
+        "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
       },
       "51100502030": {
         "kind": "code",
@@ -2411,14 +2411,14 @@
       ]
     },
     "51100601002": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "واثق"
     },
     "5110060101": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "واثق"
     },
     "51100601": {
       "kind": "code",
@@ -2436,23 +2436,13 @@
       "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
     },
     "51100601029": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "نكتب الاكواد الاتية في السطرين الرابع والخامس\nelse:\nprint(\"Let's try a little more\")"
-        }
-      ],
+      "kind": "code",
+      "value": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")",
       "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")"
     },
     "5110060103": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "نكتب الاكواد الاتية في السطرين الرابع والخامس\nelse:\nprint(\"Let's try a little more\")"
-        }
-      ],
+      "kind": "code",
+      "value": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")",
       "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")"
     },
     "51100601032": {
@@ -2460,7 +2450,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(\"No reward\")\nليكون"
+          "code": "print(\"No reward\")"
         }
       ],
       "code": "english = 80\nif english == 100:\n    print(\"Get a reward\")\nelse:\n    print(\"No reward\")"
@@ -2470,7 +2460,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(\"No reward\")\nليكون"
+          "code": "print(\"No reward\")"
         }
       ],
       "code": "english = 80\nif english == 100:\n    print(\"Get a reward\")\nelse:\n    print(\"No reward\")"
@@ -2610,7 +2600,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "height < 90\nليكون"
+          "code": "height < 90"
         }
       ],
       "code": "height = 91\nif height < 90:\n    print(\"Unavailable\")\nelse:\n    print(\"Available\")"
@@ -2620,7 +2610,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "height < 90\nليكون"
+          "code": "height < 90"
         }
       ],
       "code": "height = 91\nif height < 90:\n    print(\"Unavailable\")\nelse:\n    print(\"Available\")"
@@ -2666,30 +2656,25 @@
       "code": "weather = \"Cloudy\"\nif weather != \"Rainy\":\n    print(\"Play soccer\")"
     },
     "5110060502": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "my_score != 100"
-        }
-      ],
+      "kind": "code",
+      "value": "myScore = 90\nif myScore != 100:\n    print(\"Aim for a perfect score!\")",
       "code": "myScore = 90\nif myScore != 100:\n    print(\"Aim for a perfect score!\")"
     },
     "talks": {
       "51100601002": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "واثق"
       },
       "01002": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "واثق"
       },
       "5110060101": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "واثق"
       },
       "51100601": {
         "kind": "code",
@@ -2697,9 +2682,9 @@
         "code": ""
       },
       "step_0": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "واثق"
       },
       "51100601016": {
         "kind": "code",
@@ -2722,43 +2707,23 @@
         "code": "books = 100\nif books == 100:\n    print(\"Reading Champion Badge\")"
       },
       "51100601029": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "نكتب الاكواد الاتية في السطرين الرابع والخامس\nelse:\nprint(\"Let's try a little more\")"
-          }
-        ],
+        "kind": "code",
+        "value": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")",
         "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")"
       },
       "01029": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "نكتب الاكواد الاتية في السطرين الرابع والخامس\nelse:\nprint(\"Let's try a little more\")"
-          }
-        ],
+        "kind": "code",
+        "value": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")",
         "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")"
       },
       "5110060103": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "نكتب الاكواد الاتية في السطرين الرابع والخامس\nelse:\nprint(\"Let's try a little more\")"
-          }
-        ],
+        "kind": "code",
+        "value": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")",
         "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")"
       },
       "step_2": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "نكتب الاكواد الاتية في السطرين الرابع والخامس\nelse:\nprint(\"Let's try a little more\")"
-          }
-        ],
+        "kind": "code",
+        "value": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")",
         "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little more!\")"
       },
       "51100601032": {
@@ -2766,7 +2731,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(\"No reward\")\nليكون"
+            "code": "print(\"No reward\")"
           }
         ],
         "code": "english = 80\nif english == 100:\n    print(\"Get a reward\")\nelse:\n    print(\"No reward\")"
@@ -2776,7 +2741,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(\"No reward\")\nليكون"
+            "code": "print(\"No reward\")"
           }
         ],
         "code": "english = 80\nif english == 100:\n    print(\"Get a reward\")\nelse:\n    print(\"No reward\")"
@@ -2786,7 +2751,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(\"No reward\")\nليكون"
+            "code": "print(\"No reward\")"
           }
         ],
         "code": "english = 80\nif english == 100:\n    print(\"Get a reward\")\nelse:\n    print(\"No reward\")"
@@ -2796,7 +2761,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(\"No reward\")\nليكون"
+            "code": "print(\"No reward\")"
           }
         ],
         "code": "english = 80\nif english == 100:\n    print(\"Get a reward\")\nelse:\n    print(\"No reward\")"
@@ -3036,7 +3001,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "height < 90\nليكون"
+            "code": "height < 90"
           }
         ],
         "code": "height = 91\nif height < 90:\n    print(\"Unavailable\")\nelse:\n    print(\"Available\")"
@@ -3046,7 +3011,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "height < 90\nليكون"
+            "code": "height < 90"
           }
         ],
         "code": "height = 91\nif height < 90:\n    print(\"Unavailable\")\nelse:\n    print(\"Available\")"
@@ -3056,7 +3021,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "height < 90\nليكون"
+            "code": "height < 90"
           }
         ],
         "code": "height = 91\nif height < 90:\n    print(\"Unavailable\")\nelse:\n    print(\"Available\")"
@@ -3066,7 +3031,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "height < 90\nليكون"
+            "code": "height < 90"
           }
         ],
         "code": "height = 91\nif height < 90:\n    print(\"Unavailable\")\nelse:\n    print(\"Available\")"
@@ -3142,23 +3107,13 @@
         "code": "weather = \"Cloudy\"\nif weather != \"Rainy\":\n    print(\"Play soccer\")"
       },
       "5110060502": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "my_score != 100"
-          }
-        ],
+        "kind": "code",
+        "value": "myScore = 90\nif myScore != 100:\n    print(\"Aim for a perfect score!\")",
         "code": "myScore = 90\nif myScore != 100:\n    print(\"Aim for a perfect score!\")"
       },
       "step_14": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "my_score != 100"
-          }
-        ],
+        "kind": "code",
+        "value": "myScore = 90\nif myScore != 100:\n    print(\"Aim for a perfect score!\")",
         "code": "myScore = 90\nif myScore != 100:\n    print(\"Aim for a perfect score!\")"
       }
     }
@@ -3212,7 +3167,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "elif ticket == 2:\n    print(\"Includes popcorn\")\nليكون"
+          "code": "elif ticket == 2:\n    print(\"Includes popcorn\")"
         }
       ],
       "code": "ticket = 2\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")"
@@ -3222,7 +3177,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "elif ticket == 2:\n    print(\"Includes popcorn\")\nليكون"
+          "code": "elif ticket == 2:\n    print(\"Includes popcorn\")"
         }
       ],
       "code": "ticket = 2\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")"
@@ -3232,7 +3187,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "elif ticket == 2:\n    print(\"Includes popcorn\")\nليكون"
+          "code": "elif ticket == 2:\n    print(\"Includes popcorn\")"
         }
       ],
       "code": "ticket = 2\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")"
@@ -3288,23 +3243,13 @@
       "code": "ticket = 4\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")"
     },
     "51100702026": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "else:\n    print(\"No prize\")"
-        }
-      ],
+      "kind": "code",
+      "value": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")",
       "code": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")"
     },
     "5110070203": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "else:\n    print(\"No prize\")"
-        }
-      ],
+      "kind": "code",
+      "value": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")",
       "code": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")"
     },
     "51100703012": {
@@ -3344,13 +3289,13 @@
     },
     "51100703025": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "\"10",
+      "code": "\"10"
     },
     "5110070303": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "\"10",
+      "code": "\"10"
     },
     "51100703027": {
       "kind": "code",
@@ -3368,7 +3313,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")\nليكون"
+            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")"
           }
         ],
         "code": "ticket = 2\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")"
@@ -3378,7 +3323,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")\nليكون"
+            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")"
           }
         ],
         "code": "ticket = 2\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")"
@@ -3388,7 +3333,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")\nليكون"
+            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")"
           }
         ],
         "code": "ticket = 2\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")"
@@ -3398,7 +3343,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")\nليكون"
+            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")"
           }
         ],
         "code": "ticket = 2\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")"
@@ -3408,7 +3353,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")\nليكون"
+            "code": "elif ticket == 2:\n    print(\"Includes popcorn\")"
           }
         ],
         "code": "ticket = 2\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")"
@@ -3504,43 +3449,23 @@
         "code": "ticket = 4\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")"
       },
       "51100702026": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "else:\n    print(\"No prize\")"
-          }
-        ],
+        "kind": "code",
+        "value": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")",
         "code": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")"
       },
       "02026": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "else:\n    print(\"No prize\")"
-          }
-        ],
+        "kind": "code",
+        "value": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")",
         "code": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")"
       },
       "5110070203": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "else:\n    print(\"No prize\")"
-          }
-        ],
+        "kind": "code",
+        "value": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")",
         "code": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")"
       },
       "step_3": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "else:\n    print(\"No prize\")"
-          }
-        ],
+        "kind": "code",
+        "value": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")",
         "code": "ticket = 10\nif ticket == 1:\n    print(\"Free drink\")\nelif ticket == 2:\n    print(\"Includes popcorn\")\nelif ticket == 3:\n    print(\"Mini snack set\")\nelif ticket == 4:\n    print(\"Goods voucher\")\nelse:\n    print(\"No prize\")"
       },
       "51100703012": {
@@ -3610,23 +3535,23 @@
       },
       "51100703025": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "\"10",
+        "code": "\"10"
       },
       "03025": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "\"10",
+        "code": "\"10"
       },
       "5110070303": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "\"10",
+        "code": "\"10"
       },
       "step_6": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "\"10",
+        "code": "\"10"
       },
       "51100703027": {
         "kind": "code",
@@ -3757,13 +3682,13 @@
     },
     "51100801026": {
       "kind": "code",
-      "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-      "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+      "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+      "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
     },
     "5110080105": {
       "kind": "code",
-      "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-      "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+      "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+      "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
     },
     "talks": {
       "51100801007": {
@@ -3853,23 +3778,23 @@
       },
       "51100801026": {
         "kind": "code",
-        "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-        "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+        "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+        "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
       },
       "01026": {
         "kind": "code",
-        "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-        "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+        "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+        "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
       },
       "5110080105": {
         "kind": "code",
-        "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-        "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+        "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+        "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
       },
       "step_4": {
         "kind": "code",
-        "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-        "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+        "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+        "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
       }
     }
   },
@@ -3922,7 +3847,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "people >= 2 and points >= 3000\nليكون"
+          "code": "people >= 2 and points >= 3000"
         }
       ],
       "code": "people = 3\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")"
@@ -3932,7 +3857,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "people >= 2 and points >= 3000\nليكون"
+          "code": "people >= 2 and points >= 3000"
         }
       ],
       "code": "people = 3\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")"
@@ -3942,7 +3867,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "people >= 2 and points >= 3000\nليكون"
+          "code": "people >= 2 and points >= 3000"
         }
       ],
       "code": "people = 3\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")"
@@ -3952,7 +3877,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "people >= 2 or points >= 3000\nليكون"
+          "code": "people >= 2 or points >= 3000"
         }
       ],
       "code": "people = 3\npoints = 2500\nif people >= 2 or points >= 3000:\n    print(\"10% off\")"
@@ -3962,20 +3887,20 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "people >= 2 or points >= 3000\nليكون"
+          "code": "people >= 2 or points >= 3000"
         }
       ],
       "code": "people = 3\npoints = 2500\nif people >= 2 or points >= 3000:\n    print(\"10% off\")"
     },
     "51100902006": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "1 and   2",
+      "code": "1 and   2"
     },
     "5110090201": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "1 and   2",
+      "code": "1 and   2"
     },
     "51100902": {
       "kind": "code",
@@ -3984,13 +3909,13 @@
     },
     "51100902009": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "1 or   2",
+      "code": "1 or   2"
     },
     "5110090202": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "1 or   2",
+      "code": "1 or   2"
     },
     "51100902020": {
       "kind": "choice",
@@ -4018,7 +3943,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "people >= 2 and points >= 3000\nليكون"
+            "code": "people >= 2 and points >= 3000"
           }
         ],
         "code": "people = 3\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")"
@@ -4028,7 +3953,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "people >= 2 and points >= 3000\nليكون"
+            "code": "people >= 2 and points >= 3000"
           }
         ],
         "code": "people = 3\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")"
@@ -4038,7 +3963,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "people >= 2 and points >= 3000\nليكون"
+            "code": "people >= 2 and points >= 3000"
           }
         ],
         "code": "people = 3\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")"
@@ -4048,7 +3973,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "people >= 2 and points >= 3000\nليكون"
+            "code": "people >= 2 and points >= 3000"
           }
         ],
         "code": "people = 3\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")"
@@ -4058,7 +3983,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "people >= 2 and points >= 3000\nليكون"
+            "code": "people >= 2 and points >= 3000"
           }
         ],
         "code": "people = 3\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")"
@@ -4068,7 +3993,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "people >= 2 or points >= 3000\nليكون"
+            "code": "people >= 2 or points >= 3000"
           }
         ],
         "code": "people = 3\npoints = 2500\nif people >= 2 or points >= 3000:\n    print(\"10% off\")"
@@ -4078,7 +4003,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "people >= 2 or points >= 3000\nليكون"
+            "code": "people >= 2 or points >= 3000"
           }
         ],
         "code": "people = 3\npoints = 2500\nif people >= 2 or points >= 3000:\n    print(\"10% off\")"
@@ -4088,7 +4013,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "people >= 2 or points >= 3000\nليكون"
+            "code": "people >= 2 or points >= 3000"
           }
         ],
         "code": "people = 3\npoints = 2500\nif people >= 2 or points >= 3000:\n    print(\"10% off\")"
@@ -4098,25 +4023,25 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "people >= 2 or points >= 3000\nليكون"
+            "code": "people >= 2 or points >= 3000"
           }
         ],
         "code": "people = 3\npoints = 2500\nif people >= 2 or points >= 3000:\n    print(\"10% off\")"
       },
       "51100902006": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "1 and   2",
+        "code": "1 and   2"
       },
       "02006": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "1 and   2",
+        "code": "1 and   2"
       },
       "5110090201": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "1 and   2",
+        "code": "1 and   2"
       },
       "51100902": {
         "kind": "code",
@@ -4125,28 +4050,28 @@
       },
       "step_2": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "1 and   2",
+        "code": "1 and   2"
       },
       "51100902009": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "1 or   2",
+        "code": "1 or   2"
       },
       "02009": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "1 or   2",
+        "code": "1 or   2"
       },
       "5110090202": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "1 or   2",
+        "code": "1 or   2"
       },
       "step_3": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "1 or   2",
+        "code": "1 or   2"
       },
       "51100902020": {
         "kind": "choice",
@@ -4235,14 +4160,24 @@
       ]
     },
     "51101001018": {
-      "kind": "code",
-      "value": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")",
-      "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+      "kind": "partial",
+      "answers": [
+        {
+          "name": "fitbBlock1",
+          "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+        }
+      ],
+      "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
     },
     "5110100101": {
-      "kind": "code",
-      "value": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")",
-      "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+      "kind": "partial",
+      "answers": [
+        {
+          "name": "fitbBlock1",
+          "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+        }
+      ],
+      "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
     },
     "51101001": {
       "kind": "code",
@@ -4250,14 +4185,24 @@
       "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
     },
     "51101001026": {
-      "kind": "code",
-      "value": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")",
-      "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+      "kind": "partial",
+      "answers": [
+        {
+          "name": "fitbBlock1",
+          "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+        }
+      ],
+      "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
     },
     "5110100102": {
-      "kind": "code",
-      "value": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")",
-      "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+      "kind": "partial",
+      "answers": [
+        {
+          "name": "fitbBlock1",
+          "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+        }
+      ],
+      "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
     },
     "51101002003": {
       "kind": "code",
@@ -4289,7 +4234,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "count in range(10)\nليكون"
+          "code": "count in range(10)"
         }
       ],
       "code": "for count in range(10):\n    print(\"warm\")"
@@ -4299,7 +4244,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "count in range(10)\nليكون"
+          "code": "count in range(10)"
         }
       ],
       "code": "for count in range(10):\n    print(\"warm\")"
@@ -4309,7 +4254,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "count in range(10)\nليكون"
+          "code": "count in range(10)"
         }
       ],
       "code": "for count in range(10):\n    print(\"warm\")"
@@ -4339,7 +4284,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "i in range(3)\nليكون"
+          "code": "i in range(3)"
         }
       ],
       "code": "for i in range(3):\n  print(\"She sells seashells\")"
@@ -4349,7 +4294,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "i in range(3)\nليكون"
+          "code": "i in range(3)"
         }
       ],
       "code": "for i in range(3):\n  print(\"She sells seashells\")"
@@ -4359,20 +4304,20 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "i in range(3)\nليكون"
+          "code": "i in range(3)"
         }
       ],
       "code": "for i in range(3):\n  print(\"She sells seashells\")"
     },
     "51101004013": {
       "kind": "code",
-      "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
-      "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
+      "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
+      "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
     },
     "5110100402": {
       "kind": "code",
-      "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
-      "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
+      "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
+      "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
     },
     "51101004029": {
       "kind": "code",
@@ -4386,19 +4331,34 @@
     },
     "talks": {
       "51101001018": {
-        "kind": "code",
-        "value": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")",
-        "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+          }
+        ],
+        "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
       },
       "01018": {
-        "kind": "code",
-        "value": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")",
-        "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+          }
+        ],
+        "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
       },
       "5110100101": {
-        "kind": "code",
-        "value": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")",
-        "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+          }
+        ],
+        "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
       },
       "51101001": {
         "kind": "code",
@@ -4406,29 +4366,54 @@
         "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
       },
       "step_0": {
-        "kind": "code",
-        "value": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")",
-        "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "if people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
+          }
+        ],
+        "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")"
       },
       "51101001026": {
-        "kind": "code",
-        "value": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")",
-        "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+          }
+        ],
+        "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
       },
       "01026": {
-        "kind": "code",
-        "value": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")",
-        "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+          }
+        ],
+        "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
       },
       "5110100102": {
-        "kind": "code",
-        "value": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")",
-        "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+          }
+        ],
+        "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
       },
       "step_1": {
-        "kind": "code",
-        "value": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")",
-        "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")\npeople = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"20% off\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+        "kind": "partial",
+        "answers": [
+          {
+            "name": "fitbBlock1",
+            "code": "elif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
+          }
+        ],
+        "code": "people = 2\npoints = 3500\nif people >= 2 and points >= 3000:\n    print(\"Save 20%\")\nelif people >= 2 or points >= 3000:\n    print(\"Save 10%\")"
       },
       "51101002003": {
         "kind": "code",
@@ -4480,7 +4465,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "count in range(10)\nليكون"
+            "code": "count in range(10)"
           }
         ],
         "code": "for count in range(10):\n    print(\"warm\")"
@@ -4490,7 +4475,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "count in range(10)\nليكون"
+            "code": "count in range(10)"
           }
         ],
         "code": "for count in range(10):\n    print(\"warm\")"
@@ -4500,7 +4485,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "count in range(10)\nليكون"
+            "code": "count in range(10)"
           }
         ],
         "code": "for count in range(10):\n    print(\"warm\")"
@@ -4510,7 +4495,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "count in range(10)\nليكون"
+            "code": "count in range(10)"
           }
         ],
         "code": "for count in range(10):\n    print(\"warm\")"
@@ -4520,7 +4505,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "count in range(10)\nليكون"
+            "code": "count in range(10)"
           }
         ],
         "code": "for count in range(10):\n    print(\"warm\")"
@@ -4570,7 +4555,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "i in range(3)\nليكون"
+            "code": "i in range(3)"
           }
         ],
         "code": "for i in range(3):\n  print(\"She sells seashells\")"
@@ -4580,7 +4565,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "i in range(3)\nليكون"
+            "code": "i in range(3)"
           }
         ],
         "code": "for i in range(3):\n  print(\"She sells seashells\")"
@@ -4590,7 +4575,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "i in range(3)\nليكون"
+            "code": "i in range(3)"
           }
         ],
         "code": "for i in range(3):\n  print(\"She sells seashells\")"
@@ -4600,7 +4585,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "i in range(3)\nليكون"
+            "code": "i in range(3)"
           }
         ],
         "code": "for i in range(3):\n  print(\"She sells seashells\")"
@@ -4610,30 +4595,30 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "i in range(3)\nليكون"
+            "code": "i in range(3)"
           }
         ],
         "code": "for i in range(3):\n  print(\"She sells seashells\")"
       },
       "51101004013": {
         "kind": "code",
-        "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
-        "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
+        "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
+        "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
       },
       "04013": {
         "kind": "code",
-        "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
-        "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
+        "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
+        "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
       },
       "5110100402": {
         "kind": "code",
-        "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
-        "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
+        "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
+        "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
       },
       "step_8": {
         "kind": "code",
-        "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
-        "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
+        "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
+        "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
       },
       "51101004029": {
         "kind": "code",
@@ -5474,13 +5459,13 @@
     },
     "51101302021": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "7",
+      "code": "7"
     },
     "5110130301": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "7",
+      "code": "7"
     },
     "51101303": {
       "kind": "code",
@@ -5725,18 +5710,18 @@
       },
       "51101302021": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "7",
+        "code": "7"
       },
       "02021": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "7",
+        "code": "7"
       },
       "5110130301": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "7",
+        "code": "7"
       },
       "51101303": {
         "kind": "code",
@@ -5745,8 +5730,8 @@
       },
       "step_6": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "7",
+        "code": "7"
       },
       "51101303016": {
         "kind": "code",
@@ -6390,7 +6375,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "total / 7\nليكون"
+          "code": "total / 7"
         }
       ],
       "code": "temp_list = [35, 34, 26, 29, 31, 33, 35]\ntotal = 0\nfor i in range(7):\n    total = total + temp_list[i]\nprint(total / 7)"
@@ -6400,7 +6385,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "total / 7\nليكون"
+          "code": "total / 7"
         }
       ],
       "code": "temp_list = [35, 34, 26, 29, 31, 33, 35]\ntotal = 0\nfor i in range(7):\n    total = total + temp_list[i]\nprint(total / 7)"
@@ -6425,7 +6410,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]\nليكون"
+          "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]"
         }
       ],
       "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total)"
@@ -6435,7 +6420,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]\nليكون"
+          "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]"
         }
       ],
       "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total)"
@@ -6445,7 +6430,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(total / 6)\nليكون"
+          "code": "print(total / 6)"
         }
       ],
       "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total / 6)"
@@ -6455,7 +6440,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(total / 6)\nليكون"
+          "code": "print(total / 6)"
         }
       ],
       "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total / 6)"
@@ -6485,7 +6470,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "32, 27, 30\nليكون"
+          "code": "32, 27, 30"
         }
       ],
       "code": "temp_list = [35, 34, 26, 29, 31, 33, 35, 32, 27, 30]"
@@ -6495,7 +6480,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "32, 27, 30\nليكون"
+          "code": "32, 27, 30"
         }
       ],
       "code": "temp_list = [35, 34, 26, 29, 31, 33, 35, 32, 27, 30]"
@@ -6716,7 +6701,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total / 7\nليكون"
+            "code": "total / 7"
           }
         ],
         "code": "temp_list = [35, 34, 26, 29, 31, 33, 35]\ntotal = 0\nfor i in range(7):\n    total = total + temp_list[i]\nprint(total / 7)"
@@ -6726,7 +6711,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total / 7\nليكون"
+            "code": "total / 7"
           }
         ],
         "code": "temp_list = [35, 34, 26, 29, 31, 33, 35]\ntotal = 0\nfor i in range(7):\n    total = total + temp_list[i]\nprint(total / 7)"
@@ -6736,7 +6721,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total / 7\nليكون"
+            "code": "total / 7"
           }
         ],
         "code": "temp_list = [35, 34, 26, 29, 31, 33, 35]\ntotal = 0\nfor i in range(7):\n    total = total + temp_list[i]\nprint(total / 7)"
@@ -6746,7 +6731,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total / 7\nليكون"
+            "code": "total / 7"
           }
         ],
         "code": "temp_list = [35, 34, 26, 29, 31, 33, 35]\ntotal = 0\nfor i in range(7):\n    total = total + temp_list[i]\nprint(total / 7)"
@@ -6781,7 +6766,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]\nليكون"
+            "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]"
           }
         ],
         "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total)"
@@ -6791,7 +6776,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]\nليكون"
+            "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]"
           }
         ],
         "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total)"
@@ -6801,7 +6786,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]\nليكون"
+            "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]"
           }
         ],
         "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total)"
@@ -6811,7 +6796,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]\nليكون"
+            "code": "total = 0\nfor i in range(6):\n    total = total + read_list[i]"
           }
         ],
         "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total)"
@@ -6821,7 +6806,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(total / 6)\nليكون"
+            "code": "print(total / 6)"
           }
         ],
         "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total / 6)"
@@ -6831,7 +6816,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(total / 6)\nليكون"
+            "code": "print(total / 6)"
           }
         ],
         "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total / 6)"
@@ -6841,7 +6826,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(total / 6)\nليكون"
+            "code": "print(total / 6)"
           }
         ],
         "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total / 6)"
@@ -6851,7 +6836,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(total / 6)\nليكون"
+            "code": "print(total / 6)"
           }
         ],
         "code": "read_list = [25, 40, 15, 50, 30, 35]\ntotal = 0\nfor i in range(6):\n    total = total + read_list[i]\nprint(total / 6)"
@@ -6901,7 +6886,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "32, 27, 30\nليكون"
+            "code": "32, 27, 30"
           }
         ],
         "code": "temp_list = [35, 34, 26, 29, 31, 33, 35, 32, 27, 30]"
@@ -6911,7 +6896,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "32, 27, 30\nليكون"
+            "code": "32, 27, 30"
           }
         ],
         "code": "temp_list = [35, 34, 26, 29, 31, 33, 35, 32, 27, 30]"
@@ -6921,7 +6906,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "32, 27, 30\nليكون"
+            "code": "32, 27, 30"
           }
         ],
         "code": "temp_list = [35, 34, 26, 29, 31, 33, 35, 32, 27, 30]"
@@ -7925,24 +7910,24 @@
       "code": "is_sunny = True\nprint(type(is_sunny))"
     },
     "51101803014": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "نوع السلسلة النصية"
     },
     "5110180204": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "نوع السلسلة النصية"
     },
     "51101803021": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "bool",
+      "code": "bool"
     },
     "5110180205": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "bool",
+      "code": "bool"
     },
     "51101803025": {
       "kind": "partial",
@@ -7985,23 +7970,13 @@
       "run_only": true
     },
     "51101804018": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "result = True\nresult = False\nليكون"
-        }
-      ],
+      "kind": "code",
+      "value": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False",
       "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False"
     },
     "5110180303": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "result = True\nresult = False\nليكون"
-        }
-      ],
+      "kind": "code",
+      "value": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False",
       "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False"
     },
     "51101804034": {
@@ -8009,7 +7984,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "result and quiz_score >= 75:\nليكون"
+          "code": "result and quiz_score >= 75:"
         }
       ],
       "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result and quiz_score >= 75:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
@@ -8019,7 +7994,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "result and quiz_score >= 75:\nليكون"
+          "code": "result and quiz_score >= 75:"
         }
       ],
       "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result and quiz_score >= 75:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
@@ -8186,44 +8161,44 @@
         "code": "is_sunny = True\nprint(type(is_sunny))"
       },
       "51101803014": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "03014": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "5110180204": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "step_5": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نوع السلسلة النصية"
       },
       "51101803021": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "bool",
+        "code": "bool"
       },
       "03021": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "bool",
+        "code": "bool"
       },
       "5110180205": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "bool",
+        "code": "bool"
       },
       "step_6": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "bool",
+        "code": "bool"
       },
       "51101803025": {
         "kind": "partial",
@@ -8296,43 +8271,23 @@
         "run_only": true
       },
       "51101804018": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "result = True\nresult = False\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False",
         "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False"
       },
       "04018": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "result = True\nresult = False\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False",
         "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False"
       },
       "5110180303": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "result = True\nresult = False\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False",
         "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False"
       },
       "step_9": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "result = True\nresult = False\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False",
         "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False"
       },
       "51101804034": {
@@ -8340,7 +8295,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "result and quiz_score >= 75:\nليكون"
+            "code": "result and quiz_score >= 75:"
           }
         ],
         "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result and quiz_score >= 75:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
@@ -8350,7 +8305,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "result and quiz_score >= 75:\nليكون"
+            "code": "result and quiz_score >= 75:"
           }
         ],
         "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result and quiz_score >= 75:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
@@ -8360,7 +8315,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "result and quiz_score >= 75:\nليكون"
+            "code": "result and quiz_score >= 75:"
           }
         ],
         "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result and quiz_score >= 75:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
@@ -8370,7 +8325,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "result and quiz_score >= 75:\nليكون"
+            "code": "result and quiz_score >= 75:"
           }
         ],
         "code": "stamp_count = 8\nhelp_count = 5\nquiz_score = 60\nresult = None\nif stamp_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result and quiz_score >= 75:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
@@ -8437,23 +8392,13 @@
       "code": "import math\nprint(math.floor(87.5 / 12.3))"
     },
     "51101901032": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "في حالة النسخ يفضل نسخ كل سطر علي مرة وليس"
-        }
-      ],
+      "kind": "code",
+      "value": "import math\nprint(math.floor(7.6))\nprint(round(7.6))",
       "code": "import math\nprint(math.floor(7.6))\nprint(round(7.6))"
     },
     "5110190102": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "في حالة النسخ يفضل نسخ كل سطر علي مرة وليس"
-        }
-      ],
+      "kind": "code",
+      "value": "import math\nprint(math.floor(7.6))\nprint(round(7.6))",
       "code": "import math\nprint(math.floor(7.6))\nprint(round(7.6))"
     },
     "51101901037": {
@@ -8558,43 +8503,23 @@
         "code": "import math\nprint(math.floor(87.5 / 12.3))"
       },
       "51101901032": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "في حالة النسخ يفضل نسخ كل سطر علي مرة وليس"
-          }
-        ],
+        "kind": "code",
+        "value": "import math\nprint(math.floor(7.6))\nprint(round(7.6))",
         "code": "import math\nprint(math.floor(7.6))\nprint(round(7.6))"
       },
       "01032": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "في حالة النسخ يفضل نسخ كل سطر علي مرة وليس"
-          }
-        ],
+        "kind": "code",
+        "value": "import math\nprint(math.floor(7.6))\nprint(round(7.6))",
         "code": "import math\nprint(math.floor(7.6))\nprint(round(7.6))"
       },
       "5110190102": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "في حالة النسخ يفضل نسخ كل سطر علي مرة وليس"
-          }
-        ],
+        "kind": "code",
+        "value": "import math\nprint(math.floor(7.6))\nprint(round(7.6))",
         "code": "import math\nprint(math.floor(7.6))\nprint(round(7.6))"
       },
       "step_1": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "في حالة النسخ يفضل نسخ كل سطر علي مرة وليس"
-          }
-        ],
+        "kind": "code",
+        "value": "import math\nprint(math.floor(7.6))\nprint(round(7.6))",
         "code": "import math\nprint(math.floor(7.6))\nprint(round(7.6))"
       },
       "51101901037": {
@@ -8801,7 +8726,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "if is_ready:\nليكون"
+          "code": "if is_ready:"
         }
       ],
       "code": "is_ready = True\nif is_ready:\n    print(\"Ready to go!\")\nelse:\n    print(\"Not ready yet...\")"
@@ -8811,7 +8736,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "if is_ready:\nليكون"
+          "code": "if is_ready:"
         }
       ],
       "code": "is_ready = True\nif is_ready:\n    print(\"Ready to go!\")\nelse:\n    print(\"Not ready yet...\")"
@@ -8821,7 +8746,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "if is_ready:\nليكون"
+          "code": "if is_ready:"
         }
       ],
       "code": "is_ready = True\nif is_ready:\n    print(\"Ready to go!\")\nelse:\n    print(\"Not ready yet...\")"
@@ -8831,7 +8756,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(type(is_ready))\nليكون"
+          "code": "print(type(is_ready))"
         }
       ],
       "code": "is_ready = True\nprint(type(is_ready))"
@@ -8841,29 +8766,19 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(type(is_ready))\nليكون"
+          "code": "print(type(is_ready))"
         }
       ],
       "code": "is_ready = True\nprint(type(is_ready))"
     },
     "51102001018": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد الاتية في الاماكن المخصصه لها \nresult = True\nresult = False\nليكون"
-        }
-      ],
+      "kind": "code",
+      "value": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")",
       "code": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
     },
     "5110200103": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد الاتية في الاماكن المخصصه لها \nresult = True\nresult = False\nليكون"
-        }
-      ],
+      "kind": "code",
+      "value": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")",
       "code": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
     },
     "51102001024": {
@@ -8892,7 +8807,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "if is_ready:\nليكون"
+            "code": "if is_ready:"
           }
         ],
         "code": "is_ready = True\nif is_ready:\n    print(\"Ready to go!\")\nelse:\n    print(\"Not ready yet...\")"
@@ -8902,7 +8817,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "if is_ready:\nليكون"
+            "code": "if is_ready:"
           }
         ],
         "code": "is_ready = True\nif is_ready:\n    print(\"Ready to go!\")\nelse:\n    print(\"Not ready yet...\")"
@@ -8912,7 +8827,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "if is_ready:\nليكون"
+            "code": "if is_ready:"
           }
         ],
         "code": "is_ready = True\nif is_ready:\n    print(\"Ready to go!\")\nelse:\n    print(\"Not ready yet...\")"
@@ -8922,7 +8837,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "if is_ready:\nليكون"
+            "code": "if is_ready:"
           }
         ],
         "code": "is_ready = True\nif is_ready:\n    print(\"Ready to go!\")\nelse:\n    print(\"Not ready yet...\")"
@@ -8932,7 +8847,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "if is_ready:\nليكون"
+            "code": "if is_ready:"
           }
         ],
         "code": "is_ready = True\nif is_ready:\n    print(\"Ready to go!\")\nelse:\n    print(\"Not ready yet...\")"
@@ -8942,7 +8857,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(type(is_ready))\nليكون"
+            "code": "print(type(is_ready))"
           }
         ],
         "code": "is_ready = True\nprint(type(is_ready))"
@@ -8952,7 +8867,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(type(is_ready))\nليكون"
+            "code": "print(type(is_ready))"
           }
         ],
         "code": "is_ready = True\nprint(type(is_ready))"
@@ -8962,7 +8877,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(type(is_ready))\nليكون"
+            "code": "print(type(is_ready))"
           }
         ],
         "code": "is_ready = True\nprint(type(is_ready))"
@@ -8972,49 +8887,29 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(type(is_ready))\nليكون"
+            "code": "print(type(is_ready))"
           }
         ],
         "code": "is_ready = True\nprint(type(is_ready))"
       },
       "51102001018": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصه لها \nresult = True\nresult = False\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")",
         "code": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
       },
       "01018": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصه لها \nresult = True\nresult = False\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")",
         "code": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
       },
       "5110200103": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصه لها \nresult = True\nresult = False\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")",
         "code": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
       },
       "step_2": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصه لها \nresult = True\nresult = False\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")",
         "code": "ticket_count = 8\nhelp_count = 5\nresult = False\nif ticket_count >= 8 and help_count >= 4:\n    result = True\nelse:\n    result = False\nif result:\n    print(\"Booth approved!\")\nelse:\n    print(\"Maybe next year!\")"
       },
       "51102001024": {
@@ -9183,7 +9078,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "score >= 85:\nليكون"
+          "code": "score >= 85:"
         }
       ],
       "code": "score = 100\nif score >= 85:\n    print(\"Pass\")"
@@ -9193,7 +9088,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "score >= 85:\nليكون"
+          "code": "score >= 85:"
         }
       ],
       "code": "score = 100\nif score >= 85:\n    print(\"Pass\")"
@@ -9203,7 +9098,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "score >= 85:\nليكون"
+          "code": "score >= 85:"
         }
       ],
       "code": "score = 100\nif score >= 85:\n    print(\"Pass\")"
@@ -9213,7 +9108,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "score <= 45:\nليكون"
+          "code": "score <= 45:"
         }
       ],
       "code": "score = 30\nif score <= 45:\n    print(\"Retest\")"
@@ -9223,7 +9118,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "score <= 45:\nليكون"
+          "code": "score <= 45:"
         }
       ],
       "code": "score = 30\nif score <= 45:\n    print(\"Retest\")"
@@ -9289,14 +9184,14 @@
       "run_only": true
     },
     "51102103044": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "لن يتسبب ذلك في حدوث خطأ"
     },
     "5110210303": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "لن يتسبب ذلك في حدوث خطأ"
     },
     "51102103": {
       "kind": "code",
@@ -9304,14 +9199,14 @@
       "code": ""
     },
     "51102105009": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "سيؤدي ذلك إلى حدوث خطأ"
     },
     "5110210304": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "سيؤدي ذلك إلى حدوث خطأ"
     },
     "51102105012": {
       "kind": "code",
@@ -9324,14 +9219,14 @@
       "run_only": true
     },
     "51102105021": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "سيؤدي ذلك إلى حدوث خطأ"
     },
     "5110210306": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "سيؤدي ذلك إلى حدوث خطأ"
     },
     "51102105025": {
       "kind": "code",
@@ -9364,13 +9259,8 @@
       "code": "temperature = 180\nif temperature >= 170:\n    print(\"Heating temperature OK\")"
     },
     "5110210502": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "نسخ كل سطر في مره افضل\nif cook_time >= 12:\n        print(\"Cooking successful\")\nليكون"
-        }
-      ],
+      "kind": "code",
+      "value": "temperature = 180\ncook_time = 12\nif temperature >= 170:\n    print(\"Heating temperature OK\")\n    if cook_time >= 12:\n        print(\"Cooking successful\")",
       "code": "temperature = 180\ncook_time = 12\nif temperature >= 170:\n    print(\"Heating temperature OK\")\n    if cook_time >= 12:\n        print(\"Cooking successful\")"
     },
     "5110210503": {
@@ -9379,13 +9269,8 @@
       "code": "sauce_temp = 98\nif sauce_temp >= 95:\n    print(\"Sauce is ready\")"
     },
     "5110210504": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "thickness = 2\nثم\nنسخ كل سطر في مره افضل\nif thickness >= 3:\n        print(\"Thickness is enough\")"
-        }
-      ],
+      "kind": "code",
+      "value": "sauce_temp = 98\nthickness = 2\nif sauce_temp >= 95:\n    print(\"Sauce is ready\")\n    if thickness >= 3:\n        print(\"Thickness is enough\")",
       "code": "sauce_temp = 98\nthickness = 2\nif sauce_temp >= 95:\n    print(\"Sauce is ready\")\n    if thickness >= 3:\n        print(\"Thickness is enough\")"
     },
     "5110210601": {
@@ -9439,9 +9324,9 @@
       "run_only": true
     },
     "5110210703": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "نِطَاق"
     },
     "51102107": {
       "kind": "code",
@@ -9449,24 +9334,24 @@
       "code": ""
     },
     "5110210704": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "لا ينتج عن ذلك خطأ"
     },
     "5110210705": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "لا ينتج عن ذلك خطأ"
     },
     "5110210706": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "لا ينتج عن ذلك خطأ"
     },
     "5110210801": {
       "kind": "code",
-      "value": "",
-      "code": ""
+      "value": "warm-up",
+      "code": "warm-up"
     },
     "51102108": {
       "kind": "code",
@@ -9484,13 +9369,8 @@
       "code": "for i in range(5):\n    print(\"vocal warm-up\")"
     },
     "5110210804": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "if i == 2:\n        print(\"tongue twister practice\")"
-        }
-      ],
+      "kind": "code",
+      "value": "for i in range(5):\n    print(\"vocal warm-up\")\n    if i == 2:\n        print(\"tongue twister practice\")",
       "code": "for i in range(5):\n    print(\"vocal warm-up\")\n    if i == 2:\n        print(\"tongue twister practice\")"
     },
     "5110210901": {
@@ -9504,13 +9384,8 @@
       "code": "for i in range(5):\n    print(\"sandwich\")"
     },
     "5110210902": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "if i == 1:\n        print(\"water bottle\")"
-        }
-      ],
+      "kind": "code",
+      "value": "for i in range(5):\n    print(\"sandwich\")\n    if i == 1:\n        print(\"water bottle\")",
       "code": "for i in range(5):\n    print(\"sandwich\")\n    if i == 1:\n        print(\"water bottle\")"
     },
     "5110210903": {
@@ -9579,9 +9454,9 @@
       "run_only": true
     },
     "5110211202": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "نِطَاق"
     },
     "51102112": {
       "kind": "code",
@@ -9589,14 +9464,14 @@
       "code": ""
     },
     "5110211203": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "يُسبب خطأً"
     },
     "5110211204": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "لا يتسبب في حدوث خطأ"
     },
     "5110211301": {
       "kind": "code",
@@ -9644,19 +9519,19 @@
       "code": "score = 82\nif score == 100:\n    print(\"Perfect score\")\nelif score >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Retake exam\")"
     },
     "5110211502": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "يُسبب خطأً"
     },
     "5110211503": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "لا يتسبب في حدوث خطأ"
     },
     "5110211504": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "يُسبب خطأً"
     },
     "5110211505": {
       "kind": "code",
@@ -9749,7 +9624,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "score >= 85:\nليكون"
+            "code": "score >= 85:"
           }
         ],
         "code": "score = 100\nif score >= 85:\n    print(\"Pass\")"
@@ -9759,7 +9634,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "score >= 85:\nليكون"
+            "code": "score >= 85:"
           }
         ],
         "code": "score = 100\nif score >= 85:\n    print(\"Pass\")"
@@ -9769,7 +9644,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "score >= 85:\nليكون"
+            "code": "score >= 85:"
           }
         ],
         "code": "score = 100\nif score >= 85:\n    print(\"Pass\")"
@@ -9779,7 +9654,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "score >= 85:\nليكون"
+            "code": "score >= 85:"
           }
         ],
         "code": "score = 100\nif score >= 85:\n    print(\"Pass\")"
@@ -9789,7 +9664,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "score >= 85:\nليكون"
+            "code": "score >= 85:"
           }
         ],
         "code": "score = 100\nif score >= 85:\n    print(\"Pass\")"
@@ -9799,7 +9674,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "score <= 45:\nليكون"
+            "code": "score <= 45:"
           }
         ],
         "code": "score = 30\nif score <= 45:\n    print(\"Retest\")"
@@ -9809,7 +9684,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "score <= 45:\nليكون"
+            "code": "score <= 45:"
           }
         ],
         "code": "score = 30\nif score <= 45:\n    print(\"Retest\")"
@@ -9819,7 +9694,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "score <= 45:\nليكون"
+            "code": "score <= 45:"
           }
         ],
         "code": "score = 30\nif score <= 45:\n    print(\"Retest\")"
@@ -9829,7 +9704,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "score <= 45:\nليكون"
+            "code": "score <= 45:"
           }
         ],
         "code": "score = 30\nif score <= 45:\n    print(\"Retest\")"
@@ -9955,19 +9830,19 @@
         "run_only": true
       },
       "51102103044": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لن يتسبب ذلك في حدوث خطأ"
       },
       "03044": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لن يتسبب ذلك في حدوث خطأ"
       },
       "5110210303": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لن يتسبب ذلك في حدوث خطأ"
       },
       "51102103": {
         "kind": "code",
@@ -9975,29 +9850,29 @@
         "code": ""
       },
       "step_8": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لن يتسبب ذلك في حدوث خطأ"
       },
       "51102105009": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "سيؤدي ذلك إلى حدوث خطأ"
       },
       "05009": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "سيؤدي ذلك إلى حدوث خطأ"
       },
       "5110210304": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "سيؤدي ذلك إلى حدوث خطأ"
       },
       "step_9": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "سيؤدي ذلك إلى حدوث خطأ"
       },
       "51102105012": {
         "kind": "code",
@@ -10020,24 +9895,24 @@
         "run_only": true
       },
       "51102105021": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "سيؤدي ذلك إلى حدوث خطأ"
       },
       "05021": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "سيؤدي ذلك إلى حدوث خطأ"
       },
       "5110210306": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "سيؤدي ذلك إلى حدوث خطأ"
       },
       "step_11": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "سيؤدي ذلك إلى حدوث خطأ"
       },
       "51102105025": {
         "kind": "code",
@@ -10095,23 +9970,13 @@
         "code": "temperature = 180\nif temperature >= 170:\n    print(\"Heating temperature OK\")"
       },
       "5110210502": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "نسخ كل سطر في مره افضل\nif cook_time >= 12:\n        print(\"Cooking successful\")\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "temperature = 180\ncook_time = 12\nif temperature >= 170:\n    print(\"Heating temperature OK\")\n    if cook_time >= 12:\n        print(\"Cooking successful\")",
         "code": "temperature = 180\ncook_time = 12\nif temperature >= 170:\n    print(\"Heating temperature OK\")\n    if cook_time >= 12:\n        print(\"Cooking successful\")"
       },
       "step_16": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "نسخ كل سطر في مره افضل\nif cook_time >= 12:\n        print(\"Cooking successful\")\nليكون"
-          }
-        ],
+        "kind": "code",
+        "value": "temperature = 180\ncook_time = 12\nif temperature >= 170:\n    print(\"Heating temperature OK\")\n    if cook_time >= 12:\n        print(\"Cooking successful\")",
         "code": "temperature = 180\ncook_time = 12\nif temperature >= 170:\n    print(\"Heating temperature OK\")\n    if cook_time >= 12:\n        print(\"Cooking successful\")"
       },
       "5110210503": {
@@ -10125,23 +9990,13 @@
         "code": "sauce_temp = 98\nif sauce_temp >= 95:\n    print(\"Sauce is ready\")"
       },
       "5110210504": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "thickness = 2\nثم\nنسخ كل سطر في مره افضل\nif thickness >= 3:\n        print(\"Thickness is enough\")"
-          }
-        ],
+        "kind": "code",
+        "value": "sauce_temp = 98\nthickness = 2\nif sauce_temp >= 95:\n    print(\"Sauce is ready\")\n    if thickness >= 3:\n        print(\"Thickness is enough\")",
         "code": "sauce_temp = 98\nthickness = 2\nif sauce_temp >= 95:\n    print(\"Sauce is ready\")\n    if thickness >= 3:\n        print(\"Thickness is enough\")"
       },
       "step_18": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "thickness = 2\nثم\nنسخ كل سطر في مره افضل\nif thickness >= 3:\n        print(\"Thickness is enough\")"
-          }
-        ],
+        "kind": "code",
+        "value": "sauce_temp = 98\nthickness = 2\nif sauce_temp >= 95:\n    print(\"Sauce is ready\")\n    if thickness >= 3:\n        print(\"Thickness is enough\")",
         "code": "sauce_temp = 98\nthickness = 2\nif sauce_temp >= 95:\n    print(\"Sauce is ready\")\n    if thickness >= 3:\n        print(\"Thickness is enough\")"
       },
       "5110210601": {
@@ -10235,9 +10090,9 @@
         "run_only": true
       },
       "5110210703": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نِطَاق"
       },
       "51102107": {
         "kind": "code",
@@ -10245,44 +10100,44 @@
         "code": ""
       },
       "step_25": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نِطَاق"
       },
       "5110210704": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا ينتج عن ذلك خطأ"
       },
       "step_26": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا ينتج عن ذلك خطأ"
       },
       "5110210705": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا ينتج عن ذلك خطأ"
       },
       "step_27": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا ينتج عن ذلك خطأ"
       },
       "5110210706": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا ينتج عن ذلك خطأ"
       },
       "step_28": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا ينتج عن ذلك خطأ"
       },
       "5110210801": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "warm-up",
+        "code": "warm-up"
       },
       "51102108": {
         "kind": "code",
@@ -10291,8 +10146,8 @@
       },
       "step_29": {
         "kind": "code",
-        "value": "",
-        "code": ""
+        "value": "warm-up",
+        "code": "warm-up"
       },
       "5110210802": {
         "kind": "code",
@@ -10315,23 +10170,13 @@
         "code": "for i in range(5):\n    print(\"vocal warm-up\")"
       },
       "5110210804": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "if i == 2:\n        print(\"tongue twister practice\")"
-          }
-        ],
+        "kind": "code",
+        "value": "for i in range(5):\n    print(\"vocal warm-up\")\n    if i == 2:\n        print(\"tongue twister practice\")",
         "code": "for i in range(5):\n    print(\"vocal warm-up\")\n    if i == 2:\n        print(\"tongue twister practice\")"
       },
       "step_32": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "if i == 2:\n        print(\"tongue twister practice\")"
-          }
-        ],
+        "kind": "code",
+        "value": "for i in range(5):\n    print(\"vocal warm-up\")\n    if i == 2:\n        print(\"tongue twister practice\")",
         "code": "for i in range(5):\n    print(\"vocal warm-up\")\n    if i == 2:\n        print(\"tongue twister practice\")"
       },
       "5110210901": {
@@ -10350,23 +10195,13 @@
         "code": "for i in range(5):\n    print(\"sandwich\")"
       },
       "5110210902": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "if i == 1:\n        print(\"water bottle\")"
-          }
-        ],
+        "kind": "code",
+        "value": "for i in range(5):\n    print(\"sandwich\")\n    if i == 1:\n        print(\"water bottle\")",
         "code": "for i in range(5):\n    print(\"sandwich\")\n    if i == 1:\n        print(\"water bottle\")"
       },
       "step_34": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "if i == 1:\n        print(\"water bottle\")"
-          }
-        ],
+        "kind": "code",
+        "value": "for i in range(5):\n    print(\"sandwich\")\n    if i == 1:\n        print(\"water bottle\")",
         "code": "for i in range(5):\n    print(\"sandwich\")\n    if i == 1:\n        print(\"water bottle\")"
       },
       "5110210903": {
@@ -10485,9 +10320,9 @@
         "run_only": true
       },
       "5110211202": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نِطَاق"
       },
       "51102112": {
         "kind": "code",
@@ -10495,29 +10330,29 @@
         "code": ""
       },
       "step_42": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "نِطَاق"
       },
       "5110211203": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "يُسبب خطأً"
       },
       "step_43": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "يُسبب خطأً"
       },
       "5110211204": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا يتسبب في حدوث خطأ"
       },
       "step_44": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا يتسبب في حدوث خطأ"
       },
       "5110211301": {
         "kind": "code",
@@ -10595,34 +10430,34 @@
         "code": "score = 82\nif score == 100:\n    print(\"Perfect score\")\nelif score >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Retake exam\")"
       },
       "5110211502": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "يُسبب خطأً"
       },
       "step_50": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "يُسبب خطأً"
       },
       "5110211503": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا يتسبب في حدوث خطأ"
       },
       "step_51": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "لا يتسبب في حدوث خطأ"
       },
       "5110211504": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "يُسبب خطأً"
       },
       "step_52": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "يُسبب خطأً"
       },
       "5110211505": {
         "kind": "code",
@@ -10765,13 +10600,13 @@
     },
     "51102202035": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-      "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+      "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+      "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
     },
     "5110220201": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-      "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+      "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+      "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
     },
     "51102202": {
       "kind": "code",
@@ -10780,23 +10615,23 @@
     },
     "51102202036": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)",
-      "code": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)"
+      "value": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)",
+      "code": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)"
     },
     "5110220202": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)",
-      "code": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)"
+      "value": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)",
+      "code": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)"
     },
     "51102202037": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)",
-      "code": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)"
+      "value": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)",
+      "code": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)"
     },
     "5110220203": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)",
-      "code": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)"
+      "value": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)",
+      "code": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)"
     },
     "51102203002": {
       "kind": "code",
@@ -10810,13 +10645,13 @@
     },
     "51102203033": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-      "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+      "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+      "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
     },
     "5110220302": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-      "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+      "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+      "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
     },
     "51102203": {
       "kind": "code",
@@ -10825,23 +10660,23 @@
     },
     "51102203036": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)",
-      "code": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)"
+      "value": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)",
+      "code": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)"
     },
     "5110220303": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)",
-      "code": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)"
+      "value": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)",
+      "code": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)"
     },
     "51102204009": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "قائمة"
     },
     "5110220401": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "قائمة"
     },
     "51102204": {
       "kind": "code",
@@ -10873,7 +10708,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(body_temp_list[2])\nليكون"
+          "code": "print(body_temp_list[2])"
         }
       ],
       "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7]\nprint(body_temp_list[2])"
@@ -10883,7 +10718,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "print(body_temp_list[2])\nليكون"
+          "code": "print(body_temp_list[2])"
         }
       ],
       "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7]\nprint(body_temp_list[2])"
@@ -10923,15 +10758,15 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "total = 0\nfor i in range(7):\ntotal = total + body_temp_list[i]\nprint(total / 7)"
+          "code": "total = 0\nfor i in range(7):\n    total = total + body_temp_list[i]\nprint(total / 7)"
         }
       ],
-      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2]\ntotal = 0\nfor i in range(7):\ntotal = total + body_temp_list[i]\nprint(total / 7)"
+      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2]\ntotal = 0\nfor i in range(7):\n    total = total + body_temp_list[i]\nprint(total / 7)"
     },
     "5110220503": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "اختر اي واحده"
     },
     "5110220601": {
       "kind": "partial",
@@ -10954,34 +10789,24 @@
       "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\nprint(len(body_temp_list))"
     },
     "5110220602": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nfor i in range(14):\ntotal / 14"
-        }
-      ],
-      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(14):\ntotal = total + body_temp_list[i]\nprint(total / 14)"
+      "kind": "code",
+      "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(14):\n    total = total + body_temp_list[i]\nprint(total / 14)",
+      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(14):\n    total = total + body_temp_list[i]\nprint(total / 14)"
     },
     "5110220603": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nfor i in range(len(body_temp_list)):\ntotal / len(body_temp_list)"
-        }
-      ],
-      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\ntotal = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
+      "kind": "code",
+      "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))",
+      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
     },
     "5110220701": {
       "kind": "partial",
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "for i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
+          "code": "for i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
         }
       ],
-      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
+      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
     },
     "51102207": {
       "kind": "partial",
@@ -10998,15 +10823,15 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "if body_temp_list[i] >= 37.5:\nprint(\"Take a rest!\")"
+          "code": "if body_temp_list[i] >= 37.5:\n        print(\"Take a rest!\")"
         }
       ],
-      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.5:\nprint(\"Take a rest!\")"
+      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.5:\n        print(\"Take a rest!\")"
     },
     "5110220801": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-      "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+      "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+      "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
     },
     "51102208": {
       "kind": "code",
@@ -11015,13 +10840,13 @@
     },
     "5110220802": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-      "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+      "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+      "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
     },
     "5110220803": {
       "kind": "code",
-      "value": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)",
-      "code": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)"
+      "value": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)",
+      "code": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)"
     },
     "5110220804": {
       "kind": "code",
@@ -11039,24 +10864,19 @@
       "code": "body_temp_list = [36.1, 36.4, 36.6, 36.8, 36.7]\nprint(body_temp_list[3])"
     },
     "5110220806": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nfor i in range(len(body_temp_list)):\ntotal / len(body_temp_list)"
-        }
-      ],
-      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\ntotal = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
+      "kind": "code",
+      "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))",
+      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
     },
     "5110220807": {
       "kind": "partial",
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "for i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Watch out!\")"
+          "code": "for i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Watch out!\")"
         }
       ],
-      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Watch out!\")"
+      "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Watch out!\")"
     },
     "talks": {
       "51102201019": {
@@ -11146,18 +10966,18 @@
       },
       "51102202035": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-        "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+        "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+        "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
       },
       "02035": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-        "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+        "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+        "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
       },
       "5110220201": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-        "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+        "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+        "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
       },
       "51102202": {
         "kind": "code",
@@ -11166,48 +10986,48 @@
       },
       "step_4": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-        "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+        "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+        "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
       },
       "51102202036": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)",
-        "code": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)"
+        "value": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)",
+        "code": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)"
       },
       "02036": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)",
-        "code": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)"
+        "value": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)",
+        "code": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)"
       },
       "5110220202": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)",
-        "code": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)"
+        "value": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)",
+        "code": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)"
       },
       "step_5": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)",
-        "code": "num = 1\nfor i in range(3):\nnum = num * 5\nprint(num)"
+        "value": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)",
+        "code": "num = 1\nfor i in range(3):\n    num = num * 5\nprint(num)"
       },
       "51102202037": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)",
-        "code": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)"
+        "value": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)",
+        "code": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)"
       },
       "02037": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)",
-        "code": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)"
+        "value": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)",
+        "code": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)"
       },
       "5110220203": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)",
-        "code": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)"
+        "value": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)",
+        "code": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)"
       },
       "step_6": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)",
-        "code": "num = 1\nfor i in range(1, 4):\nnum = num * 5\nprint(num)"
+        "value": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)",
+        "code": "num = 1\nfor i in range(1, 4):\n    num = num * 5\nprint(num)"
       },
       "51102203002": {
         "kind": "code",
@@ -11231,18 +11051,18 @@
       },
       "51102203033": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
       },
       "03033": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
       },
       "5110220302": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
       },
       "51102203": {
         "kind": "code",
@@ -11251,43 +11071,43 @@
       },
       "step_8": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
       },
       "51102203036": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)"
       },
       "03036": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)"
       },
       "5110220303": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)"
       },
       "step_9": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)"
       },
       "51102204009": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "قائمة"
       },
       "04009": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "قائمة"
       },
       "5110220401": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "قائمة"
       },
       "51102204": {
         "kind": "code",
@@ -11295,9 +11115,9 @@
         "code": ""
       },
       "step_10": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "قائمة"
       },
       "51102204011": {
         "kind": "code",
@@ -11344,7 +11164,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(body_temp_list[2])\nليكون"
+            "code": "print(body_temp_list[2])"
           }
         ],
         "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7]\nprint(body_temp_list[2])"
@@ -11354,7 +11174,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(body_temp_list[2])\nليكون"
+            "code": "print(body_temp_list[2])"
           }
         ],
         "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7]\nprint(body_temp_list[2])"
@@ -11364,7 +11184,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(body_temp_list[2])\nليكون"
+            "code": "print(body_temp_list[2])"
           }
         ],
         "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7]\nprint(body_temp_list[2])"
@@ -11374,7 +11194,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "print(body_temp_list[2])\nليكون"
+            "code": "print(body_temp_list[2])"
           }
         ],
         "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7]\nprint(body_temp_list[2])"
@@ -11439,30 +11259,30 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total = 0\nfor i in range(7):\ntotal = total + body_temp_list[i]\nprint(total / 7)"
+            "code": "total = 0\nfor i in range(7):\n    total = total + body_temp_list[i]\nprint(total / 7)"
           }
         ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2]\ntotal = 0\nfor i in range(7):\ntotal = total + body_temp_list[i]\nprint(total / 7)"
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2]\ntotal = 0\nfor i in range(7):\n    total = total + body_temp_list[i]\nprint(total / 7)"
       },
       "step_16": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "total = 0\nfor i in range(7):\ntotal = total + body_temp_list[i]\nprint(total / 7)"
+            "code": "total = 0\nfor i in range(7):\n    total = total + body_temp_list[i]\nprint(total / 7)"
           }
         ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2]\ntotal = 0\nfor i in range(7):\ntotal = total + body_temp_list[i]\nprint(total / 7)"
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2]\ntotal = 0\nfor i in range(7):\n    total = total + body_temp_list[i]\nprint(total / 7)"
       },
       "5110220503": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "اختر اي واحده"
       },
       "step_17": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "اختر اي واحده"
       },
       "5110220601": {
         "kind": "partial",
@@ -11495,54 +11315,34 @@
         "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\nprint(len(body_temp_list))"
       },
       "5110220602": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nfor i in range(14):\ntotal / 14"
-          }
-        ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(14):\ntotal = total + body_temp_list[i]\nprint(total / 14)"
+        "kind": "code",
+        "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(14):\n    total = total + body_temp_list[i]\nprint(total / 14)",
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(14):\n    total = total + body_temp_list[i]\nprint(total / 14)"
       },
       "step_19": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nfor i in range(14):\ntotal / 14"
-          }
-        ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(14):\ntotal = total + body_temp_list[i]\nprint(total / 14)"
+        "kind": "code",
+        "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(14):\n    total = total + body_temp_list[i]\nprint(total / 14)",
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(14):\n    total = total + body_temp_list[i]\nprint(total / 14)"
       },
       "5110220603": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nfor i in range(len(body_temp_list)):\ntotal / len(body_temp_list)"
-          }
-        ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\ntotal = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
+        "kind": "code",
+        "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))",
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
       },
       "step_20": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nfor i in range(len(body_temp_list)):\ntotal / len(body_temp_list)"
-          }
-        ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\ntotal = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
+        "kind": "code",
+        "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))",
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
       },
       "5110220701": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "for i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
+            "code": "for i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
           }
         ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
       },
       "51102207": {
         "kind": "partial",
@@ -11559,35 +11359,35 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "for i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
+            "code": "for i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
           }
         ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
       },
       "5110220702": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "if body_temp_list[i] >= 37.5:\nprint(\"Take a rest!\")"
+            "code": "if body_temp_list[i] >= 37.5:\n        print(\"Take a rest!\")"
           }
         ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.5:\nprint(\"Take a rest!\")"
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.5:\n        print(\"Take a rest!\")"
       },
       "step_22": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "if body_temp_list[i] >= 37.5:\nprint(\"Take a rest!\")"
+            "code": "if body_temp_list[i] >= 37.5:\n        print(\"Take a rest!\")"
           }
         ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.5:\nprint(\"Take a rest!\")"
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.5:\n        print(\"Take a rest!\")"
       },
       "5110220801": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-        "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+        "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+        "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
       },
       "51102208": {
         "kind": "code",
@@ -11596,28 +11396,28 @@
       },
       "step_23": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-        "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+        "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+        "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
       },
       "5110220802": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
       },
       "step_24": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
       },
       "5110220803": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)"
       },
       "step_25": {
         "kind": "code",
-        "value": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)",
-        "code": "num = 1\nfor i in range(2, 10):\nnum = num * i\nprint(num)"
+        "value": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)",
+        "code": "num = 1\nfor i in range(2, 10):\n    num = num * i\nprint(num)"
       },
       "5110220804": {
         "kind": "code",
@@ -11650,44 +11450,34 @@
         "code": "body_temp_list = [36.1, 36.4, 36.6, 36.8, 36.7]\nprint(body_temp_list[3])"
       },
       "5110220806": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nfor i in range(len(body_temp_list)):\ntotal / len(body_temp_list)"
-          }
-        ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\ntotal = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
+        "kind": "code",
+        "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))",
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
       },
       "step_28": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nfor i in range(len(body_temp_list)):\ntotal / len(body_temp_list)"
-          }
-        ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\ntotal = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
+        "kind": "code",
+        "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))",
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 36.6, 36.5, 36.9, 36.4, 36.7, 37.0]\ntotal = 0\nfor i in range(len(body_temp_list)):\n    total = total + body_temp_list[i]\nprint(total / len(body_temp_list))"
       },
       "5110220807": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "for i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Watch out!\")"
+            "code": "for i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Watch out!\")"
           }
         ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Watch out!\")"
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Watch out!\")"
       },
       "step_29": {
         "kind": "partial",
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "for i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Watch out!\")"
+            "code": "for i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Watch out!\")"
           }
         ],
-        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Watch out!\")"
+        "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Watch out!\")"
       }
     }
   },
@@ -11751,14 +11541,14 @@
       "code": "low_temp_list = [1, 3, 2, -1, 0, 2, 1]\nprint(low_temp_list[4])"
     },
     "51102301031": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "تكرار الأشياء"
     },
     "5110230102": {
-      "kind": "code",
-      "value": "",
-      "code": ""
+      "kind": "choice",
+      "value": 1,
+      "text": "تكرار الأشياء"
     },
     "51102301047": {
       "kind": "partial",
@@ -11907,24 +11697,24 @@
         "code": "low_temp_list = [1, 3, 2, -1, 0, 2, 1]\nprint(low_temp_list[4])"
       },
       "51102301031": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "تكرار الأشياء"
       },
       "01031": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "تكرار الأشياء"
       },
       "5110230102": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "تكرار الأشياء"
       },
       "step_1": {
-        "kind": "code",
-        "value": "",
-        "code": ""
+        "kind": "choice",
+        "value": 1,
+        "text": "تكرار الأشياء"
       },
       "51102301047": {
         "kind": "partial",
@@ -12220,7 +12010,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "elif score >= 85:\n    print(\"Reward: Parfait\")\nليكون"
+          "code": "elif score >= 85:\n    print(\"Reward: Parfait\")"
         }
       ],
       "code": "score = 88\nif score == 100:\n    print(\"Got a Gold Badge\")\nelif score >= 85:\n    print(\"Reward: Parfait\")"
@@ -12230,7 +12020,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "elif score >= 85:\n    print(\"Reward: Parfait\")\nليكون"
+          "code": "elif score >= 85:\n    print(\"Reward: Parfait\")"
         }
       ],
       "code": "score = 88\nif score == 100:\n    print(\"Got a Gold Badge\")\nelif score >= 85:\n    print(\"Reward: Parfait\")"
@@ -12341,33 +12131,18 @@
       "code": "weather = \"sunny\"\nif weather == \"sunny\":\n    print(\"Stargazing on the hilltop\")\nelse:\n    print(\"Planetarium DVD at home\")"
     },
     "51102401049": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nshop = \"open\"\nif shop == \"open\":"
-        }
-      ],
+      "kind": "code",
+      "value": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")",
       "code": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")"
     },
     "5110240302": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nshop = \"open\"\nif shop == \"open\":"
-        }
-      ],
+      "kind": "code",
+      "value": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")",
       "code": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")"
     },
     "5110240303": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nelse:\nprint(\"Buy snacks at the convenience store and go stargazing\")"
-        }
-      ],
+      "kind": "code",
+      "value": "weather = \"sunny\"\nshop = \"closed\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\n    else:\n        print(\"Buy snacks at the convenience store and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")",
       "code": "weather = \"sunny\"\nshop = \"closed\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\n    else:\n        print(\"Buy snacks at the convenience store and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")"
     },
     "5110240401": {
@@ -12446,13 +12221,8 @@
       "code": "bug = 50\nrare_count = 0\nif bug >= 45:\n    print(\"Rare beetle caught!\")\n    rare_count = rare_count + 1\n    print(\"rare_beetle_counter:\" + str(rare_count))"
     },
     "5110240504": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "shop = \"open\"\nif shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")"
-        }
-      ],
+      "kind": "code",
+      "value": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Watch a planetarium DVD at home\")",
       "code": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Watch a planetarium DVD at home\")"
     },
     "5110240505": {
@@ -12496,7 +12266,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "elif score >= 85:\n    print(\"Reward: Parfait\")\nليكون"
+            "code": "elif score >= 85:\n    print(\"Reward: Parfait\")"
           }
         ],
         "code": "score = 88\nif score == 100:\n    print(\"Got a Gold Badge\")\nelif score >= 85:\n    print(\"Reward: Parfait\")"
@@ -12506,7 +12276,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "elif score >= 85:\n    print(\"Reward: Parfait\")\nليكون"
+            "code": "elif score >= 85:\n    print(\"Reward: Parfait\")"
           }
         ],
         "code": "score = 88\nif score == 100:\n    print(\"Got a Gold Badge\")\nelif score >= 85:\n    print(\"Reward: Parfait\")"
@@ -12516,7 +12286,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "elif score >= 85:\n    print(\"Reward: Parfait\")\nليكون"
+            "code": "elif score >= 85:\n    print(\"Reward: Parfait\")"
           }
         ],
         "code": "score = 88\nif score == 100:\n    print(\"Got a Gold Badge\")\nelif score >= 85:\n    print(\"Reward: Parfait\")"
@@ -12526,7 +12296,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "elif score >= 85:\n    print(\"Reward: Parfait\")\nليكون"
+            "code": "elif score >= 85:\n    print(\"Reward: Parfait\")"
           }
         ],
         "code": "score = 88\nif score == 100:\n    print(\"Got a Gold Badge\")\nelif score >= 85:\n    print(\"Reward: Parfait\")"
@@ -12727,63 +12497,33 @@
         "code": "weather = \"sunny\"\nif weather == \"sunny\":\n    print(\"Stargazing on the hilltop\")\nelse:\n    print(\"Planetarium DVD at home\")"
       },
       "51102401049": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nshop = \"open\"\nif shop == \"open\":"
-          }
-        ],
+        "kind": "code",
+        "value": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")",
         "code": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")"
       },
       "01049": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nshop = \"open\"\nif shop == \"open\":"
-          }
-        ],
+        "kind": "code",
+        "value": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")",
         "code": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")"
       },
       "5110240302": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nshop = \"open\"\nif shop == \"open\":"
-          }
-        ],
+        "kind": "code",
+        "value": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")",
         "code": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")"
       },
       "step_7": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nshop = \"open\"\nif shop == \"open\":"
-          }
-        ],
+        "kind": "code",
+        "value": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")",
         "code": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")"
       },
       "5110240303": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nelse:\nprint(\"Buy snacks at the convenience store and go stargazing\")"
-          }
-        ],
+        "kind": "code",
+        "value": "weather = \"sunny\"\nshop = \"closed\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\n    else:\n        print(\"Buy snacks at the convenience store and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")",
         "code": "weather = \"sunny\"\nshop = \"closed\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\n    else:\n        print(\"Buy snacks at the convenience store and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")"
       },
       "step_8": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد الاتية في الاماكن المخصصة\nelse:\nprint(\"Buy snacks at the convenience store and go stargazing\")"
-          }
-        ],
+        "kind": "code",
+        "value": "weather = \"sunny\"\nshop = \"closed\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\n    else:\n        print(\"Buy snacks at the convenience store and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")",
         "code": "weather = \"sunny\"\nshop = \"closed\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\n    else:\n        print(\"Buy snacks at the convenience store and go stargazing\")\nelse:\n    print(\"Planetarium DVD at home\")"
       },
       "5110240401": {
@@ -12917,23 +12657,13 @@
         "code": "bug = 50\nrare_count = 0\nif bug >= 45:\n    print(\"Rare beetle caught!\")\n    rare_count = rare_count + 1\n    print(\"rare_beetle_counter:\" + str(rare_count))"
       },
       "5110240504": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "shop = \"open\"\nif shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")"
-          }
-        ],
+        "kind": "code",
+        "value": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Watch a planetarium DVD at home\")",
         "code": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Watch a planetarium DVD at home\")"
       },
       "step_15": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "shop = \"open\"\nif shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")"
-          }
-        ],
+        "kind": "code",
+        "value": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Watch a planetarium DVD at home\")",
         "code": "weather = \"sunny\"\nshop = \"open\"\nif weather == \"sunny\":\n    if shop == \"open\":\n        print(\"Buy a star chart and go stargazing\")\nelse:\n    print(\"Watch a planetarium DVD at home\")"
       },
       "5110240505": {
@@ -13074,23 +12804,13 @@
       "code": "def sum(stage1_time, stage2_time):\n    time = stage1_time + stage2_time\n    return time\n# Write your program below this line.\nteamA = sum(37.5, 62.5)\nprint(teamA)"
     },
     "51102502022": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد في الاماكن المخصصة \nstage3_time\nstage3_time\n56.5"
-        }
-      ],
+      "kind": "code",
+      "value": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)",
       "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
     },
     "5110250201": {
-      "kind": "partial",
-      "answers": [
-        {
-          "name": "fitbBlock1",
-          "code": "كتابة الاكواد في الاماكن المخصصة \nstage3_time\nstage3_time\n56.5"
-        }
-      ],
+      "kind": "code",
+      "value": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)",
       "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
     },
     "51102502": {
@@ -13098,7 +12818,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "كتابة الاكواد في الاماكن المخصصة \nstage3_time\nstage3_time\n56.5"
+          "code": "stage3_time\nstage3_time\n56.5"
         }
       ],
       "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
@@ -13108,7 +12828,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "كتابة الكود في السطرين السادس والسابع\nteamB = sum(44, 57, 64)\nprint(teamB)"
+          "code": "teamB = sum(44, 57, 64)\nprint(teamB)"
         }
       ],
       "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)"
@@ -13118,7 +12838,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "كتابة الكود في السطرين السادس والسابع\nteamB = sum(44, 57, 64)\nprint(teamB)"
+          "code": "teamB = sum(44, 57, 64)\nprint(teamB)"
         }
       ],
       "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)"
@@ -13128,7 +12848,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "كتابة الكود في السطرين الثامن والتاسع\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
+          "code": "teamC = sum(42, 63.5, 59)\nprint(teamC)"
         }
       ],
       "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
@@ -13138,7 +12858,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "كتابة الكود في السطرين الثامن والتاسع\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
+          "code": "teamC = sum(42, 63.5, 59)\nprint(teamC)"
         }
       ],
       "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
@@ -13253,7 +12973,7 @@
       "answers": [
         {
           "name": "fitbBlock1",
-          "code": "كتابة الكود في السطرين الرابع والخامس\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
+          "code": "teamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
         }
       ],
       "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
@@ -13425,33 +13145,18 @@
         "code": "def sum(stage1_time, stage2_time):\n    time = stage1_time + stage2_time\n    return time\n# Write your program below this line.\nteamA = sum(37.5, 62.5)\nprint(teamA)"
       },
       "51102502022": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد في الاماكن المخصصة \nstage3_time\nstage3_time\n56.5"
-          }
-        ],
+        "kind": "code",
+        "value": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)",
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
       },
       "02022": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد في الاماكن المخصصة \nstage3_time\nstage3_time\n56.5"
-          }
-        ],
+        "kind": "code",
+        "value": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)",
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
       },
       "5110250201": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد في الاماكن المخصصة \nstage3_time\nstage3_time\n56.5"
-          }
-        ],
+        "kind": "code",
+        "value": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)",
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
       },
       "51102502": {
@@ -13459,19 +13164,14 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الاكواد في الاماكن المخصصة \nstage3_time\nstage3_time\n56.5"
+            "code": "stage3_time\nstage3_time\n56.5"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
       },
       "step_3": {
-        "kind": "partial",
-        "answers": [
-          {
-            "name": "fitbBlock1",
-            "code": "كتابة الاكواد في الاماكن المخصصة \nstage3_time\nstage3_time\n56.5"
-          }
-        ],
+        "kind": "code",
+        "value": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)",
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
       },
       "51102503015": {
@@ -13479,7 +13179,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين السادس والسابع\nteamB = sum(44, 57, 64)\nprint(teamB)"
+            "code": "teamB = sum(44, 57, 64)\nprint(teamB)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)"
@@ -13489,7 +13189,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين السادس والسابع\nteamB = sum(44, 57, 64)\nprint(teamB)"
+            "code": "teamB = sum(44, 57, 64)\nprint(teamB)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)"
@@ -13499,7 +13199,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين السادس والسابع\nteamB = sum(44, 57, 64)\nprint(teamB)"
+            "code": "teamB = sum(44, 57, 64)\nprint(teamB)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)"
@@ -13509,7 +13209,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين السادس والسابع\nteamB = sum(44, 57, 64)\nprint(teamB)"
+            "code": "teamB = sum(44, 57, 64)\nprint(teamB)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)"
@@ -13519,7 +13219,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين الثامن والتاسع\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
+            "code": "teamC = sum(42, 63.5, 59)\nprint(teamC)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
@@ -13529,7 +13229,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين الثامن والتاسع\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
+            "code": "teamC = sum(42, 63.5, 59)\nprint(teamC)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
@@ -13539,7 +13239,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين الثامن والتاسع\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
+            "code": "teamC = sum(42, 63.5, 59)\nprint(teamC)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
@@ -13549,7 +13249,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين الثامن والتاسع\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
+            "code": "teamC = sum(42, 63.5, 59)\nprint(teamC)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)\nteamB = sum(44, 57, 64)\nprint(teamB)\nteamC = sum(42, 63.5, 59)\nprint(teamC)"
@@ -13734,7 +13434,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين الرابع والخامس\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
+            "code": "teamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
@@ -13744,7 +13444,7 @@
         "answers": [
           {
             "name": "fitbBlock1",
-            "code": "كتابة الكود في السطرين الرابع والخامس\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
+            "code": "teamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
           }
         ],
         "code": "def sum(stage1_time, stage2_time, stage3_time):\n    time = stage1_time + stage2_time + stage3_time\n    return time\nteamA = sum(37.5, 62.5, 56.5)\nprint(teamA)"
@@ -14133,8 +13833,8 @@
   },
   "_meta": {
     "course_code": "python_grade2",
-    "course_title": "Python (ثانية ثانوي / بكالوريا)",
+    "course_title": "Python (  / )",
     "version": "4.3.0",
-    "description": "بنك إجابات بايثون المتكامل (الدروس والتحديات والاختبارات) لجميع المستويات من 1 إلى 25"
+    "description": "(  )    1  25"
   }
 }

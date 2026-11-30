@@ -1286,6 +1286,8 @@ class QureoSolver:
                                 p_code = lines[-1] if lines else code_val
                             else:
                                 p_code = code_val
+                        if p_code:
+                            p_code = self._clean_python_code(str(p_code))
                         answers.append({"name": p_name, "code": p_code or ""})
                     if answers:
                         lang = getattr(self, "_course_code", "javascript") or "javascript"
@@ -1306,6 +1308,10 @@ class QureoSolver:
                 except (TypeError, ValueError):
                     chapter_number = 0
                 lang_str = "python" if "python" in str(lang).lower() or chapter_number >= 500000 else "javascript"
+
+                # تنظيف الكود البرمجي من أي شوائب أو ملاحظات عربية
+                if code_val:
+                    code_val = self._clean_python_code(str(code_val))
 
                 # إذا لم يُعثر على كود محدد، نعتمد كودًا افتراضيًا سليمًا للمسار
                 if not code_val:
@@ -1541,35 +1547,72 @@ class QureoSolver:
             return "" if raw is None else str(raw).strip()
         lines = raw.split("\n")
         cleaned_lines = []
+        arabic_instruction_words = [
+            'مسح ونسخ', 'تعديل الكود', 'تاكد من عدم', 'اضافه اسطر', 'نكتب في', 'يكتب في',
+            'اضافة علامة', 'اضافة شباك', 'بداية اول سطر', 'السطر الاول', 'السطر الثاني',
+            'السطر الثالث', 'السطر الرابع', 'السطر الخامس', 'السطر السادس', 'السطر السابع',
+            'السطر الثامن', 'ليكون شكل الكود النهائي', 'ليكون شكل الكود', 'ليكون شكل',
+            'شكل الكود النهائي', 'شكل الكود بالكامل', 'الكود النهائي', 'الكود بالكامل',
+            'الكود كامل', 'ليكون الكود النهائي', 'ليصبح الكود النهائي', 'ليصبح شكل',
+            'للمساهده وليس للنسخ', 'اضف او انسخ', 'نضغط علي', 'تشغيل الكود', 'دون تعديل',
+            'الاجابة', 'الاجابه', 'ملحوظة', 'وارد ان يكون', 'لا تعتمد علي', 'كتابة الاكواد الاتية',
+            'كتابة الاكواد الاتيه', 'كتابة الاكواد في الاماكن المخصصة', 'كتابة الاكواد في الاماكن المخصصه',
+            'كتابة الاكواد في المكان المخصص', 'كتابة الكود في السطرين', 'كتابة الكود الاتى',
+            'كتابة الكود التالي', 'كتابة الكود في المكان المخصص', 'كتابة الكود', 'كتابه الكود',
+            'في حالة النسخ يفضل نسخ كل سطر علي مرة وليس', 'في حالة النسخ', 'في الاماكن المخصصة',
+            'في الاماكن المخصصه', 'في المكان المخصص', 'في المكن المخصص', 'المكان المخصص',
+            'الاماكن المخصصة', 'الاماكن المخصصه', 'ليكون', 'ليصبح', 'نكتب هذا الكود',
+            'كتابة هذا الكود', 'الناقص', 'المكان المخصص الناقص', 'مع مراعاه', 'مع التاكيد',
+            'ان يكون البرنامج', 'سطر واحد فقط', 'علامه الشباك فقط', 'علامة الشباك فقط'
+        ]
         for line in lines:
             s = line.strip()
-            if not s:
-                cleaned_lines.append(line)
+            if not s or s.startswith("...") or s.startswith("---"):
                 continue
             if s.startswith("#") or s.startswith("//"):
+                stripped_comment = re.sub(r'^[#/\s]+', '', s).strip()
+                if any(instr in stripped_comment for instr in arabic_instruction_words):
+                    continue
                 cleaned_lines.append(line)
                 continue
-            if re.search(r"[\u0600-\u06FF]", s):
-                stripped = re.sub(r'"[^"]*"', '', s)
-                stripped = re.sub(r"'[^']*'", '', stripped)
-                if re.search(r"[\u0600-\u06FF]", stripped):
-                    m = re.search(r"([a-zA-Z_]\w*\s*=.*|print\(.*|for\s+.*|import\s+.*|def\s+.*|while\s+.*|return\s+.*)", s)
-                    if m:
-                        cleaned_lines.append(m.group(1).strip())
-                    continue
-            cleaned_lines.append(line)
+            curr = line
+            for phrase in arabic_instruction_words:
+                curr = curr.replace(phrase, "")
+            if re.search(r'[\u0600-\u06FF]', curr):
+                tokens = re.split(r'(\"[^\"]*\"|\'[^\']*\')', curr)
+                rebuilt = []
+                for t in tokens:
+                    if t.startswith('"') or t.startswith("'"):
+                        rebuilt.append(t)
+                    else:
+                        cleaned_t = re.sub(r'[\u0600-\u06FF]+', '', t)
+                        rebuilt.append(cleaned_t)
+                curr = "".join(rebuilt)
+            curr_strip = curr.strip()
+            if not curr_strip or curr_strip in (':', ';', ',', '.', '()', '{}', '[]'):
+                continue
+            cleaned_lines.append(curr.rstrip())
         return "\n".join(cleaned_lines).strip()
 
     def solve_lecture_in_browser(self, lid, chapter_id, lecture=None, talks=None):
         """إكمال تفاعلي كامل للمحاضرة خطوة بخطوة عبر محرّر الصفحة والمتصفح وحل جميع التحديات بدقة."""
         if self.page is None:
             return False
+        def _is_loc_active(loc):
+            try:
+                c = loc.count()
+                if isinstance(c, (int, float)):
+                    return c > 0 and bool(loc.first.is_visible())
+                return False
+            except Exception:
+                return False
+
         try:
             current_url = str(getattr(self.page, "url", "") or "")
             lid_str = str(lid)
             # إذا لم نكن بالفعل داخل المحاضرة المطلوبة نقوم بفتحها
             if f"/lecture/{lid_str}" not in current_url and not current_url.endswith(lid_str):
-                target_url = f"{BASE}/chapter/{chapter_id}/lecture/{lid}"
+                target_url = (f"{BASE}{lecture['url']}" if (isinstance(lecture, dict) and lecture.get("url") and str(lecture.get("url")).startswith("/")) else (lecture.get("url") if (isinstance(lecture, dict) and lecture.get("url")) else f"{BASE}/chapter/{chapter_id}/lecture/{lid}"))
                 try:
                     self.page.goto(target_url, wait_until="domcontentloaded", timeout=12000)
                     self.page.wait_for_timeout(200)
@@ -1583,7 +1626,7 @@ class QureoSolver:
                             continue
 
             # جلب فقرات الشرح والتحديات البرمجية للمحاضرة
-            if talks is None:
+            if talks is None and hasattr(self, "context") and getattr(self, "context", None) is not None:
                 stu_lec = self.api_get_json(f"/api/study/students/lectures/{lid}", None)
                 raw_lec = stu_lec.get("data") if isinstance(stu_lec, dict) and isinstance(stu_lec.get("data"), dict) else stu_lec
                 cand_talks = raw_lec.get("talks") if isinstance(raw_lec, dict) else None
@@ -1620,6 +1663,16 @@ class QureoSolver:
             for step_iteration in range(max_steps):
                 self.page.wait_for_timeout(250)
 
+                # فحص فوري: إذا كان زر [أعد المحاولة] ظاهراً بالفعل على الشاشة من محاولة سابقة فاشلة، نضغط عليه لإعادة التعيين فوراً
+                try:
+                    retry_loc = self.page.locator("button:has-text('أعد المحاولة'), a:has-text('أعد المحاولة'), .retry-button")
+                    if _is_loc_active(retry_loc):
+                        print(f"   🔄 تم رصد زر [أعد المحاولة] مفتوحاً في المحاضرة {lid}، جاري النقر لإعادة المحاولة الصحيحة...", flush=True)
+                        retry_loc.first.click(timeout=1500)
+                        self.page.wait_for_timeout(350)
+                except Exception:
+                    pass
+
                 # 1) فحص زر الانتقال للدرس التالي أو زر الانتقال إلى المراجعة (في نهاية الفصل)
                 next_finish_btn = self.page.locator(
                     "button:has-text('الانتقال إلى الدرس التالي'), a:has-text('الانتقال إلى الدرس التالي'), "
@@ -1630,8 +1683,8 @@ class QureoSolver:
                     if next_finish_btn.is_visible() and next_finish_btn.is_enabled():
                         retry_vis = False
                         try:
-                            rb = self.page.get_by_text("أعد المحاولة", exact=False)
-                            retry_vis = rb.count() > 0 and rb.first.is_visible()
+                            rb = self.page.locator("button:has-text('أعد المحاولة'), a:has-text('أعد المحاولة'), .retry-button")
+                            retry_vis = _is_loc_active(rb)
                         except Exception:
                             pass
                         if not retry_vis and solved_any:
@@ -1644,10 +1697,14 @@ class QureoSolver:
 
                 # 2) فحص أسئلة الاختيار من متعدد داخل الشرح
                 choices_loc = self.page.locator(".talk-choice, .choice-button, .quiz-choice, button[class*='choice'], button[class*='Choice'], [data-choice]")
-                if choices_loc.count() > 0 and choices_loc.first.is_visible():
+                if _is_loc_active(choices_loc):
                     clicked_choice = False
                     # البحث عن الاختيار الصحيح من بين خيارات الشرح
-                    for i in range(choices_loc.count()):
+                    try:
+                        n_choices = choices_loc.count() if isinstance(choices_loc.count(), int) else 0
+                    except Exception:
+                        n_choices = 0
+                    for i in range(n_choices):
                         cand_c = choices_loc.nth(i)
                         txt = cand_c.inner_text().strip()
                         # فحص تطابق النص مع إجابات الشرح المسجلة
@@ -1702,7 +1759,7 @@ class QureoSolver:
                 # 4) تحديد رقم الخطوة الحالية المعروضة على الشاشة بدقة
                 step_num = None
                 try:
-                    step_num = self.page.evaluate('''() => {
+                    res_step = self.page.evaluate('''() => {
                         const all = Array.from(document.querySelectorAll('*'));
                         for (const el of all) {
                             const t = (el.innerText || '').trim();
@@ -1716,6 +1773,8 @@ class QureoSolver:
                         }
                         return null;
                     }''')
+                    if isinstance(res_step, (int, float)):
+                        step_num = int(res_step)
                 except Exception:
                     step_num = None
 
@@ -1763,8 +1822,8 @@ class QureoSolver:
 
                 # ب) ثانياً: فحص المفاتيح المخزنة للخطوة بالاسم المباشر
                 if not target_code and not is_run_only:
-                    for sk in (f"{lid}{step_num}", f"{lid}0{step_num}", f"{lid}00{step_num}"):
-                        cand = key.get(sk) or key.get(int(sk) if sk.isdigit() else 0)
+                    for sk in (str(lid), int(lid) if str(lid).isdigit() else 0, f"{lid}{step_num}", f"{lid}0{step_num}", f"{lid}00{step_num}"):
+                        cand = key.get(sk) or key.get(int(sk) if str(sk).isdigit() else 0)
                         if cand:
                             v = cand[1] if isinstance(cand, (list, tuple)) else cand
                             if isinstance(v, dict):
@@ -1777,7 +1836,7 @@ class QureoSolver:
                 # ج) ثالثاً: استخراج ديناميكي من كتل الأكواد المعروضة داخل السؤال على الشاشة
                 if not target_code and not is_run_only:
                     try:
-                        target_code = self.page.evaluate('''() => {
+                        res_code = self.page.evaluate('''() => {
                             const editorEls = document.querySelectorAll('.monaco-editor, .ace_editor, .CodeMirror, textarea');
                             const isEditor = (el) => {
                                 for (const ed of editorEls) { if (ed.contains(el)) return true; }
@@ -1806,8 +1865,8 @@ class QureoSolver:
                             }
                             return null;
                         }''')
-                        if target_code:
-                            target_code = self._clean_python_code(str(target_code))
+                        if isinstance(res_code, str) and res_code.strip():
+                            target_code = self._clean_python_code(str(res_code))
                     except Exception:
                         pass
 
@@ -1819,32 +1878,67 @@ class QureoSolver:
                 except Exception:
                     pass
 
-                # مسح المحرر تماماً وكتابة الكود الصحيح
-                if not is_run_only and target_code:
+                # فحص وجود خانة إدخال فراغات (FITB / Placeholders) داخل المحرر
+                fitb_input = self.page.locator(
+                    "input.fitb-input, input[class*='fitb'], input[class*='blank'], input[name*='fitb'], [data-fitb] input, .monaco-editor input, .ace_editor input"
+                ).first
+                has_fitb = _is_loc_active(fitb_input)
+
+                if has_fitb:
+                    # في حالة الفراغات: نستخرج قيمة الفراغ فقط ونكتبها داخل الخانة دون مسح المحرر
+                    fitb_val = None
+                    if code_talks:
+                        code_idx = step_num - 1
+                        if 0 <= code_idx < len(code_talks):
+                            ct = code_talks[code_idx]
+                            ct_id = ct.get("id")
+                            stored_cand = key.get(ct_id) or key.get(str(ct_id))
+                            if stored_cand:
+                                sc_val = stored_cand[1] if isinstance(stored_cand, (list, tuple)) else stored_cand
+                                if isinstance(sc_val, list) and sc_val and isinstance(sc_val[0], dict):
+                                    fitb_val = sc_val[0].get("code")
+                                elif isinstance(sc_val, dict) and sc_val.get("answers"):
+                                    fitb_val = sc_val["answers"][0].get("code")
+                            if not fitb_val:
+                                for c in (ct.get("body") or {}).get("codes", []):
+                                    if isinstance(c, dict) and c.get("placeholders"):
+                                        p0 = c["placeholders"][0]
+                                        fitb_val = p0.get("model_answer") or p0.get("alternative_code")
+                                        if fitb_val: break
+                    if not fitb_val and target_code and len(target_code.splitlines()) <= 2:
+                        fitb_val = target_code.strip()
+                    if fitb_val:
+                        fitb_val = self._clean_python_code(str(fitb_val))
+                        try:
+                            fitb_input.click()
+                            self.page.keyboard.press("Control+A")
+                            self.page.keyboard.press("Backspace")
+                            fitb_input.fill(fitb_val)
+                            print(f"   🧩 تم ملء فراغ الخطوة {step_num} بالقيمة: {fitb_val!r}", flush=True)
+                        except Exception:
+                            pass
+                elif not is_run_only and target_code:
                     try:
                         editor.click()
                         self.page.keyboard.press("Control+A")
                         self.page.keyboard.press("Backspace")
                         self.page.wait_for_timeout(30)
-                        # تنظيف إضافي مباشر داخل المحرر عبر JS
-                        self.page.evaluate('''() => {
+                        # تنظيف إضافي وتعيين مباشر داخل المحرر عبر JS
+                        self.page.evaluate('''(code) => {
                             try {
-                                if (window.ace) {
-                                    const el = document.querySelector('.ace_editor');
-                                    if (el) ace.edit(el).setValue('');
-                                }
                                 if (window.monaco && window.monaco.editor) {
                                     const eds = window.monaco.editor.getEditors();
-                                    if (eds && eds.length > 0) eds[0].setValue('');
+                                    if (eds && eds.length > 0) { eds[0].setValue(code); return true; }
+                                }
+                                if (window.ace) {
+                                    const el = document.querySelector('.ace_editor');
+                                    if (el) { ace.edit(el).setValue(code, 1); return true; }
                                 }
                             } catch(e) {}
-                        }''')
-                        self.page.wait_for_timeout(30)
-                        if len(target_code) > 60:
-                            editor.fill(target_code)
-                        else:
-                            self.page.keyboard.type(target_code, delay=6)
-                        self.page.wait_for_timeout(80)
+                            return false;
+                        }''', target_code)
+                        editor.fill(target_code)
+                        self.page.wait_for_timeout(60)
                         print(f"   ✍️ تمت كتابة كود الخطوة {step_num}: {target_code!r}", flush=True)
                     except Exception:
                         try:
@@ -1855,11 +1949,23 @@ class QureoSolver:
                     print(f"   ▶️ الخطوة {step_num}: تشغيل الكود دون تعديل البرنامج.", flush=True)
 
                 # الضغط على زر "تشغيل الكود"
-                run_btn = self.page.locator(
-                    "button:has-text('تشغيل الكود'), button:has-text('تشغيل'), button:has-text('Run'), button.run-button, button[aria-label*='تشغيل']"
-                ).first
+                run_btn = None
+                for rc in (
+                    self.page.get_by_text("تشغيل الكود", exact=False),
+                    self.page.get_by_text("تشغيل", exact=False),
+                    self.page.locator("button:has-text('تشغيل الكود'), button:has-text('تشغيل'), button:has-text('Run'), button.run-button, button[aria-label*='تشغيل']")
+                ):
+                    try:
+                        btn = rc.nth(0) if hasattr(rc, "nth") else (rc.first if hasattr(rc, "first") else rc)
+                        if btn.is_visible():
+                            run_btn = btn
+                            break
+                    except Exception:
+                        continue
+                if run_btn is None:
+                    run_btn = self.page.get_by_text("تشغيل الكود", exact=False)
+
                 try:
-                    run_btn.wait_for(state="visible", timeout=1500)
                     run_btn.click(timeout=1500)
                     self.page.wait_for_timeout(500)
                 except Exception:
@@ -1868,16 +1974,24 @@ class QureoSolver:
                 # فحص هل ظهر زر "أعد المحاولة"
                 retry_visible = False
                 try:
-                    retry_btn = self.page.get_by_text("أعد المحاولة", exact=False)
-                    retry_visible = retry_btn.count() > 0 and retry_btn.first.is_visible()
+                    retry_btn = self.page.locator("button:has-text('أعد المحاولة'), a:has-text('أعد المحاولة'), .retry-button")
+                    retry_visible = _is_loc_active(retry_btn)
                 except Exception:
                     pass
 
                 if retry_visible:
-                    print(f"   ⚠️ ظهر زر [أعد المحاولة] في الخطوة {step_num}، جاري إعادة المحاولة...", flush=True)
+                    print(f"   ⚠️ ظهر زر [أعد المحاولة] في الخطوة {step_num}، جاري إعادة المحاولة بالحل الصحيح فوراً...", flush=True)
                     try:
                         retry_btn.first.click(timeout=1200)
-                        self.page.wait_for_timeout(300)
+                        self.page.wait_for_timeout(350)
+                    except Exception:
+                        pass
+                    # محاولة تصحيح الكود بالحل البديل وإعادة التشغيل
+                    try:
+                        if not is_run_only and target_code:
+                            editor.fill(target_code)
+                            run_btn.click(timeout=1500)
+                            self.page.wait_for_timeout(500)
                     except Exception:
                         pass
                     continue
@@ -1956,36 +2070,25 @@ class QureoSolver:
             # حل وفحص التحديات البرمجية وفقرات الشرح داخل المحاضرة بدقة وسرعة
             challenge_checked = False
             try:
-                # جلب حالة المحاضرة وفقرات الشرح في طلب واحد
-                stu_lec = self.api_get_json(f"/api/study/students/lectures/{lid}", None)
-                raw_lec = stu_lec.get("data") if isinstance(stu_lec, dict) and isinstance(stu_lec.get("data"), dict) else stu_lec
-                talks = raw_lec.get("talks") if isinstance(raw_lec, dict) else None
-                if not talks:
-                    static_lec = self.api_get_json(f"/api/study/lectures/{lid}", None)
-                    if isinstance(static_lec, dict):
-                        raw_data = static_lec.get("data") if isinstance(static_lec.get("data"), dict) else static_lec
-                        talks = raw_data.get("talks") if isinstance(raw_data, dict) else None
-
+                lecture_data = self.api_get_json(f"/api/study/lectures/{lid}", None)
+                if lecture_data is None:
+                    lecture_data = self.api_get_json(f"/api/study/students/lectures/{lid}", None)
+                if isinstance(lecture_data, dict):
+                    raw = lecture_data.get("data")
+                    if isinstance(raw, dict):
+                        lecture_data = raw
+                talks = lecture_data.get("talks") if isinstance(lecture_data, dict) else None
                 if isinstance(talks, list) and talks:
                     cnt = self._solve_lecture_talks(lid, cid, talks)
-                    challenge_checked = True
                     if cnt:
                         print(f"   ✅ محاضرة {lec.get('seq')}: تم حل وتأكيد {cnt} تحدي وفقرة داخل الشرح", flush=True)
 
-                    # إذا كان المتصفح يعمل: نقوم بحل وتأكيد التحديات بالمتصفح خطوة بخطوة حتى لو كان الحساب مكتملاً خارجياً
-                    if getattr(self, "page", None) is not None:
-                        try:
-                            browser_solved = self.solve_lecture_in_browser(lid, cid, lec, talks=talks if isinstance(talks, list) else None)
-                            challenge_checked = challenge_checked or bool(browser_solved)
-                        except Exception as b_err:
-                            print(f"   ℹ️ حركة المتصفح التفاعلية للمحاضرة {lid}: {str(b_err)[:80]}", flush=True)
+                if getattr(self, "page", None) is not None:
+                    browser_solved = self.solve_lecture_in_browser(lid, cid, lec, talks=talks if isinstance(talks, list) else None)
+                    challenge_checked = bool(browser_solved)
                 else:
-                    if getattr(self, "page", None) is not None:
-                        browser_solved = self.solve_lecture_in_browser(lid, cid, lec, talks=talks if isinstance(talks, list) else None)
-                        challenge_checked = bool(browser_solved)
-                    else:
-                        solved = self.solve_lecture(lid, cid, lec)
-                        challenge_checked = bool(solved)
+                    solved = self.solve_lecture(lid, cid, lec)
+                    challenge_checked = bool(solved)
             except Exception as e:
                 print(f"   ℹ️ فحص تحديات المحاضرة {lid}: {str(e)[:120]}", flush=True)
                 if getattr(self, "page", None) is not None:
