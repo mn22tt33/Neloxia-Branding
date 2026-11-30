@@ -2392,6 +2392,7 @@
   if (!API_BASE_CANDIDATES.length) API_BASE_CANDIDATES = ["https://api.quizora.online"];
 
   function rememberTunnelBase(value){
+    if (isOfficialSite) return false;
     try {
       var url = new URL(value);
       if (url.protocol !== "https:" ||
