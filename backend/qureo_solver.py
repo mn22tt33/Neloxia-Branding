@@ -1118,8 +1118,10 @@ class QureoSolver:
                 if existing_ans:
                     ev = existing_ans if not isinstance(existing_ans, dict) else (existing_ans.get("choice_question") or existing_ans.get("choice_survey") or existing_ans.get("value"))
                     if ev is not None:
-                        solved_count += 1
-                        continue
+                        # إذا كان الاختيار المحفوظ يطابق الخيار الصحيح المحدد، نتخطاه، وإلا نعيد حله بالخيار الصحيح
+                        if selected_val and str(ev).strip() == str(selected_val).strip():
+                            solved_count += 1
+                            continue
 
                 selected_val = None
                 # أ) فحص بنك الإجابات المخزن أولاً (إجابات المستخدم المعتمدة)
@@ -1182,7 +1184,8 @@ class QureoSolver:
                     ev = existing_ans if not isinstance(existing_ans, dict) else (existing_ans.get("try") or existing_ans.get("try_partial"))
                     if ev is not None:
                         ans_code = ev.get("answer") or ev.get("code") or ev.get("answers") if isinstance(ev, dict) else ev
-                        if ans_code:
+                        # إذا كان الكود المحفوظ يطابق تماماً كود الحل المطلوب، نعتبره مكتملاً، وإلا نقوم بتصحيحه
+                        if ans_code and code_val and str(ans_code).strip() == str(code_val).strip():
                             solved_count += 1
                             continue
 
@@ -1663,16 +1666,6 @@ class QureoSolver:
             for step_iteration in range(max_steps):
                 self.page.wait_for_timeout(250)
 
-                # فحص فوري: إذا كان زر [أعد المحاولة] ظاهراً بالفعل على الشاشة من محاولة سابقة فاشلة، نضغط عليه لإعادة التعيين فوراً
-                try:
-                    retry_loc = self.page.locator("button:has-text('أعد المحاولة'), a:has-text('أعد المحاولة'), .retry-button")
-                    if _is_loc_active(retry_loc):
-                        print(f"   🔄 تم رصد زر [أعد المحاولة] مفتوحاً في المحاضرة {lid}، جاري النقر لإعادة المحاولة الصحيحة...", flush=True)
-                        retry_loc.first.click(timeout=1500)
-                        self.page.wait_for_timeout(350)
-                except Exception:
-                    pass
-
                 # 1) فحص زر الانتقال للدرس التالي أو زر الانتقال إلى المراجعة (في نهاية الفصل)
                 next_finish_btn = self.page.locator(
                     "button:has-text('الانتقال إلى الدرس التالي'), a:has-text('الانتقال إلى الدرس التالي'), "
@@ -1680,18 +1673,11 @@ class QureoSolver:
                     "button:has-text('الانتقال إلى الاختبار'), a:has-text('الانتقال إلى الاختبار')"
                 ).first
                 try:
-                    if next_finish_btn.is_visible() and next_finish_btn.is_enabled():
-                        retry_vis = False
-                        try:
-                            rb = self.page.locator("button:has-text('أعد المحاولة'), a:has-text('أعد المحاولة'), .retry-button")
-                            retry_vis = _is_loc_active(rb)
-                        except Exception:
-                            pass
-                        if not retry_vis and solved_any:
-                            btn_text = next_finish_btn.inner_text().strip()
-                            next_finish_btn.click(timeout=1500)
-                            print(f"   ⏭️ اكتملت كافة خطوات المحاضرة {lid} وتم النقر على [{btn_text}].", flush=True)
-                            return True
+                    if solved_any and next_finish_btn.is_visible() and next_finish_btn.is_enabled():
+                        btn_text = next_finish_btn.inner_text().strip()
+                        next_finish_btn.click(timeout=1500)
+                        print(f"   ⏭️ اكتملت كافة خطوات المحاضرة {lid} وتم النقر على [{btn_text}].", flush=True)
+                        return True
                 except Exception:
                     pass
 
@@ -1699,7 +1685,6 @@ class QureoSolver:
                 choices_loc = self.page.locator(".talk-choice, .choice-button, .quiz-choice, button[class*='choice'], button[class*='Choice'], [data-choice]")
                 if _is_loc_active(choices_loc):
                     clicked_choice = False
-                    # البحث عن الاختيار الصحيح من بين خيارات الشرح
                     try:
                         n_choices = choices_loc.count() if isinstance(choices_loc.count(), int) else 0
                     except Exception:
@@ -1707,7 +1692,6 @@ class QureoSolver:
                     for i in range(n_choices):
                         cand_c = choices_loc.nth(i)
                         txt = cand_c.inner_text().strip()
-                        # فحص تطابق النص مع إجابات الشرح المسجلة
                         matched = False
                         for ct in choice_talks:
                             tid = ct.get("id")
@@ -1749,7 +1733,7 @@ class QureoSolver:
 
                 if not editor.is_visible():
                     try:
-                        if next_finish_btn.is_visible():
+                        if next_finish_btn.is_visible() and next_finish_btn.is_enabled():
                             next_finish_btn.click(timeout=1500)
                             return True
                     except Exception:
@@ -1781,9 +1765,42 @@ class QureoSolver:
                 if step_num is None:
                     step_num = step_iteration + 1
 
-                # 5) استخراج الكود المطلوب لهذه الخطوة تحديداً
+                # 5) قراءة حالة الصفحة والحوار الحالي
+                body_txt = ""
+                try:
+                    body_txt = self.page.locator("body").inner_text()
+                except Exception:
+                    pass
+
+                # فحص زر التالي / الخطوة التالية
+                next_step_btn = None
+                for n_lbl in ("التالي", "الخطوة التالية", "متابعة", "Next"):
+                    cand = self.page.locator(f"button:has-text('{n_lbl}'), a:has-text('{n_lbl}')").first
+                    try:
+                        if cand.is_visible() and cand.is_enabled():
+                            next_step_btn = cand
+                            break
+                    except Exception:
+                        pass
+
+                has_success_dialogue = any(w in body_txt for w in ("هذا صحيح", "ممتاز", "أحسنت", "صحيح", "تمت الطباعة بنجاح"))
+                has_error_dialogue = any(w in body_txt for w in ("لم تتم الطباعة", "حاول مرة أخرى", "لم تنجح", "خطأ", "غير صحيح"))
+
+                # إذا كانت الخطوة محلولة بنجاح مسبقاً (زر التالي نشط ورد المعلم إيجابي ولا يوجد خطأ):
+                # نضغط على التالي فوراً دون إعادة كتابة ولا ضغط "أعد المحاولة"
+                if next_step_btn and has_success_dialogue and not has_error_dialogue:
+                    try:
+                        next_step_btn.click(timeout=1200)
+                        self.page.wait_for_timeout(300)
+                        solved_any = True
+                        print(f"   ⏩ الخطوة {step_num} محلولة بنجاح مسبقاً، تم الانتقال للخطوة التالية.", flush=True)
+                        continue
+                    except Exception:
+                        pass
+
+                # 6) استخراج الكود المطلوب لهذه الخطوة تحديداً
                 target_code = None
-                is_run_only = False
+                is_run_only = ("دون تعديل البرنامج" in body_txt or "دون تعديل الكود" in body_txt or "دون تعديل" in body_txt)
 
                 # أ) أولاً: البحث في قائمة code_talks بالترتيب المطابق لرقم الخطوة
                 if code_talks:
@@ -1792,11 +1809,10 @@ class QureoSolver:
                         ct = code_talks[code_idx]
                         ct_id = ct.get("id")
                         ct_body = ct.get("body") if isinstance(ct.get("body"), dict) else {}
-                        # فحص البنك المخزن لهذا الـ talk
                         stored_val = key.get(ct_id) or key.get(str(ct_id))
                         if not stored_val:
-                            for sk in (f"{lid}{step_num}", f"{lid}0{step_num}"):
-                                stored_val = key.get(sk) or key.get(int(sk) if sk.isdigit() else 0)
+                            for sk in (f"{lid}_step_{step_num}", f"{lid}_{step_num}", f"{lid}{step_num}", f"{lid}0{step_num}"):
+                                stored_val = key.get(sk) or key.get(int(sk) if str(sk).isdigit() else 0)
                                 if stored_val: break
                         if stored_val:
                             v = stored_val[1] if isinstance(stored_val, (list, tuple)) else stored_val
@@ -1805,7 +1821,6 @@ class QureoSolver:
                                 v = v.get("value") or v.get("code") or ""
                             if v and str(v).strip():
                                 target_code = self._clean_python_code(str(v))
-                        # فحص كائن codes من المنصة مباشرة
                         if not target_code and not is_run_only:
                             for c in ct_body.get("codes", []):
                                 if isinstance(c, dict):
@@ -1820,9 +1835,12 @@ class QureoSolver:
                                         target_code = self._clean_python_code(str(ans))
                                         break
 
-                # ب) ثانياً: فحص المفاتيح المخزنة للخطوة بالاسم المباشر
+                # ب) ثانياً: فحص المفاتيح المخزنة للخطوة بالاسم المباشر والترتيب الرقمي
                 if not target_code and not is_run_only:
-                    for sk in (str(lid), int(lid) if str(lid).isdigit() else 0, f"{lid}{step_num}", f"{lid}0{step_num}", f"{lid}00{step_num}"):
+                    for sk in (
+                        f"{lid}_step_{step_num}", f"{lid}_{step_num}", f"{lid}{step_num}", f"{lid}0{step_num}", f"{lid}00{step_num}",
+                        str(lid), int(lid) if str(lid).isdigit() else 0
+                    ):
                         cand = key.get(sk) or key.get(int(sk) if str(sk).isdigit() else 0)
                         if cand:
                             v = cand[1] if isinstance(cand, (list, tuple)) else cand
@@ -1833,7 +1851,22 @@ class QureoSolver:
                                 target_code = self._clean_python_code(str(v))
                                 break
 
-                # ج) ثالثاً: استخراج ديناميكي من كتل الأكواد المعروضة داخل السؤال على الشاشة
+                # ج) ثالثاً: مطابقة المفاتيح التي تبدأ برقم المحاضرة مرتبة
+                if not target_code and not is_run_only:
+                    lid_str = str(lid)
+                    matched_keys = sorted([k for k in key.keys() if str(k).startswith(lid_str) and not str(k).startswith("_obj_") and len(str(k)) > len(lid_str)])
+                    if matched_keys and 0 <= (step_num - 1) < len(matched_keys):
+                        cand_k = matched_keys[step_num - 1]
+                        cand = key.get(cand_k)
+                        if cand:
+                            v = cand[1] if isinstance(cand, (list, tuple)) else cand
+                            if isinstance(v, dict):
+                                if v.get("run_only"): is_run_only = True
+                                v = v.get("value") or v.get("code") or ""
+                            if v and str(v).strip():
+                                target_code = self._clean_python_code(str(v))
+
+                # د) رابعاً: استخراج ديناميكي من كتل الأكواد المعروضة داخل السؤال على الشاشة
                 if not target_code and not is_run_only:
                     try:
                         res_code = self.page.evaluate('''() => {
@@ -1842,8 +1875,6 @@ class QureoSolver:
                                 for (const ed of editorEls) { if (ed.contains(el)) return true; }
                                 return false;
                             };
-                            
-                            // فحص كتل الأكواد
                             const blocks = Array.from(document.querySelectorAll('pre, code, [class*="code"], [class*="sample"], [class*="example"], [class*="snippet"]'));
                             for (const b of blocks) {
                                 if (isEditor(b)) continue;
@@ -1852,7 +1883,6 @@ class QureoSolver:
                                     return t;
                                 }
                             }
-                            // فحص زر نسخ النص
                             const copyBtns = Array.from(document.querySelectorAll('button, div, span')).filter(el => (el.innerText || '').includes('نسخ النص'));
                             for (const cb of copyBtns) {
                                 const t = cb.innerText.trim();
@@ -1870,22 +1900,56 @@ class QureoSolver:
                     except Exception:
                         pass
 
-                # فحص هل السؤال يطلب فقط "تشغيل الكود دون تعديل"
+                # 7) فحص زر تشغيل الكود ومعرفة هل هو معطّل من محاولة سابقة
+                run_btn = None
+                for rc in (
+                    self.page.get_by_text("تشغيل الكود", exact=False),
+                    self.page.get_by_text("تشغيل", exact=False),
+                    self.page.locator("button:has-text('تشغيل الكود'), button:has-text('تشغيل'), button:has-text('Run'), button.run-button, button[aria-label*='تشغيل']")
+                ):
+                    try:
+                        btn = rc.nth(0) if hasattr(rc, "nth") else (rc.first if hasattr(rc, "first") else rc)
+                        if btn.is_visible():
+                            run_btn = btn
+                            break
+                    except Exception:
+                        continue
+                if run_btn is None:
+                    run_btn = self.page.get_by_text("تشغيل الكود", exact=False)
+
+                run_is_disabled = False
                 try:
-                    body_txt = self.page.locator("body").inner_text()
-                    if "دون تعديل البرنامج" in body_txt or "دون تعديل الكود" in body_txt or "دون تعديل" in body_txt:
-                        is_run_only = True
+                    dis_val = run_btn.is_disabled()
+                    if isinstance(dis_val, bool):
+                        run_is_disabled = dis_val
+                    cls_attr = str(run_btn.get_attribute("class") or "").lower()
+                    aria_dis = str(run_btn.get_attribute("aria-disabled") or "").lower()
+                    if "disabled" in cls_attr or aria_dis == "true":
+                        run_is_disabled = True
                 except Exception:
                     pass
 
-                # فحص وجود خانة إدخال فراغات (FITB / Placeholders) داخل المحرر
+                # 8) فحص هل السؤال تم حله بشكل خاطئ سابقاً ويتطلب ضغط [أعد المحاولة] لفك قفله
+                # زر [أعد المحاولة] موجود دائماً أعلى الشاشة. لا نضغط عليه إلا إذا:
+                # أ) ظهر رد يفيد الخطأ مثل "لم تتم الطباعة" أو "حاول مرة أخرى".
+                # ب) أو كان زر "تشغيل الكود" معطلاً ومقفولاً من تشغيل سابق خاطئ.
+                retry_loc = self.page.locator("button:has-text('أعد المحاولة'), a:has-text('أعد المحاولة'), .retry-button")
+                needs_unlock = has_error_dialogue or run_is_disabled
+                if needs_unlock and _is_loc_active(retry_loc):
+                    print(f"   🔄 رصد قفل/خطأ سابق في الخطوة {step_num}، جاري النقر على [أعد المحاولة] لفك القفل وإدخال الكود الصحيح...", flush=True)
+                    try:
+                        retry_loc.first.click(timeout=1500)
+                        self.page.wait_for_timeout(350)
+                    except Exception:
+                        pass
+
+                # 9) فحص خانة إدخال فراغات (FITB / Placeholders)
                 fitb_input = self.page.locator(
                     "input.fitb-input, input[class*='fitb'], input[class*='blank'], input[name*='fitb'], [data-fitb] input, .monaco-editor input, .ace_editor input"
                 ).first
                 has_fitb = _is_loc_active(fitb_input)
 
                 if has_fitb:
-                    # في حالة الفراغات: نستخرج قيمة الفراغ فقط ونكتبها داخل الخانة دون مسح المحرر
                     fitb_val = None
                     if code_talks:
                         code_idx = step_num - 1
@@ -1923,7 +1987,6 @@ class QureoSolver:
                         self.page.keyboard.press("Control+A")
                         self.page.keyboard.press("Backspace")
                         self.page.wait_for_timeout(30)
-                        # تنظيف إضافي وتعيين مباشر داخل المحرر عبر JS
                         self.page.evaluate('''(code) => {
                             try {
                                 if (window.monaco && window.monaco.editor) {
@@ -1948,68 +2011,21 @@ class QureoSolver:
                 elif is_run_only:
                     print(f"   ▶️ الخطوة {step_num}: تشغيل الكود دون تعديل البرنامج.", flush=True)
 
-                # الضغط على زر "تشغيل الكود"
-                run_btn = None
-                for rc in (
-                    self.page.get_by_text("تشغيل الكود", exact=False),
-                    self.page.get_by_text("تشغيل", exact=False),
-                    self.page.locator("button:has-text('تشغيل الكود'), button:has-text('تشغيل'), button:has-text('Run'), button.run-button, button[aria-label*='تشغيل']")
-                ):
-                    try:
-                        btn = rc.nth(0) if hasattr(rc, "nth") else (rc.first if hasattr(rc, "first") else rc)
-                        if btn.is_visible():
-                            run_btn = btn
-                            break
-                    except Exception:
-                        continue
-                if run_btn is None:
-                    run_btn = self.page.get_by_text("تشغيل الكود", exact=False)
-
+                # 10) الضغط على زر "تشغيل الكود"
                 try:
                     run_btn.click(timeout=1500)
-                    self.page.wait_for_timeout(500)
+                    self.page.wait_for_timeout(600)
                 except Exception:
                     pass
 
-                # فحص هل ظهر زر "أعد المحاولة"
-                retry_visible = False
+                # 11) التحقق من النتيجة بعد التشغيل
+                body_after = ""
                 try:
-                    retry_btn = self.page.locator("button:has-text('أعد المحاولة'), a:has-text('أعد المحاولة'), .retry-button")
-                    retry_visible = _is_loc_active(retry_btn)
+                    body_after = self.page.locator("body").inner_text()
                 except Exception:
                     pass
 
-                if retry_visible:
-                    print(f"   ⚠️ ظهر زر [أعد المحاولة] في الخطوة {step_num}، جاري إعادة المحاولة بالحل الصحيح فوراً...", flush=True)
-                    try:
-                        retry_btn.first.click(timeout=1200)
-                        self.page.wait_for_timeout(350)
-                    except Exception:
-                        pass
-                    # محاولة تصحيح الكود بالحل البديل وإعادة التشغيل
-                    try:
-                        if not is_run_only and target_code:
-                            editor.fill(target_code)
-                            run_btn.click(timeout=1500)
-                            self.page.wait_for_timeout(500)
-                    except Exception:
-                        pass
-                    continue
-
-                solved_any = True
-
-                # بعد نجاح الخطوة، نضغط على التالي للانتقال للخطوة التالية داخل المحاضرة
-                for next_lbl in ("التالي", "الخطوة التالية", "متابعة", "Next"):
-                    try:
-                        adv = self.page.locator(f"button:has-text('{next_lbl}')").first
-                        if adv.is_visible():
-                            adv.click(timeout=1200)
-                            self.page.wait_for_timeout(250)
-                            break
-                    except Exception:
-                        pass
-
-                # فحص هل ظهر زر الانتقال للدرس التالي أو للمراجعة
+                # هل ظهر زر إنهاء المحاضرة؟
                 try:
                     nl_btn = self.page.locator(
                         "button:has-text('الانتقال إلى الدرس التالي'), a:has-text('الانتقال إلى الدرس التالي'), "
@@ -2023,6 +2039,36 @@ class QureoSolver:
                         return True
                 except Exception:
                     pass
+
+                # هل ظهر زر التالي للخطوة القادمة؟
+                advanced_next = False
+                for next_lbl in ("التالي", "الخطوة التالية", "متابعة", "Next"):
+                    try:
+                        adv = self.page.locator(f"button:has-text('{next_lbl}')").first
+                        if adv.is_visible() and adv.is_enabled():
+                            adv.click(timeout=1200)
+                            self.page.wait_for_timeout(300)
+                            solved_any = True
+                            advanced_next = True
+                            break
+                    except Exception:
+                        pass
+
+                if advanced_next:
+                    continue
+
+                # إذا لم يظهر زر التالي وظهرت رسالة خطأ، نضغط [أعد المحاولة] لتجهيز الخطوة لإعادة المحاولة بالحل البديل
+                has_err = any(w in body_after for w in ("لم تتم الطباعة", "حاول مرة أخرى", "لم تنجح", "خطأ", "غير صحيح"))
+                if has_err and _is_loc_active(retry_loc):
+                    print(f"   ⚠️ المحاولة لم تنجح في الخطوة {step_num}، جاري النقر على [أعد المحاولة] للتصحيح...", flush=True)
+                    try:
+                        retry_loc.first.click(timeout=1200)
+                        self.page.wait_for_timeout(350)
+                    except Exception:
+                        pass
+                    continue
+
+                solved_any = True
 
             return solved_any
         except Exception as error:
@@ -2340,6 +2386,22 @@ class QureoSolver:
             if isinstance(ch_data.get("talks"), dict):
                 _merge_dict(ch_data["talks"])
 
+        # ربط كل خطوة داخل المحاضرة بمفتاح مباشر مثل lid_step_1 أو lid1 أو lid01
+        lids = {}
+        for k, v in list(result.items()):
+            if not isinstance(k, str) or k.startswith("_obj_"):
+                continue
+            k_str = str(k)
+            if len(k_str) >= 9 and k_str[:8].isdigit():
+                lid = k_str[:8]
+                lids.setdefault(lid, []).append((k_str, v))
+        for lid, items in lids.items():
+            items.sort(key=lambda x: x[0])
+            for step_idx, (k_orig, v_orig) in enumerate(items, 1):
+                for alias in (f"{lid}{step_idx}", f"{lid}0{step_idx}", f"{lid}_{step_idx}", f"{lid}_step_{step_idx}"):
+                    if alias not in result:
+                        result[alias] = v_orig
+
         return result
 
     def _save_key(self, cid, key):
@@ -2520,7 +2582,7 @@ class QureoSolver:
             print(f"      🔁 محاولة 1: {last_correct}/{total}", flush=True)
 
         attempt = 1
-        max_attempts = 3
+        max_attempts = getattr(self, 'max_test_attempts', 3 if getattr(self, 'turbo', False) else 12)
         while last_correct < total and attempt < max_attempts:
             attempt += 1
             time.sleep(0.02)
@@ -2671,6 +2733,7 @@ class QureoSolver:
                     return row
                 except Exception as e:
                     print(f"   ⚠️ فحص محاضرات الفصل {name}: {str(e)[:120]}", flush=True)
+                    raise
 
             print(f"▶️ الفصل {ch.get('seq')}: {name} ({cid}) — أسئلة: {qcount} [{test_type}]", flush=True)
             try:

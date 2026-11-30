@@ -901,5 +901,107 @@ class CompletionReportingTests(unittest.TestCase):
         solver._solve_chapter.assert_not_called()
 
 
+    def test_qureo_stored_key_maps_lecture_steps_for_javascript(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {
+            "90021": {
+                "9002102010": ["code", "let score = 100;\nif (score >= 80) {\n  console.log(\"Pass\");\n}"],
+                "9002102012": ["code", "let score = 30;\nif (score <= 40) {\n  console.log(\"Retest\");\n}"],
+                "9002102021": ["code", "let numberOfPeople = 3;\nlet total = 3333;"],
+                "9002102024": ["code", "let numberOfPeople = 4;\nlet total = 13500;"]
+            }
+        }
+        solver.answer_file = "unused.json"
+        key = solver._stored_key("90021")
+
+        self.assertIn("900210201", key)
+        self.assertIn("900210202", key)
+        self.assertIn("900210203", key)
+        self.assertIn("900210204", key)
+        self.assertEqual(key["900210202"][1], "let score = 30;\nif (score <= 40) {\n  console.log(\"Retest\");\n}")
+
+    def test_qureo_lecture_browser_unlocks_with_retry_when_failed_or_locked(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {"511001": {"511001030": ["description", 'print("Good morning")']}}
+        solver.answer_file = "unused.json"
+        
+        editor = MagicMock()
+        page = MagicMock()
+        page.locator.return_value.last = editor
+        
+        retry_button = MagicMock()
+        retry_button.count.return_value = 1
+        retry_button.is_visible.return_value = True
+        
+        run_btn = MagicMock()
+        run_btn.is_visible.return_value = True
+        run_btn.is_disabled.return_value = True  # locked/disabled from previous wrong run!
+        
+        def mock_locator(selector):
+            loc = MagicMock()
+            if "أعد المحاولة" in selector:
+                loc.count.return_value = 1
+                loc.first = retry_button
+                return loc
+            loc.count.return_value = 0
+            loc.last = editor
+            loc.first = MagicMock()
+            loc.first.is_visible.return_value = False
+            return loc
+
+        page.locator = Mock(side_effect=mock_locator)
+        page.get_by_text.return_value.count.return_value = 1
+        page.get_by_text.return_value.nth.return_value = run_btn
+        page.locator.return_value.inner_text.return_value = 'لم تتم الطباعة بشكل صحيح'
+        solver.page = page
+
+        solved = solver.solve_lecture_in_browser(511001030, "511001")
+        self.assertTrue(solved)
+        retry_button.click.assert_called()
+
+    def test_qureo_lecture_browser_advances_without_retry_when_already_correct(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {"511001": {"511001030": ["description", 'print("Good morning")']}}
+        solver.answer_file = "unused.json"
+        
+        page = MagicMock()
+        editor = MagicMock()
+        page.locator.return_value.last = editor
+        
+        retry_button = MagicMock()
+        retry_button.count.return_value = 1
+        retry_button.is_visible.return_value = True
+        
+        next_button = MagicMock()
+        next_button.is_visible.return_value = True
+        next_button.is_enabled.return_value = True
+        
+        def mock_locator(selector):
+            loc = MagicMock()
+            if "التالي" in selector or "الخطوة التالية" in selector:
+                loc.count.return_value = 1
+                loc.first = next_button
+                return loc
+            if "أعد المحاولة" in selector:
+                loc.count.return_value = 1
+                loc.first = retry_button
+                return loc
+            loc.count.return_value = 0
+            loc.last = editor
+            loc.first = MagicMock()
+            loc.first.is_visible.return_value = False
+            return loc
+
+        page.locator = Mock(side_effect=mock_locator)
+        # Teacher dialog says "هذا صحيح" (already correct!)
+        page.locator.return_value.inner_text.return_value = 'هذا صحيح، أحسنت!'
+        solver.page = page
+
+        solved = solver.solve_lecture_in_browser(511001030, "511001")
+        self.assertTrue(solved)
+        # Must advance with next button without clicking retry!
+        next_button.click.assert_called()
+        retry_button.click.assert_not_called()
+
 if __name__ == "__main__":
     unittest.main()
