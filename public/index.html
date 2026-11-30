@@ -2473,6 +2473,13 @@
         return s;
       }
     }
+    var curUser = getStoredUser();
+    if (curUser && curUser.has_subscription && (Number(curUser.subscription_remaining) > 0 || curUser.unlimited_quota)) {
+      return { status: "active", remaining: Number(curUser.subscription_remaining) || 1, solves: Number(curUser.subscription_remaining) || 1 };
+    }
+    if (state.userQuota && Number(state.userQuota.subscription_remaining) > 0) {
+      return { status: "active", remaining: Number(state.userQuota.subscription_remaining), solves: Number(state.userQuota.subscription_remaining) };
+    }
     try {
       var raw = localStorage.getItem("quizora_subscription_cache");
       if (raw) {
@@ -3344,6 +3351,15 @@
               if (hasSub) {
                 canSolve = true;
                 remainingSeconds = 0;
+                try {
+                  localStorage.setItem("quizora_subscription_cache", JSON.stringify({
+                    subscription: {
+                      status: "active",
+                      remaining: Number(data.user.subscription_remaining) || 1,
+                      solves: Number(data.user.subscription_remaining) || 1
+                    }
+                  }));
+                } catch(e){}
               } else if (
                 cachedQuota &&
                 cachedQuota.can_solve === false &&
@@ -4556,8 +4572,9 @@
       loadSubscriptionStatus(true);
       var curUser = getStoredUser();
       var hasSuccessfulAccount = accs.some(function(a){ return a.success === true; });
+      var isSubUser = hasActiveSubscription() || Boolean(curUser && curUser.has_subscription && (Number(curUser.subscription_remaining) > 0 || curUser.unlimited_quota)) || Boolean(state.userQuota && Number(state.userQuota.subscription_remaining) > 0);
       if (hasSuccessfulAccount &&
-          !hasActiveSubscription() &&
+          !isSubUser &&
           !(state.userQuota && (state.userQuota.unlimited || state.userQuota.unlimited_quota || state.userQuota.global_unlimited))) {
         var previousQuota = state.userQuota || {};
         state.userQuota = {

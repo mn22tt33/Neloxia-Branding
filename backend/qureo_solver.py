@@ -1294,7 +1294,11 @@ class QureoSolver:
                         answers.append({"name": p_name, "code": p_code or ""})
                     if answers:
                         lang = getattr(self, "_course_code", "javascript") or "javascript"
-                        lang_str = "python" if "python" in str(lang).lower() else "javascript"
+                        lang_str = "python" if "python" in str(lang).lower() or chapter_number >= 500000 else "javascript"
+                        if any("<" in str(a.get("code", "")) for a in answers):
+                            lang_str = "html"
+                        elif any(":" in str(a.get("code", "")) or "{" in str(a.get("code", "")) for a in answers):
+                            lang_str = "css"
                         payload = {"value": {"try_partial": {"lang": lang_str, "answers": answers}}}
                         r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", payload)
                         if r.status in (200, 201, 204):
@@ -1316,9 +1320,17 @@ class QureoSolver:
                 if code_val:
                     code_val = self._clean_python_code(str(code_val))
 
-                # إذا لم يُعثر على كود محدد، نعتمد كودًا افتراضيًا سليمًا للمسار
+                # إذا لم يُعثر على كود محدد، لا نرسل كوداً وهمياً حتى لا نفسد حل الطالب ونترك الحل للمتصفح
                 if not code_val:
-                    code_val = 'console.log("Hello");' if "javascript" in lang_str else "print('Hello')"
+                    unresolved_talk_ids.append(talk_id)
+                    continue
+
+                # تحديد نوع اللغة بدقة (HTML أو CSS أو Python أو JS)
+                code_str = str(code_val).strip()
+                if "<" in code_str and ">" in code_str:
+                    lang_str = "html"
+                elif ("{" in code_str and "}" in code_str) or any(p in code_str for p in ("color:", "border:", "background:", "font-", "display:", "margin:", "padding:")):
+                    lang_str = "css"
 
                 payload = {
                     "value": {
@@ -1721,24 +1733,34 @@ class QureoSolver:
                             pass
                     continue
 
-                # 3) فحص محرر الأكواد (Monaco, Ace, CodeMirror, textarea)
+                # 3) فحص محرر الأكواد (Monaco, Ace, CodeMirror, textarea) وخانات إدخال الفراغات
                 editor = self.page.locator(
                     ".monaco-editor textarea, textarea[aria-label*='Editor'], .cm-editor .cm-content, .CodeMirror textarea, .ace_text-input, textarea, [contenteditable='true']"
                 ).last
+                has_editor = False
                 try:
-                    if not editor.is_visible():
-                        editor.wait_for(state="visible", timeout=2000)
+                    if editor.is_visible():
+                        has_editor = True
+                    else:
+                        editor.wait_for(state="visible", timeout=1200)
+                        has_editor = editor.is_visible()
                 except Exception:
-                    pass
+                    has_editor = False
 
-                if not editor.is_visible():
+                fitb_check = self.page.locator("input.fitb-input, input[class*='fitb'], input[class*='blank'], input[name*='fitb'], [data-fitb] input, .monaco-editor input, .ace_editor input")
+                has_fitb_early = _is_loc_active(fitb_check)
+
+                if not has_editor and not has_fitb_early:
                     try:
                         if next_finish_btn.is_visible() and next_finish_btn.is_enabled():
                             next_finish_btn.click(timeout=1500)
                             return True
                     except Exception:
                         pass
-                    break
+                    # إذا كان زر تشغيل الكود أو زر التالي مرئياً لا نخرج، لأنها قد تكون خطوة تشغيل فقط
+                    run_check = self.page.locator("button:has-text('تشغيل الكود'), button:has-text('تشغيل'), button:has-text('Run')")
+                    if not _is_loc_active(run_check) and not _is_loc_active(next_step_btn if 'next_step_btn' in locals() else None):
+                        break
 
                 # 4) تحديد رقم الخطوة الحالية المعروضة على الشاشة بدقة
                 step_num = None
@@ -1800,7 +1822,19 @@ class QureoSolver:
 
                 # 6) استخراج الكود المطلوب لهذه الخطوة تحديداً
                 target_code = None
-                is_run_only = ("دون تعديل البرنامج" in body_txt or "دون تعديل الكود" in body_txt or "دون تعديل" in body_txt)
+                run_only_phrases = (
+                    "دون تعديل البرنامج", "دون تعديل الكود", "دون تعديل",
+                    "بدون تعديل البرنامج", "بدون تعديل الكود", "بدون تعديل",
+                    "دون إجراء أي تغييرات", "دون اجراء اي تغييرات",
+                    "دون إجراء أي تغيير", "دون اجراء اي تغيير",
+                    "دون إجراء تغيير", "دون اجراء تغيير", "بدون إجراء",
+                    "دون تغيير", "بدون تغيير",
+                    "تشغيل الكود فقط", "تشغيل الكود دون", "تشغيل الكود بدون",
+                    "انقر على تشغيل الكود دون", "انقر على تشغيل الكود فقط",
+                    "اضغط على تشغيل الكود دون", "اضغط علي تشغيل الكود دون",
+                    "اضغط على تشغيل الكود فقط", "اضغط علي تشغيل الكود فقط"
+                )
+                is_run_only = any(p in body_txt for p in run_only_phrases)
 
                 # أ) أولاً: البحث في قائمة code_talks بالترتيب المطابق لرقم الخطوة
                 if code_talks:
@@ -1837,10 +1871,10 @@ class QureoSolver:
 
                 # ب) ثانياً: فحص المفاتيح المخزنة للخطوة بالاسم المباشر والترتيب الرقمي
                 if not target_code and not is_run_only:
-                    for sk in (
-                        f"{lid}_step_{step_num}", f"{lid}_{step_num}", f"{lid}{step_num}", f"{lid}0{step_num}", f"{lid}00{step_num}",
-                        str(lid), int(lid) if str(lid).isdigit() else 0
-                    ):
+                    candidate_sks = [f"{lid}_step_{step_num}", f"{lid}_{step_num}", f"{lid}{step_num}", f"{lid}0{step_num}", f"{lid}00{step_num}"]
+                    if step_num == 1:
+                        candidate_sks.extend([str(lid), int(lid) if str(lid).isdigit() else 0])
+                    for sk in candidate_sks:
                         cand = key.get(sk) or key.get(int(sk) if str(sk).isdigit() else 0)
                         if cand:
                             v = cand[1] if isinstance(cand, (list, tuple)) else cand
@@ -1879,7 +1913,13 @@ class QureoSolver:
                             for (const b of blocks) {
                                 if (isEditor(b)) continue;
                                 const t = (b.innerText || b.textContent || '').trim();
-                                if (t && (t.includes('print(') || t.includes('console.log(') || t.includes('=') || t.startsWith('#') || t.includes('for ') || t.includes('import ') || t.includes('pears') || t.includes('type('))) {
+                                if (t && (
+                                    t.includes('print(') || t.includes('console.log(') || t.includes('=') || t.startsWith('#') ||
+                                    t.includes('for ') || t.includes('import ') || t.includes('pears') || t.includes('type(') ||
+                                    t.includes('<h') || t.includes('<p>') || t.includes('<span>') || t.includes('<ul>') ||
+                                    t.includes('<li>') || t.includes('<img') || t.includes('<input') || t.includes('color:') ||
+                                    t.includes('background:') || t.includes('border:') || t.includes('font-') || t.includes('<!--')
+                                )) {
                                     return t;
                                 }
                             }
@@ -1939,75 +1979,118 @@ class QureoSolver:
                     print(f"   🔄 رصد قفل/خطأ سابق في الخطوة {step_num}، جاري النقر على [أعد المحاولة] لفك القفل وإدخال الكود الصحيح...", flush=True)
                     try:
                         retry_loc.first.click(timeout=1500)
-                        self.page.wait_for_timeout(350)
+                        self.page.wait_for_timeout(400)
+                        # فحص وتأكيد نافذة الحوار المنبثقة إذا ظهرت
+                        for conf_sel in (
+                            ".modal button:has-text('نعم')", ".modal button:has-text('أعد المحاولة')",
+                            ".modal button:has-text('موافق')", ".modal button:has-text('تأكيد')",
+                            "button:has-text('نعم')", "button:has-text('موافق')"
+                        ):
+                            conf_btn = self.page.locator(conf_sel).first
+                            if _is_loc_active(conf_btn):
+                                conf_btn.click(timeout=1000)
+                                self.page.wait_for_timeout(350)
+                                break
                     except Exception:
                         pass
 
-                # 9) فحص خانة إدخال فراغات (FITB / Placeholders)
-                fitb_input = self.page.locator(
+                # 9) فحص خانات إدخال الفراغات (FITB / Placeholders) المتعددة
+                fitb_inputs = self.page.locator(
                     "input.fitb-input, input[class*='fitb'], input[class*='blank'], input[name*='fitb'], [data-fitb] input, .monaco-editor input, .ace_editor input"
-                ).first
-                has_fitb = _is_loc_active(fitb_input)
+                )
+                n_fitb = 0
+                try:
+                    c = fitb_inputs.count()
+                    if isinstance(c, (int, float)):
+                        n_fitb = int(c)
+                except Exception:
+                    n_fitb = 0
+                has_fitb = n_fitb > 0 and _is_loc_active(fitb_inputs.first)
 
                 if has_fitb:
-                    fitb_val = None
-                    if code_talks:
-                        code_idx = step_num - 1
-                        if 0 <= code_idx < len(code_talks):
-                            ct = code_talks[code_idx]
-                            ct_id = ct.get("id")
-                            stored_cand = key.get(ct_id) or key.get(str(ct_id))
-                            if stored_cand:
-                                sc_val = stored_cand[1] if isinstance(stored_cand, (list, tuple)) else stored_cand
-                                if isinstance(sc_val, list) and sc_val and isinstance(sc_val[0], dict):
-                                    fitb_val = sc_val[0].get("code")
-                                elif isinstance(sc_val, dict) and sc_val.get("answers"):
-                                    fitb_val = sc_val["answers"][0].get("code")
-                            if not fitb_val:
-                                for c in (ct.get("body") or {}).get("codes", []):
-                                    if isinstance(c, dict) and c.get("placeholders"):
-                                        p0 = c["placeholders"][0]
-                                        fitb_val = p0.get("model_answer") or p0.get("alternative_code")
-                                        if fitb_val: break
-                    if not fitb_val and target_code and len(target_code.splitlines()) <= 2:
-                        fitb_val = target_code.strip()
-                    if fitb_val:
-                        fitb_val = self._clean_python_code(str(fitb_val))
+                    placeholders_list = []
+                    # استخراج قائمة الفراغات من كائن الإجابة المخزن
+                    for cand_k in (
+                        ct_id if 'ct_id' in locals() and ct_id else None,
+                        f"{lid}_step_{step_num}", f"{lid}_{step_num}", f"{lid}{step_num}", f"{lid}0{step_num}"
+                    ):
+                        if not cand_k: continue
+                        obj_entry = key.get(f"_obj_{cand_k}") or key.get(cand_k)
+                        if isinstance(obj_entry, dict) and (obj_entry.get("placeholders") or obj_entry.get("answers")):
+                            phs = obj_entry.get("placeholders") or obj_entry.get("answers")
+                            if isinstance(phs, list) and phs:
+                                placeholders_list = phs
+                                break
+                    if not placeholders_list and 'ct' in locals() and isinstance(ct, dict):
+                        for c in (ct.get("body") or {}).get("codes", []):
+                            if isinstance(c, dict) and c.get("placeholders"):
+                                placeholders_list = c.get("placeholders")
+                                break
+                    if placeholders_list:
+                        for idx_p in range(min(n_fitb, len(placeholders_list))):
+                            p_info = placeholders_list[idx_p]
+                            p_val = p_info.get("code") or p_info.get("model_answer") or p_info.get("alternative_code") or ""
+                            if p_val:
+                                p_val = str(p_val).strip()
+                                try:
+                                    inp = fitb_inputs.nth(idx_p)
+                                    inp.click()
+                                    self.page.keyboard.press("Control+A")
+                                    self.page.keyboard.press("Backspace")
+                                    inp.fill(p_val)
+                                    print(f"   🧩 تم ملء الفراغ [{idx_p+1}/{n_fitb}] للخطوة {step_num} بالقيمة: {p_val!r}", flush=True)
+                                except Exception:
+                                    pass
+                    elif n_fitb == 1 and target_code and len(target_code.splitlines()) <= 2:
                         try:
-                            fitb_input.click()
+                            fitb_inputs.first.click()
                             self.page.keyboard.press("Control+A")
                             self.page.keyboard.press("Backspace")
-                            fitb_input.fill(fitb_val)
-                            print(f"   🧩 تم ملء فراغ الخطوة {step_num} بالقيمة: {fitb_val!r}", flush=True)
+                            fitb_inputs.first.fill(target_code.strip())
+                            print(f"   🧩 تم ملء الفراغ الوحيد للخطوة {step_num} بالقيمة: {target_code.strip()!r}", flush=True)
                         except Exception:
                             pass
                 elif not is_run_only and target_code:
                     try:
-                        editor.click()
-                        self.page.keyboard.press("Control+A")
-                        self.page.keyboard.press("Backspace")
-                        self.page.wait_for_timeout(30)
+                        # فك القفل والكتابة عبر نموذج Monaco المباشر
                         self.page.evaluate('''(code) => {
                             try {
                                 if (window.monaco && window.monaco.editor) {
                                     const eds = window.monaco.editor.getEditors();
-                                    if (eds && eds.length > 0) { eds[0].setValue(code); return true; }
+                                    for (const ed of eds) {
+                                        try {
+                                            ed.updateOptions({ readOnly: false });
+                                            const m = ed.getModel();
+                                            if (m) { m.setValue(code); return true; }
+                                            ed.setValue(code);
+                                            return true;
+                                        } catch(e) {}
+                                    }
                                 }
                                 if (window.ace) {
                                     const el = document.querySelector('.ace_editor');
-                                    if (el) { ace.edit(el).setValue(code, 1); return true; }
+                                    if (el) {
+                                        const ed = ace.edit(el);
+                                        ed.setReadOnly(false);
+                                        ed.setValue(code, 1);
+                                        return true;
+                                    }
                                 }
                             } catch(e) {}
                             return false;
                         }''', target_code)
-                        editor.fill(target_code)
-                        self.page.wait_for_timeout(60)
-                        print(f"   ✍️ تمت كتابة كود الخطوة {step_num}: {target_code!r}", flush=True)
                     except Exception:
-                        try:
-                            editor.fill(target_code)
-                        except Exception:
-                            pass
+                        pass
+                    try:
+                        editor.fill(target_code)
+                    except Exception:
+                        pass
+                    try:
+                        editor.click()
+                    except Exception:
+                        pass
+                    self.page.wait_for_timeout(60)
+                    print(f"   ✍️ تمت كتابة كود الخطوة {step_num}: {target_code!r}", flush=True)
                 elif is_run_only:
                     print(f"   ▶️ الخطوة {step_num}: تشغيل الكود دون تعديل البرنامج.", flush=True)
 
@@ -2244,16 +2327,17 @@ class QureoSolver:
         if isinstance(raw, dict):
             if "kind" in raw:
                 return raw
+            if "placeholders" in raw or "answers" in raw:
+                phs = raw.get("placeholders") or raw.get("answers")
+                return {"kind": "partial", "answers": phs, "placeholders": phs, "code": raw.get("code") or raw.get("value", "")}
             if "choice_id" in raw:
                 return {"kind": "choice", "value": raw["choice_id"]}
             if "code" in raw:
-                return {"kind": "code", "value": raw["code"]}
+                return {"kind": "code", "value": raw["code"], "run_only": bool(raw.get("run_only"))}
             if "answer" in raw:
-                return {"kind": "code", "value": raw["answer"]}
+                return {"kind": "code", "value": raw["answer"], "run_only": bool(raw.get("run_only"))}
             if "model_answer" in raw:
                 return {"kind": "code", "value": raw["model_answer"]}
-            if "answers" in raw:
-                return {"kind": "partial", "answers": raw["answers"]}
         elif isinstance(raw, (list, tuple)) and len(raw) >= 2 and isinstance(raw[0], str):
             k = raw[0].lower()
             kind = "choice" if k in ("choice", "survey") else ("partial" if "partial" in k else "code")
@@ -2392,15 +2476,22 @@ class QureoSolver:
             if not isinstance(k, str) or k.startswith("_obj_"):
                 continue
             k_str = str(k)
-            if len(k_str) >= 9 and k_str[:8].isdigit():
+            # Lecture ID: 9 digits for Python (starts with 511), 8 digits for JS (starts with 900 or 100)
+            if len(k_str) >= 10 and k_str[:9].isdigit() and k_str.startswith("511"):
+                lid = k_str[:9]
+                lids.setdefault(lid, []).append((k_str, v))
+            elif len(k_str) >= 9 and k_str[:8].isdigit():
                 lid = k_str[:8]
                 lids.setdefault(lid, []).append((k_str, v))
         for lid, items in lids.items():
             items.sort(key=lambda x: x[0])
             for step_idx, (k_orig, v_orig) in enumerate(items, 1):
+                orig_obj = result.get(f"_obj_{k_orig}")
                 for alias in (f"{lid}{step_idx}", f"{lid}0{step_idx}", f"{lid}_{step_idx}", f"{lid}_step_{step_idx}"):
                     if alias not in result:
                         result[alias] = v_orig
+                        if orig_obj:
+                            result[f"_obj_{alias}"] = orig_obj
 
         return result
 
