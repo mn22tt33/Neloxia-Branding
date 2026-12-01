@@ -1063,6 +1063,11 @@ class QureoSolver:
             return 0
 
         key = self._stored_key(chapter_id)
+        synthetic_keys = getattr(self, "_last_synthetic_keys", set()) or set()
+        test_ids = set()
+        ch_raw = (getattr(self, "answers", None) or {}).get(str(chapter_id))
+        if isinstance(ch_raw, dict) and isinstance(ch_raw.get("tests"), dict):
+            test_ids = {str(tk) for tk in ch_raw["tests"].keys()}
         try:
             chapter_number = int(chapter_id)
         except (TypeError, ValueError):
@@ -1070,57 +1075,105 @@ class QureoSolver:
         solved_count = 0
         unresolved_talk_ids = []
 
+        def _detect_code_lang(snippets, default_lang, api_lang=None):
+            al = str(api_lang or "").strip().lower()
+            if al in ("html", "css", "javascript", "python"):
+                return al
+            joined = "\n".join(str(s or "") for s in snippets if s is not None).strip()
+            if not joined:
+                return default_lang
+            if re.search(
+                r"<\s*(?:!DOCTYPE|!--|/?(?:html|head|body|title|h[1-6]|p|div|span|a|img|ul|ol|li|table|tr|td|th|br|hr|input|button|form|label|strong|em|header|footer|main|section|article|nav|link|meta|style|script)\b)",
+                joined,
+                re.IGNORECASE,
+            ):
+                return "html"
+            if (
+                not re.search(r"\b(?:console\.log|let|const|var|function|print|def|import)\b", joined)
+                and re.search(
+                    r"(?:^|[\s{;])(?:color|background(?:-color)?|border(?:-[a-z]+)?|font-(?:size|family|weight|style)|display|margin(?:-[a-z]+)?|padding(?:-[a-z]+)?|text-(?:align|decoration)|width|height|list-style|align-items|justify-content|flex-direction)\s*:",
+                    joined,
+                )
+            ):
+                return "css"
+            return default_lang
+
         for talk in talks:
             if not isinstance(talk, dict):
                 continue
             talk_id = talk.get("id") or lid
+            tid_str = str(talk_id)
             talk_type = str(talk.get("type") or "").lower()
             body = talk.get("body") if isinstance(talk.get("body"), dict) else {}
             choices = body.get("choices") or talk.get("choices") or []
-            existing_ans = student_answers.get(talk_id) or student_answers.get(str(talk_id))
+            existing_ans = student_answers.get(talk_id) or student_answers.get(tid_str)
+
+            # البحث عن إجابة محفوظة تخص هذه الفقرة تحديداً (مع استبعاد مفاتيح الخطوات الافتراضية وأسئلة الاختبار النهائي)
+            stored_entry = None
+            if tid_str not in synthetic_keys and (tid_str not in test_ids or tid_str == str(lid)):
+                stored_entry = key.get(talk_id) or key.get(tid_str)
+            if not stored_entry:
+                for k, v in key.items():
+                    k_str = str(k)
+                    if (
+                        k_str
+                        and not k_str.startswith("_obj_")
+                        and not k_str.startswith("_")
+                        and k_str not in synthetic_keys
+                        and k_str not in test_ids
+                        and len(k_str) >= 5
+                    ):
+                        if tid_str.endswith(k_str) or k_str.endswith(tid_str):
+                            stored_entry = v
+                            break
 
             # تحديد نوع الفقرة بدقة من بنية المنصة فقط (سؤال اختيار، استبيان، أو تحدي برمجي)
-            # تنبيه: لا تُصنّف شرائح الشرح العادية (serif/talk/lecture) كتحدي برمجي أبداً
-            # لمجرد وجود مفتاح عام في البنك؛ لأن المنصة ترفض PUT /lecture-talks عليها!
+            # تنبيه: شرائح الشرح العادية (serif/talk/lecture) التي تعرض مجرد مثال كود في body.codes
+            # بدون placeholders أو model_answer ليست تحديات تفاعلية؛ يجب تخطيها حتى لا يرفضها السيرفر.
+            body_codes = body.get("codes") if isinstance(body.get("codes"), list) else (talk.get("codes") if isinstance(talk.get("codes"), list) else [])
+            has_placeholders = bool(body.get("placeholders")) or any(
+                isinstance(c, dict) and bool(c.get("placeholders")) for c in body_codes
+            )
+            has_model_answer = any(
+                isinstance(c, dict) and bool(c.get("model_answer")) for c in body_codes
+            )
+            has_body_code_fields = bool(
+                body.get("sample_code") or body.get("model_answer") or body.get("default_code") or body.get("initial_code")
+            )
+            has_stored_code = bool(stored_entry) and (
+                (isinstance(stored_entry, (list, tuple)) and len(stored_entry) >= 2 and stored_entry[0] != "choice")
+                or (isinstance(stored_entry, dict) and str(stored_entry.get("kind", "")).lower() != "choice")
+            )
             is_choice = bool(choices) or ("choice" in talk_type) or ("survey" in talk_type)
-            has_codes = bool(body.get("codes")) or bool(body.get("placeholders")) or bool(talk.get("codes"))
-            is_code = (
-                talk_type in ("try", "try_large", "puzzle", "code", "program", "editor", "exercise", "practice", "description")
+            is_strict_code_type = (
+                talk_type in ("try", "try_large", "puzzle", "code", "program", "editor", "exercise", "practice")
                 or ("try" in talk_type)
+                or ("puzzle" in talk_type)
                 or ("code" in talk_type)
                 or ("program" in talk_type)
-                or has_codes
                 or (str(body.get("type") or "").lower() == "code")
-                or bool(body.get("code") or body.get("sample_code") or body.get("model_answer") or body.get("default_code") or body.get("initial_code"))
+            )
+            is_description_with_codes = (talk_type == "description") and (
+                bool(body_codes) or has_body_code_fields or bool(body.get("code"))
+            )
+            is_code = (not is_choice) and (
+                is_strict_code_type
+                or is_description_with_codes
+                or has_placeholders
+                or has_model_answer
+                or has_body_code_fields
+                or has_stored_code
             )
 
             # الفقرات التي ليست أسئلة أو تحديات برمجية هي شرائح شرح وحوار مع المعلم ولا تتطلب إجابة في كيريو
             if not is_choice and not is_code:
                 continue
 
-            stored_entry = key.get(talk_id) or key.get(str(talk_id))
-            if not stored_entry:
-                tid_str = str(talk_id)
-                for k, v in key.items():
-                    k_str = str(k)
-                    if k_str and not k_str.startswith("_obj_") and not k_str.startswith("_") and len(k_str) >= 5:
-                        if tid_str.endswith(k_str) or k_str.endswith(tid_str):
-                            stored_entry = v
-                            break
-            if not stored_entry:
-                lid_stored = key.get(lid) or key.get(str(lid))
-                if lid_stored:
-                    stored_entry = lid_stored
-
             # 1) أسئلة الاختيار والاستبيان (choice_question / choice_survey)
             if is_choice:
                 selected_val = None
                 # أ) فحص بنك الإجابات المخزن أولاً (إجابات المستخدم المعتمدة)
                 stored = stored_entry
-                if not stored:
-                    lid_stored = key.get(lid) or key.get(str(lid))
-                    if lid_stored and isinstance(lid_stored, (list, tuple)) and len(lid_stored) >= 2 and lid_stored[0] == "choice":
-                        stored = lid_stored
                 if stored and isinstance(stored, (list, tuple)) and len(stored) >= 2 and stored[0] == "choice":
                     target = stored[1]
                     for c in choices:
@@ -1159,6 +1212,8 @@ class QureoSolver:
                 # التحقق من الإجابة المحفوظة مسبقاً إذا كانت تطابق الخيار الصحيح المحدد نتخطاها
                 if existing_ans and selected_val is not None:
                     ev = existing_ans if not isinstance(existing_ans, dict) else (existing_ans.get("choice_question") or existing_ans.get("choice_survey") or existing_ans.get("value"))
+                    if isinstance(ev, dict):
+                        ev = ev.get("value")
                     if ev is not None and str(ev).strip() == str(selected_val).strip():
                         solved_count += 1
                         continue
@@ -1180,22 +1235,18 @@ class QureoSolver:
             elif is_code:
                 code_val = None
                 stored_ans = None
+                requires_submission = (
+                    is_strict_code_type
+                    or has_placeholders
+                    or has_model_answer
+                    or has_stored_code
+                )
+
+                stored_obj = key.get(f"_obj_{tid_str}")
+                is_run_only_bank = isinstance(stored_obj, dict) and bool(stored_obj.get("run_only"))
 
                 # أ) فحص بنك الإجابات المخزن أولاً (إجابات المستخدم المعتمدة — استبعاد إجابات الاختيارات)
                 stored = stored_entry
-                if not stored:
-                    tid_str = str(talk_id)
-                    for k, v in key.items():
-                        k_str = str(k)
-                        if k_str and not k_str.startswith("_obj_") and not k_str.startswith("_") and len(k_str) >= 5:
-                            if tid_str.endswith(k_str) or k_str.endswith(tid_str):
-                                stored = v
-                                break
-                if not stored:
-                    lid_stored = key.get(lid) or key.get(str(lid))
-                    if lid_stored:
-                        stored = lid_stored
-
                 if stored:
                     if isinstance(stored, dict):
                         sk = str(stored.get("kind", "")).lower()
@@ -1216,9 +1267,17 @@ class QureoSolver:
                 if code_val and str(code_val).strip().isdigit() and len(str(code_val).strip()) >= 6:
                     code_val = None
 
+                # استخراج لغة الكود من كائن المنصة إن وُجدت
+                api_lang = body.get("lang") or talk.get("lang")
+                if not api_lang:
+                    for c in body_codes:
+                        if isinstance(c, dict) and c.get("lang"):
+                            api_lang = c.get("lang")
+                            break
+
                 # ب) استخراج الحل النموذجي model_answer أو sample_code مباشرة من كائن codes في المنصة
                 if not code_val:
-                    for c in body.get("codes", []):
+                    for c in body_codes:
                         if isinstance(c, dict):
                             if c.get("model_answer"):
                                 code_val = c.get("model_answer")
@@ -1226,21 +1285,34 @@ class QureoSolver:
                             if c.get("sample_code"):
                                 code_val = c.get("sample_code")
                                 break
-                            if c.get("default_code"):
-                                code_val = c.get("default_code")
-                                break
-                            if c.get("initial_code"):
-                                code_val = c.get("initial_code")
-                                break
 
-                # ج) استخراج الكود من نص المسألة بين علامات [[code]]...[[/code]]
+                # ج) استخراج الكود من نص المسألة أو الشرح بين علامات [[code]]...[[/code]]
                 if not code_val:
-                    q_text = str(body.get("question", {}).get("text", "") if isinstance(body.get("question"), dict) else "")
-                    m = re.search(r"\[\[code\]\](.*?)\[\[/code\]\]", q_text, re.DOTALL)
-                    if m:
-                        code_val = m.group(1).strip()
+                    for txt_cand in (
+                        body.get("question", {}).get("text", "") if isinstance(body.get("question"), dict) else "",
+                        body.get("serif", ""),
+                        body.get("text", ""),
+                    ):
+                        m = re.search(r"\[\[code\]\](.*?)\[\[/code\]\]", str(txt_cand or ""), re.DOTALL)
+                        if m and m.group(1).strip():
+                            code_val = m.group(1).strip()
+                            break
 
-                # د) فحص حقول الكود البديلة
+                # د) فحص حقل code داخل كائن codes (مهم لخطوات العرض والتشغيل بدون تعديل في JS و Python)
+                if not code_val:
+                    for c in body_codes:
+                        if isinstance(c, dict):
+                            for fld in ("code", "default_code", "initial_code"):
+                                cand = c.get(fld)
+                                if isinstance(cand, str) and cand.strip():
+                                    cand_s = cand.strip()
+                                    if not (cand_s.isdigit() and len(cand_s) >= 6):
+                                        code_val = cand_s
+                                        break
+                            if code_val:
+                                break
+
+                # هـ) فحص حقول الكود البديلة على body/talk
                 if not code_val:
                     for field in ("code", "answer", "correct_code", "correct_answer", "solution"):
                         cand = body.get(field) or talk.get(field)
@@ -1253,25 +1325,30 @@ class QureoSolver:
 
                 # 1) فحص وجود فراغات إكمال الأكواد (placeholders / partial fill)
                 phs = []
-                for c in body.get("codes", []):
+                for c in body_codes:
                     if isinstance(c, dict) and c.get("placeholders"):
                         phs = c.get("placeholders")
                         break
                 if not phs and isinstance(body.get("placeholders"), list):
                     phs = body.get("placeholders")
 
+                default_lang = "python" if "python" in str(getattr(self, "_course_code", "") or "").lower() or chapter_number >= 500000 else "javascript"
+
                 if phs:
                     answers = []
-                    for p in phs:
+                    stored_pa_list = stored_ans.get("answers") if (stored_ans and isinstance(stored_ans.get("answers"), list)) else []
+                    for p_idx, p in enumerate(phs):
                         if not isinstance(p, dict):
                             continue
-                        p_name = p.get("name") or "fitbBlock1"
+                        p_name = p.get("name") or f"fitbBlock{p_idx + 1}"
                         p_code = p.get("model_answer") or p.get("alternative_code") or ""
-                        if not p_code and stored_ans and isinstance(stored_ans.get("answers"), list):
-                            for pa in stored_ans["answers"]:
+                        if not p_code and stored_pa_list:
+                            for pa in stored_pa_list:
                                 if isinstance(pa, dict) and pa.get("name") == p_name:
                                     p_code = pa.get("code") or ""
                                     break
+                            if not p_code and p_idx < len(stored_pa_list) and isinstance(stored_pa_list[p_idx], dict):
+                                p_code = stored_pa_list[p_idx].get("code") or ""
                         if not p_code and code_val:
                             if "\n" in str(code_val):
                                 lines = [line.strip() for line in str(code_val).split("\n") if line.strip()]
@@ -1284,20 +1361,22 @@ class QureoSolver:
                                 p_code = cleaned_p
                         answers.append({"name": p_name, "code": str(p_code) if p_code is not None else ""})
                     if answers:
+                        lang_str = _detect_code_lang([a.get("code", "") for a in answers], default_lang, api_lang=api_lang)
                         if existing_ans and isinstance(existing_ans, dict) and isinstance((existing_ans.get("try_partial") or {}).get("answers"), list):
-                            ex_list = existing_ans["try_partial"]["answers"]
-                            if len(ex_list) == len(answers) and all(
-                                str((ex_list[idx] or {}).get("code", "")).strip() == str(answers[idx].get("code", "")).strip()
-                                for idx in range(len(answers))
-                            ) and all(str((a or {}).get("code", "")).strip() for a in answers):
+                            ex_tp = existing_ans["try_partial"]
+                            ex_list = ex_tp["answers"]
+                            ex_lang = str(ex_tp.get("lang") or "").lower()
+                            if (
+                                (not ex_lang or ex_lang == lang_str)
+                                and len(ex_list) == len(answers)
+                                and all(
+                                    str((ex_list[idx] or {}).get("code", "")).strip() == str(answers[idx].get("code", "")).strip()
+                                    for idx in range(len(answers))
+                                )
+                                and all(str((a or {}).get("code", "")).strip() for a in answers)
+                            ):
                                 solved_count += 1
                                 continue
-                        lang = getattr(self, "_course_code", "javascript") or "javascript"
-                        lang_str = "python" if "python" in str(lang).lower() or chapter_number >= 500000 else "javascript"
-                        if any("<" in str(a.get("code", "")) for a in answers):
-                            lang_str = "html"
-                        elif any(":" in str(a.get("code", "")) or "{" in str(a.get("code", "")) for a in answers):
-                            lang_str = "css"
                         payload = {"value": {"try_partial": {"lang": lang_str, "answers": answers}}}
                         r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", payload)
                         if r.status in (200, 201, 204):
@@ -1308,32 +1387,29 @@ class QureoSolver:
                         continue
 
                 # 2) التحديات البرمجية الكاملة (try)
-                lang = getattr(self, "_course_code", "javascript") or "javascript"
-                lang_str = "python" if "python" in str(lang).lower() or chapter_number >= 500000 else "javascript"
-
                 # تنظيف الكود البرمجي من أي شوائب أو ملاحظات عربية
                 if code_val:
                     code_val = self._clean_python_code(str(code_val))
 
-                # إذا لم يُعثر على كود محدد، لا نرسل كوداً وهمياً حتى لا نفسد حل الطالب ونترك الحل للمتصفح
+                # إذا كانت الفقرة للتشغيل فقط (run_only) دون كود مطلوب أو كانت فقرة وصفية غير إلزامية بلا كود
                 if not code_val:
+                    if is_run_only_bank or not requires_submission:
+                        solved_count += 1
+                        continue
                     unresolved_talk_ids.append(talk_id)
                     continue
+
+                # تحديد نوع اللغة بدقة (HTML أو CSS أو Python أو JS)
+                lang_str = _detect_code_lang([code_val], default_lang, api_lang=api_lang)
 
                 if existing_ans:
                     ev = existing_ans if not isinstance(existing_ans, dict) else (existing_ans.get("try") or existing_ans.get("try_partial"))
                     if ev is not None:
                         ans_code = ev.get("answer") or ev.get("code") or ev.get("answers") if isinstance(ev, dict) else ev
-                        if ans_code and str(ans_code).strip() == str(code_val).strip():
+                        ev_lang = str(ev.get("lang") or "").lower() if isinstance(ev, dict) else ""
+                        if (not ev_lang or ev_lang == lang_str) and ans_code and str(ans_code).strip() == str(code_val).strip():
                             solved_count += 1
                             continue
-
-                # تحديد نوع اللغة بدقة (HTML أو CSS أو Python أو JS)
-                code_str = str(code_val).strip()
-                if "<" in code_str and ">" in code_str:
-                    lang_str = "html"
-                elif ("{" in code_str and "}" in code_str) or any(p in code_str for p in ("color:", "border:", "background:", "font-", "display:", "margin:", "padding:")):
-                    lang_str = "css"
 
                 payload = {
                     "value": {
@@ -1370,6 +1446,9 @@ class QureoSolver:
                     solved_count += 1
                     print(f"   💻 [تحدي برمجي داخل الشرح] المحاضرة {lid} - تم إرسال كود التحدي للفقرة {talk_id}", flush=True)
                 else:
+                    if not requires_submission:
+                        # شريحة وصفية غير تفاعلية رفضت PUT — لا تحجب اعتماد المحاضرة
+                        continue
                     # محاولة المسارات البديلة فقط في حال تعذّر إرسال الفقرة الأساسية
                     for ans_kind in ("description", "code"):
                         try:
@@ -2380,6 +2459,8 @@ class QureoSolver:
                 return {"kind": "partial", "answers": phs, "placeholders": phs, "code": raw.get("code") or raw.get("value", "")}
             if "choice_id" in raw:
                 return {"kind": "choice", "value": raw["choice_id"]}
+            if "choice" in raw:
+                return {"kind": "choice", "value": raw["choice"]}
             if "answer_code" in raw:
                 return {"kind": "code", "value": raw["answer_code"], "run_only": bool(raw.get("run_only"))}
             if "code" in raw:
@@ -2649,7 +2730,7 @@ class QureoSolver:
             qid = question_data.get("id")
             if not qid:
                 continue
-            choices = item.get("choices")
+            choices = item.get("choices") or question_data.get("choices")
             stored = key.get(qid) or key.get(str(qid))
             if choices:
                 valid = {c.get("id") for c in choices if isinstance(c, dict) and c.get("id")}
@@ -2667,8 +2748,17 @@ class QureoSolver:
                 if stored and (stored[0] in ("description", "code", "text") or isinstance(stored[1], str)):
                     val = stored[1]
                 else:
-                    lang = getattr(self, "_course_code", "javascript") or "javascript"
-                    val = "console.log(1);" if "javascript" in str(lang).lower() else "print(1)"
+                    api_code = (
+                        question_data.get("model_answer")
+                        or item.get("model_answer")
+                        or (item.get("descriptions", [{}])[0].get("code") if isinstance(item.get("descriptions"), list) and item.get("descriptions") and isinstance(item.get("descriptions")[0], dict) else None)
+                    )
+                    if api_code:
+                        val = api_code
+                    else:
+                        lang = getattr(self, "_course_code", "javascript") or "javascript"
+                        is_py = "python" in str(lang).lower() or (str(cid).isdigit() and int(cid) >= 500000)
+                        val = "print(1)" if is_py else "console.log(1);"
                 r = self._answer_q(base, qid, "description", {"answer_code": val})
                 if r.status not in (200, 204):
                     alt_base = "review-questions" if base == "test-questions" else "test-questions"

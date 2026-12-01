@@ -1082,5 +1082,106 @@ class CompletionReportingTests(unittest.TestCase):
 
         self.assertIsNone(row)
 
+    def test_qureo_lecture_talks_skips_dialogue_snippet_and_extracts_try_code_and_lang(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {
+            "90002": {
+                "90002020": ["code", "TEST_SHOULD_NOT_LEAK"],
+                "9000202003": ["code", "console.log(432+345);"],
+                "9000202007": ["code", "if (10 > 5 && 3 < 7) {\n  console.log(100-50);\n}"],
+                "tests": {"90002020": ["code", "TEST_SHOULD_NOT_LEAK"]},
+            }
+        }
+        solver.answer_file = "unused.json"
+        solver._bank_lock = threading.Lock()
+        solver._course_code = "javascript_ar"
+        submitted = []
+
+        def fake_req(method, path, body=None):
+            if method == "PUT":
+                submitted.append((path, body))
+            return SimpleNamespace(status=200)
+
+        solver._req = fake_req
+        solver.api_get_json = Mock(return_value=None)
+        talks = [
+            {"id": 9000202001, "type": "serif", "body": {"serif": "شرح"}},
+            # شريحة شرح غير تفاعلية تعرض مثال كود في body.codes بدون model_answer ولا placeholders (نمط 9000202009)
+            {"id": 9000202009, "type": "serif", "body": {"serif": "مثال:", "codes": [{"code": "console.log(2*3);"}]}},
+            # فقرة من البنك بكود JS يحتوي على < و > و { } — يجب إرسال lang="javascript" وليس html/css
+            {"id": 9000202007, "type": "try", "body": {"codes": [{}]}},
+            # فقرة try تفاعلية كودها موجود في codes[0]["code"] فقط (تشغيل بدون تعديل)
+            {"id": 9000202015, "type": "try", "body": {"codes": [{"code": "console.log(5*6);"}]}},
+        ]
+
+        cnt = solver._solve_lecture_talks(90002020, 90002, talks=talks)
+
+        self.assertEqual(cnt, 2)
+        paths = [p for p, _ in submitted]
+        self.assertNotIn("/api/study/students/lecture-talks/9000202009", paths)
+        by_path = {p: b for p, b in submitted}
+        self.assertEqual(
+            by_path["/api/study/students/lecture-talks/9000202007"]["value"]["try"]["lang"],
+            "javascript",
+        )
+        self.assertEqual(
+            by_path["/api/study/students/lecture-talks/9000202015"]["value"]["try"]["answer"],
+            "console.log(5*6);",
+        )
+
+    def test_qureo_lecture_talks_handles_python_lang_and_choice_dict_format(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {
+            "511011": {
+                "talks": {
+                    "51101101009": {
+                        "kind": "code",
+                        "value": 'age = 12\npeople = 2\nif age <= 12 and people >= 1:\n    print("Child fare")',
+                    },
+                    "51101101012": {"choice": "2"},
+                    "51101101015": [
+                        "partial",
+                        [{"name": "fitbBlock1", "code": "age < 20:"}],
+                    ],
+                }
+            }
+        }
+        solver.answer_file = "unused.json"
+        solver._bank_lock = threading.Lock()
+        solver._course_code = "python_ar"
+        submitted = []
+        solver._req = lambda method, path, body=None: (submitted.append((path, body)) or SimpleNamespace(status=200))
+        solver.api_get_json = Mock(return_value=None)
+        talks = [
+            {"id": 51101101009, "type": "try", "body": {"codes": [{}]}},
+            {
+                "id": 51101101012,
+                "type": "choice_question",
+                "body": {"choices": [{"value": "1"}, {"value": "2"}]},
+            },
+            {
+                "id": 51101101015,
+                "type": "try",
+                "body": {"codes": [{"placeholders": [{"name": "fitbBlock1"}]}]},
+            },
+        ]
+
+        cnt = solver._solve_lecture_talks(511011010, 511011, talks=talks)
+
+        self.assertEqual(cnt, 3)
+        by_path = {p: b for p, b in submitted}
+        self.assertEqual(
+            by_path["/api/study/students/lecture-talks/51101101009"]["value"]["try"]["lang"],
+            "python",
+        )
+        self.assertEqual(
+            by_path["/api/study/students/lecture-talks/51101101012"]["value"]["choice_question"]["value"],
+            "2",
+        )
+        self.assertEqual(
+            by_path["/api/study/students/lecture-talks/51101101015"]["value"]["try_partial"]["lang"],
+            "python",
+        )
+
 if __name__ == "__main__":
     unittest.main()
