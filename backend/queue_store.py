@@ -1704,6 +1704,56 @@ class PostgresQueue:
         except self._psycopg.Error as error:
             raise QueueStoreError("Could not stop the requested queue jobs.") from error
 
+    def request_stop_job(self, job_id):
+        job_uuid = self._as_uuid(job_id)
+        try:
+            with self._connect() as connection:
+                with connection.cursor() as cursor:
+                    cursor.execute(
+                        """
+                        UPDATE quizora_jobs AS job
+                        SET status = 'cancelled', success = FALSE,
+                            phase = 'متوقّف',
+                            message = 'تم الإيقاف قبل بدء التنفيذ.',
+                            password_ciphertext = NULL,
+                            finished_at = now()
+                        FROM quizora_operations AS operation
+                        WHERE job.id = %s AND job.status = 'queued'
+                          AND operation.id = job.operation_id
+                        RETURNING job.operation_id, job.code_fingerprint,
+                                  operation.owner_user_id
+                        """,
+                        (job_uuid,),
+                    )
+                    queued_job = cursor.fetchone()
+                    if queued_job:
+                        self._settle_subscription_use(
+                            cursor,
+                            queued_job["owner_user_id"],
+                            queued_job["operation_id"],
+                            queued_job["code_fingerprint"],
+                            False,
+                        )
+                        self._refresh_operations(cursor, {queued_job["operation_id"]})
+                        return {"cancelled": True, "stopping": False}
+
+                    cursor.execute(
+                        """
+                        UPDATE quizora_jobs
+                        SET cancel_requested = TRUE, phase = 'جاري الإيقاف...'
+                        WHERE id = %s AND status = 'running'
+                        RETURNING operation_id
+                        """,
+                        (job_uuid,),
+                    )
+                    running_job = cursor.fetchone()
+                    if running_job:
+                        self._refresh_operations(cursor, {running_job["operation_id"]})
+                        return {"cancelled": False, "stopping": True}
+                    return {"cancelled": False, "stopping": False}
+        except self._psycopg.Error as error:
+            raise QueueStoreError("Could not stop the selected queue job.") from error
+
     def clear_solved_history(self):
         try:
             with self._connect() as connection:

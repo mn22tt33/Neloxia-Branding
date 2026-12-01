@@ -295,6 +295,9 @@ class QueueStorageTests(unittest.TestCase):
                 self.assertIn('href="/"', page)
                 self.assertIn('id="previewSiteButton"', page)
                 self.assertIn("[...events].reverse().forEach", page)
+                self.assertIn('"cancel-job"', page)
+                self.assertIn("/api/admin/stop-job", page)
+                self.assertIn("الخادم الحالي لا يدعم إلغاء عملية منفردة", page)
 
             with urllib.request.urlopen(base + "/api/admin/queue") as response:
                 payload = json.loads(response.read().decode("utf-8"))
@@ -304,13 +307,113 @@ class QueueStorageTests(unittest.TestCase):
                 self.assertEqual(payload["jobs"], [])
 
             request = urllib.request.Request(
-                base + "/api/admin/queue",
-                headers={"Host": "example.com"},
+                base + "/api/admin/stop-job",
+                data=json.dumps({"id": str(uuid.uuid4())}).encode("utf-8"),
+                headers={
+                    "Host": "example.com",
+                    "CF-Connecting-IP": "8.8.8.8",
+                    "Content-Type": "application/json",
+                },
+                method="POST",
             )
             with self.assertRaises(urllib.error.HTTPError) as denied:
                 urllib.request.urlopen(request)
             self.assertEqual(denied.exception.code, 403)
             denied.exception.close()
+
+    def test_admin_stop_job_only_stops_the_selected_local_operation(self):
+        selected_id = str(uuid.uuid4())
+        other_id = str(uuid.uuid4())
+        selected_event = threading.Event()
+        other_event = threading.Event()
+        accounts = [
+            {
+                "id": selected_id,
+                "running": True,
+                "finished": False,
+                "phase": "جاري الحل...",
+                "_stop_event": selected_event,
+            },
+            {
+                "id": other_id,
+                "running": True,
+                "finished": False,
+                "phase": "جاري الحل...",
+                "_stop_event": other_event,
+            },
+        ]
+        with (
+            patch.object(server, "_accounts", accounts),
+            patch.object(server, "_queue_store", None),
+            self._running_api() as base,
+        ):
+            request = urllib.request.Request(
+                base + "/api/admin/stop-job",
+                data=json.dumps({"id": selected_id}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(request) as response:
+                result = json.loads(response.read().decode("utf-8"))
+
+        self.assertTrue(result["ok"])
+        self.assertTrue(selected_event.is_set())
+        self.assertFalse(other_event.is_set())
+        self.assertEqual(accounts[0]["phase"], "جاري الإيقاف...")
+        self.assertEqual(accounts[1]["phase"], "جاري الحل...")
+
+    def test_persisted_queue_stop_cancels_only_the_selected_queued_job(self):
+        queue = object.__new__(PostgresQueue)
+        queue._psycopg = type("PsycopgStub", (), {"Error": Exception})
+        connection = MagicMock()
+        cursor = MagicMock()
+        connection.__enter__.return_value = connection
+        connection.cursor.return_value.__enter__.return_value = cursor
+        queue._connect = MagicMock(return_value=connection)
+        job_id = uuid.uuid4()
+        operation_id = uuid.uuid4()
+        cursor.fetchone.return_value = {
+            "operation_id": operation_id,
+            "code_fingerprint": "selected-fingerprint",
+            "owner_user_id": "selected-owner",
+        }
+
+        with (
+            patch.object(queue, "_settle_subscription_use") as settle_use,
+            patch.object(queue, "_refresh_operations") as refresh_operations,
+        ):
+            result = queue.request_stop_job(job_id)
+
+        self.assertEqual(result, {"cancelled": True, "stopping": False})
+        self.assertIn("WHERE job.id = %s AND job.status = 'queued'", cursor.execute.call_args.args[0])
+        self.assertEqual(cursor.execute.call_args.args[1], (job_id,))
+        settle_use.assert_called_once_with(
+            cursor, "selected-owner", operation_id, "selected-fingerprint", False
+        )
+        refresh_operations.assert_called_once_with(cursor, {operation_id})
+
+    def test_persisted_queue_stop_requests_cancellation_for_running_job(self):
+        queue = object.__new__(PostgresQueue)
+        queue._psycopg = type("PsycopgStub", (), {"Error": Exception})
+        connection = MagicMock()
+        cursor = MagicMock()
+        connection.__enter__.return_value = connection
+        connection.cursor.return_value.__enter__.return_value = cursor
+        queue._connect = MagicMock(return_value=connection)
+        job_id = uuid.uuid4()
+        operation_id = uuid.uuid4()
+        cursor.fetchone.side_effect = [None, {"operation_id": operation_id}]
+
+        with patch.object(queue, "_refresh_operations") as refresh_operations:
+            result = queue.request_stop_job(job_id)
+
+        self.assertEqual(result, {"cancelled": False, "stopping": True})
+        self.assertEqual(cursor.execute.call_count, 2)
+        running_query, running_params = cursor.execute.call_args.args
+        self.assertIn("SET cancel_requested = TRUE", running_query)
+        self.assertIn("WHERE id = %s AND status = 'running'", running_query)
+        self.assertEqual(running_params, (job_id,))
+        refresh_operations.assert_called_once_with(cursor, {operation_id})
 
     def test_local_mode_needs_no_auth_or_subscription_api(self):
         with patch.object(server, "_queue_store", None), self._running_api() as base:

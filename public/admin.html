@@ -324,6 +324,14 @@
     }
     .skip:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.07); }
     .skip:disabled { cursor: not-allowed; opacity: .48; }
+    .job-action { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cancel-job {
+      min-height: 39px; padding: 0 13px; border: 1px solid rgba(255, 112, 112, .35); border-radius: 11px;
+      color: #ffd2d2; background: rgba(190, 48, 48, .16); font-weight: 800; font-size: 12px;
+      cursor: pointer; transition: transform .16s ease, filter .16s ease;
+    }
+    .cancel-job:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.15); }
+    .cancel-job:disabled { cursor: wait; opacity: .62; }
     .empty, .error {
       display: grid; place-items: center; min-height: 190px; padding: 28px; text-align: center; color: var(--muted); line-height: 1.8;
     }
@@ -624,7 +632,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">Q</div>
-        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.14</p></div>
+        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.18</p></div>
       </div>
       <div class="topbar-actions"></div>
     </header>
@@ -1996,6 +2004,11 @@
         button.disabled = job.running;
         button.dataset.jobId = job.id;
         button.addEventListener("click", () => startNow(button));
+        const cancelButton = addText(action, "button", "cancel-job", "إلغاء");
+        cancelButton.type = "button";
+        cancelButton.dataset.jobId = job.id;
+        cancelButton.setAttribute("aria-label", "إلغاء عملية الحساب " + job.code);
+        cancelButton.addEventListener("click", () => cancelJob(cancelButton, job.code));
         row.appendChild(action);
         jobsRoot.appendChild(row);
       });
@@ -2146,6 +2159,31 @@
         await refresh();
       } catch (error) {
         showToast(error.message || "تعذّر بدء العملية.");
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+
+    async function cancelJob(button, code) {
+      if (!window.confirm("هل تريد إلغاء عملية الحساب " + code + "؟")) return;
+      button.disabled = true;
+      const originalText = button.textContent;
+      button.textContent = "جار الإلغاء...";
+      try {
+        const response = await adminFetch("/api/admin/stop-job", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: button.dataset.jobId })
+        });
+        if (response.status === 404) {
+          throw new Error("الخادم الحالي لا يدعم إلغاء عملية منفردة؛ لم يتم إلغاء العملية. أعد تشغيله بعد انتهاء العمليات النشطة لتحميل التحديث.");
+        }
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.message || "تعذّر إلغاء العملية.");
+        showToast(data.message);
+        await refresh();
+      } catch (error) {
+        showToast(error.message || "تعذّر إلغاء العملية.");
         button.disabled = false;
         button.textContent = originalText;
       }

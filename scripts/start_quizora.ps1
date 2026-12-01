@@ -1,20 +1,26 @@
-﻿$ErrorActionPreference = "Continue"
+﻿$ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $projectRoot
+$runtimeDirectory = Join-Path $projectRoot ".local-run"
+New-Item -ItemType Directory -Path $runtimeDirectory -Force | Out-Null
+$runStamp = Get-Date -Format "yyyyMMdd-HHmmss"
 
-# 1. إيقاف أي عمليات سابقة على المنافذ 8700 و 8080 وأنفاق ngrok
-Write-Host "[1/4] فحص وإيقاف أي عمليات سابقة..." -ForegroundColor Yellow
-$ports = @(8700, 8080)
-foreach ($p in $ports) {
-    $conns = Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue
-    foreach ($c in $conns) {
-        try { Stop-Process -Id $c.OwningProcess -Force -ErrorAction SilentlyContinue } catch {}
+function Get-ListenerProcess {
+    param([int]$Port)
+
+    $processIds = @(
+        Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
+            Select-Object -ExpandProperty OwningProcess -Unique
+    )
+    if ($processIds.Count -gt 1) {
+        throw "أكثر من عملية تستمع على المنفذ $Port."
     }
+    if ($processIds.Count -eq 0) { return $null }
+    return Get-CimInstance Win32_Process -Filter "ProcessId = $($processIds[0])"
 }
-Get-Process -Name "ngrok", "cloudflared" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 
-# 2. تحديد مسارات البرامج
+# تحديد مسارات البرامج
 $pythonExe = "C:\Users\HOSSAM\AppData\Local\Programs\Python\Python314\python.exe"
 if (-not (Test-Path $pythonExe)) {
     $pythonCmd = Get-Command "python.exe" -ErrorAction SilentlyContinue
@@ -33,18 +39,109 @@ if (-not (Test-Path $ngrokExe)) {
     $ngrokExe = if ($ngrokCmd) { $ngrokCmd.Source } else { "ngrok" }
 }
 
-# 3. تشغيل محرك الباك إند المركزي
-Write-Host "[2/4] تشغيل محرك الباك إند المركزي (Port 8700)..." -ForegroundColor Cyan
-Start-Process -FilePath $pythonExe -ArgumentList "backend\server.py" -WorkingDirectory $projectRoot -RedirectStandardOutput "$projectRoot\backend.log" -RedirectStandardError "$projectRoot\backend_err.log" -WindowStyle Hidden
+# تشغيل محرك الباك إند دون قطع أي عملية قائمة
+Write-Host "[1/3] التأكد من تشغيل الباك إند (Port 8700)..." -ForegroundColor Cyan
+$backendProcess = Get-ListenerProcess 8700
+if ($backendProcess) {
+    if ($backendProcess.Name -notmatch "^python(w)?\.exe$" -or $backendProcess.CommandLine -notmatch "backend[\\/]server\.py") {
+        throw "المنفذ 8700 مستخدم من عملية غير معروفة؛ لم أوقفها."
+    }
+    Write-Host "الباك إند يعمل بالفعل؛ لم تتم إعادة تشغيله." -ForegroundColor Green
+} else {
+    $previousPort = $env:PORT
+    try {
+        $env:PORT = "8700"
+        $backendProcess = Start-Process `
+            -FilePath $pythonExe `
+            -ArgumentList @("-u", "backend\server.py") `
+            -WorkingDirectory $projectRoot `
+            -RedirectStandardOutput (Join-Path $runtimeDirectory "backend.$runStamp.out.log") `
+            -RedirectStandardError (Join-Path $runtimeDirectory "backend.$runStamp.err.log") `
+            -WindowStyle Hidden `
+            -PassThru
+    } finally {
+        if ($null -eq $previousPort) {
+            Remove-Item Env:PORT -ErrorAction SilentlyContinue
+        } else {
+            $env:PORT = $previousPort
+        }
+    }
+}
 
-# 4. تشغيل ngrok باستخدام بيانات الاعتماد المحلية
-Write-Host "[3/4] تشغيل نفق ngrok..." -ForegroundColor Cyan
-$ngrokLog = "$projectRoot\tunnel.log"
-$ngrokErrorLog = "$projectRoot\tunnel_err.log"
-Start-Process -FilePath $ngrokExe -ArgumentList @("http", "8700", "--log=stdout") -WorkingDirectory $projectRoot -RedirectStandardOutput $ngrokLog -RedirectStandardError $ngrokErrorLog -WindowStyle Hidden
+$backendHealth = $null
+for ($i = 0; $i -lt 90; $i++) {
+    try {
+        $backendHealth = Invoke-RestMethod -Uri "http://127.0.0.1:8700/api/health" -TimeoutSec 3
+        if ($backendHealth.ok) { break }
+    } catch {}
+    Start-Sleep -Seconds 1
+}
+if (-not $backendHealth -or -not $backendHealth.ok) {
+    throw "لم يستجب الباك إند على المنفذ 8700."
+}
+
+# تشغيل مشرف نفق Cloudflare؛ يعيد تشغيل cloudflared تلقائيًا إذا توقف
+Write-Host "[2/3] التأكد من تشغيل نفق Cloudflare..." -ForegroundColor Cyan
+$tunnelSupervisor = Get-CimInstance Win32_Process |
+    Where-Object {
+        $_.Name -match "^python(w)?\.exe$" -and
+        $_.CommandLine -match "run_tunnel\.py"
+    } |
+    Select-Object -First 1
+$cloudflaredProcess = Get-CimInstance Win32_Process |
+    Where-Object { $_.Name -eq "cloudflared.exe" } |
+    Select-Object -First 1
+if (-not $tunnelSupervisor -and -not $cloudflaredProcess) {
+    Start-Process `
+        -FilePath $pythonExe `
+        -ArgumentList @("-u", "run_tunnel.py") `
+        -WorkingDirectory $projectRoot `
+        -RedirectStandardOutput (Join-Path $runtimeDirectory "cloudflare-supervisor.$runStamp.out.log") `
+        -RedirectStandardError (Join-Path $runtimeDirectory "cloudflare-supervisor.$runStamp.err.log") `
+        -WindowStyle Hidden
+    Write-Host "تم تشغيل مشرف النفق في الخلفية." -ForegroundColor Green
+} elseif ($tunnelSupervisor) {
+    Write-Host "مشرف نفق Cloudflare يعمل بالفعل." -ForegroundColor Green
+} else {
+    Write-Warning "يوجد cloudflared يعمل دون المشرف التلقائي؛ لم أشغّل نفقًا مكررًا."
+}
+
+$cloudflareReady = $false
+for ($i = 0; $i -lt 90; $i++) {
+    try {
+        $publicHealth = Invoke-RestMethod -Uri "https://api.quizora.online/api/health" -TimeoutSec 5
+        if ($publicHealth.ok) { $cloudflareReady = $true; break }
+    } catch {}
+    Start-Sleep -Seconds 1
+}
+if ($cloudflareReady) {
+    Write-Host "نفق Cloudflare متصل بالباك إند." -ForegroundColor Green
+} else {
+    Write-Warning "النفق يعمل في الخلفية وسيعيد المحاولة، لكن api.quizora.online لم يستجب بعد."
+}
 
 $tunnelUrl = ""
-for ($i = 0; $i -lt 60; $i++) {
+try {
+    $ngrokStatus = Invoke-RestMethod -Uri "http://127.0.0.1:4040/api/tunnels" -TimeoutSec 2
+    $tunnel = $ngrokStatus.tunnels |
+        Where-Object { $_.proto -eq "https" -and $_.config.addr -match ":8700(?:/|$)" } |
+        Select-Object -First 1
+    if ($tunnel) { $tunnelUrl = $tunnel.public_url.TrimEnd("/") }
+} catch {}
+if (-not $tunnelUrl -and (Test-Path $ngrokExe)) {
+    $ngrokProcesses = Get-CimInstance Win32_Process |
+        Where-Object { $_.Name -eq "ngrok.exe" }
+    if (-not $ngrokProcesses) {
+        Start-Process `
+            -FilePath $ngrokExe `
+            -ArgumentList @("http", "8700", "--log=stdout") `
+            -WorkingDirectory $projectRoot `
+            -RedirectStandardOutput (Join-Path $runtimeDirectory "ngrok.$runStamp.out.log") `
+            -RedirectStandardError (Join-Path $runtimeDirectory "ngrok.$runStamp.err.log") `
+            -WindowStyle Hidden
+    }
+}
+for ($i = 0; -not $tunnelUrl -and $i -lt 60; $i++) {
     Start-Sleep -Seconds 1
     try {
         $ngrokStatus = Invoke-RestMethod -Uri "http://127.0.0.1:4040/api/tunnels" -TimeoutSec 2
@@ -57,7 +154,6 @@ for ($i = 0; $i -lt 60; $i++) {
         }
     } catch {}
 }
-
 if ($tunnelUrl) {
     $statusData = @{ "enabled" = $true }
     $statusSource = "$projectRoot\.local-run\site_status.json"
@@ -75,7 +171,7 @@ if ($tunnelUrl) {
         }
     }
     $statusData["tunnel"] = $tunnelUrl
-    $statusData["version"] = "2.4.14"
+    $statusData["version"] = $backendHealth.version
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     foreach ($statusPath in @("$projectRoot\.local-run\site_status.json", "$projectRoot\public\site_status.json")) {
         $statusDirectory = Split-Path -Parent $statusPath
@@ -85,50 +181,43 @@ if ($tunnelUrl) {
         [System.IO.File]::WriteAllText($statusPath, ($statusData | ConvertTo-Json -Depth 10), $utf8NoBom)
     }
     Write-Host "رابط الموقع العام الحالي: $tunnelUrl" -ForegroundColor Green
-} else {
-    Write-Warning "لم يظهر رابط ngrok خلال 60 ثانية. تأكد من إعداد التوكن محليًا ومن توفر حصة الحساب؛ راجع tunnel_err.log."
 }
 
-# 5. تشغيل خادم الويب والواجهات
-Write-Host "[4/4] تشغيل خادم الويب والواجهات (Port 8080)..." -ForegroundColor Cyan
-Start-Process -FilePath $phpExe -ArgumentList "-S 127.0.0.1:8080 -t public" -WorkingDirectory $projectRoot -RedirectStandardOutput "$projectRoot\web.log" -RedirectStandardError "$projectRoot\web_err.log" -WindowStyle Hidden
-
-# 6. التحقق من جاهزية الخوادم
-Write-Host "جارٍ التحقق من جاهزية الخوادم..." -ForegroundColor Yellow
-$backendReady = $false
+# تشغيل خادم الويب إن لم يكن يعمل بالفعل
+Write-Host "[3/3] التأكد من تشغيل الواجهة المحلية (Port 8080)..." -ForegroundColor Cyan
+$webProcess = Get-ListenerProcess 8080
 $webReady = $false
-
-for ($i = 0; $i -lt 12; $i++) {
-    Start-Sleep -Milliseconds 600
-    if (-not $backendReady) {
-        try {
-            $res = Invoke-RestMethod -Uri "http://127.0.0.1:8700/api/health" -TimeoutSec 2 -ErrorAction SilentlyContinue
-            if ($res.ok) { $backendReady = $true }
-        } catch {}
-    }
+if ($webProcess) {
+    try {
+        $page = Invoke-WebRequest -Uri "http://127.0.0.1:8080/admin" -UseBasicParsing -TimeoutSec 5
+        $webReady = $page.StatusCode -eq 200
+    } catch {}
     if (-not $webReady) {
+        throw "المنفذ 8080 مستخدم بالفعل لكن لوحة الإدارة المحلية لا تستجيب؛ لم أوقف العملية."
+    }
+    Write-Host "خادم الويب يعمل بالفعل؛ لم تتم إعادة تشغيله." -ForegroundColor Green
+} else {
+    Start-Process `
+        -FilePath $phpExe `
+        -ArgumentList @("-S", "127.0.0.1:8080", "-t", "public") `
+        -WorkingDirectory $projectRoot `
+        -RedirectStandardOutput (Join-Path $runtimeDirectory "web.$runStamp.out.log") `
+        -RedirectStandardError (Join-Path $runtimeDirectory "web.$runStamp.err.log") `
+        -WindowStyle Hidden
+    for ($i = 0; $i -lt 30; $i++) {
+        Start-Sleep -Seconds 1
         try {
-            $res2 = Invoke-WebRequest -Uri "http://127.0.0.1:8080/maintenance.html" -UseBasicParsing -TimeoutSec 2 -ErrorAction SilentlyContinue
-            if ($res2.StatusCode -eq 200) { $webReady = $true }
+            $page = Invoke-WebRequest -Uri "http://127.0.0.1:8080/admin" -UseBasicParsing -TimeoutSec 3
+            if ($page.StatusCode -eq 200) { $webReady = $true; break }
         } catch {}
     }
-    if ($backendReady -and $webReady) { break }
 }
 
-if ($backendReady -and $webReady) {
+if ($backendHealth.ok -and $webReady) {
     Write-Host ""
-    Write-Host "========================================================" -ForegroundColor Green
-    Write-Host "  تم تشغيل جميع خوادم QUIZORA بنجاح وجاهزة للعمل!" -ForegroundColor Green
-    Write-Host "  - الواجهة المحلية:  http://127.0.0.1:8080/" -ForegroundColor White
-    Write-Host "  - لوحة الإدارة:     http://127.0.0.1:8080/admin" -ForegroundColor White
-    Write-Host "  - الباك إند:        http://127.0.0.1:8700/" -ForegroundColor White
-    if ($tunnelUrl) {
-        Write-Host "  - رابط الموقع العام: $tunnelUrl" -ForegroundColor Green
-    }
-    Write-Host "========================================================" -ForegroundColor Green
-    if ($tunnelUrl) { Start-Process $tunnelUrl } else { Start-Process "http://127.0.0.1:8080/" }
+    Write-Host "تم التأكد من تشغيل الباك إند والواجهة ونفق Cloudflare دون إيقاف أي عملية قائمة." -ForegroundColor Green
+    Write-Host "لوحة الإدارة: http://127.0.0.1:8080/admin" -ForegroundColor White
+    Write-Host "فحص API العام: $(if ($cloudflareReady) { 'متصل' } else { 'النفق يعيد المحاولة' })" -ForegroundColor White
 } else {
-    Write-Host ""
-    Write-Host "[تنبيه] جارٍ فتح الموقع في المتصفح..." -ForegroundColor Yellow
-    Start-Process "http://127.0.0.1:8080/"
+    throw "تعذّر التحقق من جاهزية الواجهة المحلية."
 }

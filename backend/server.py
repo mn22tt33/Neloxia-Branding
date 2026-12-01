@@ -61,7 +61,7 @@ _ORIG_STDOUT = sys.stdout
 
 PORT_BASE = int(os.environ.get("PORT", "8700"))
 _server_port = PORT_BASE
-VERSION = "2.4.17"
+VERSION = "2.4.18"
 MAX_ACCOUNTS = 5000
 MAX_LOG_LINES = 800
 STATUS_LOG_LINES = 120
@@ -4065,6 +4065,57 @@ def make_handler():
                 return
             if route == "/api/admin/subscription-codes/delete":
                 self._admin_delete_subscription_code()
+                return
+            if route == "/api/admin/stop-job":
+                try:
+                    data = self._read_json()
+                    if not isinstance(data, dict):
+                        raise ValueError("Invalid request body.")
+                    job_id = str(uuid.UUID(str(data.get("id") or "")))
+                except (ValueError, TypeError, json.JSONDecodeError):
+                    self._json(400, {"ok": False, "message": "معرّف العملية غير صالح."})
+                    return
+
+                try:
+                    if _queue_store:
+                        result = _queue_store.request_stop_job(job_id)
+                        stopped = result["cancelled"] or result["stopping"]
+                    else:
+                        with _lock:
+                            account = next(
+                                (
+                                    item for item in _accounts
+                                    if item.get("id") == job_id
+                                    and item.get("running")
+                                    and not item.get("finished")
+                                ),
+                                None,
+                            )
+                            stop_event = account.get("_stop_event") if account else None
+                            if stop_event:
+                                stop_event.set()
+                                account["phase"] = "جاري الإيقاف..."
+                        stopped = bool(stop_event)
+                        if stopped:
+                            with _concurrency_lock:
+                                _concurrency_lock.notify_all()
+                        result = {"cancelled": False, "stopping": stopped}
+                except QueueStoreError:
+                    self._json(503, {"ok": False, "message": "تعذّر إيقاف العملية المحددة."})
+                    return
+
+                if not stopped:
+                    self._json(409, {
+                        "ok": False,
+                        "message": "العملية غير نشطة أو انتهت بالفعل.",
+                    })
+                    return
+                message = (
+                    "تم إلغاء العملية قبل بدء التنفيذ."
+                    if result["cancelled"]
+                    else "تم إرسال طلب إيقاف العملية."
+                )
+                self._json(200, {"ok": True, "message": message})
                 return
             if route == "/api/auth/logout":
                 if not self._auth_mutation_allowed():
