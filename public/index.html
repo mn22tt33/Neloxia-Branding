@@ -251,7 +251,7 @@
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.addEventListener("message", function(event){
       if (event.data && event.data.type === "SW_UPDATED") {
-        var swVer = event.data.version || "2.4.15";
+        var swVer = event.data.version || "2.4.16";
         if (!sessionStorage.getItem("sw_reloaded_flag_" + swVer)) {
           sessionStorage.setItem("sw_reloaded_flag_" + swVer, "1");
           window.location.reload(true);
@@ -259,7 +259,7 @@
       }
     });
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("/sw.js?v=2.4.15", {
+      navigator.serviceWorker.register("/sw.js?v=2.4.16", {
         updateViaCache: "none"
       }).then(function(registration){
         return registration.update();
@@ -2031,7 +2031,7 @@
     <img class="brand-logo" src="/assets/quizora-logo.png" alt="شعار QUIZORA الجديد">
     <div class="brand-copy">
       <h1>QUIZORA</h1>
-      <span class="brand-version" aria-label="الإصدار 2.4.15">v2.4.15</span>
+      <span class="brand-version" aria-label="الإصدار 2.4.16">v2.4.16</span>
     </div>
   </div>
   <div id="headerQuotaBadge" class="header-quota-badge">
@@ -2358,7 +2358,7 @@
       <span>التحديثات والروابط الجديدة تُنشر في الجروب مباشرة أولاً بأول</span>
     </div>
     
-    <div class="server-offline-version">QUIZORA • v2.4.15</div>
+    <div class="server-offline-version">QUIZORA • v2.4.16</div>
   </main>
 </div>
 
@@ -3544,10 +3544,11 @@
         });
     }
 
-    return attemptHealth(12000).catch(function(){
+    return attemptHealth(7000).catch(function(){
       // محاولة ثانية سريعة في حال كان التأخير بسبب استيقاظ النفق أو الشبكة
-      return attemptHealth(8000).catch(function(){
-        // فحص الملف الثابت كمرجع أخير قبل إظهار شاشة الإغلاق
+      return attemptHealth(5000).catch(function(){
+        // فحص /site_status.json فقط لمعرفة إن كان هناك رابط نفق بديل على غير الدومين الرسمي،
+        // أما إذا تعذّر الوصول للخادم فعلياً فتظهر واجهة "الرابط اتغير يا نجم"
         return fetch("/site_status.json?_t=" + Date.now(), { cache: "no-store" })
           .then(function(r){ return r.ok ? r.json() : null; })
           .then(function(st){
@@ -3555,39 +3556,52 @@
               showMaintenanceOnMain(true);
               return false;
             }
-            if (st && st.enabled === true) {
-              if (st.tunnel) rememberTunnelBase(st.tunnel);
-              showMaintenanceOnMain(false);
-              return true;
+            if (st && st.tunnel && rememberTunnelBase(st.tunnel)) {
+              return attemptHealth(5000).catch(function(){
+                showMaintenanceOnMain(true);
+                return false;
+              });
             }
-            showMaintenanceOnMain(false);
-            return true;
+            showMaintenanceOnMain(true);
+            return false;
           })
           .catch(function(){
-            showMaintenanceOnMain(false);
-            return true;
+            showMaintenanceOnMain(true);
+            return false;
           });
       });
     });
   }
 
-  var APP_VERSION = "2.4.15";
+  var APP_VERSION = "2.4.16";
+  var watchdogFailCount = 0;
   function liveHealthWatchdog(){
     if (isLocalHost) return;
+    if (navigator.onLine === false) {
+      showMaintenanceOnMain(true);
+      return;
+    }
     apiFetch("/api/health?_t=" + Date.now(), { cache: "no-store" })
       .then(function(res){
         if (!res.ok) {
-          return null;
+          throw new Error("health status " + res.status);
         }
         return res.json();
       })
       .then(function(payload){
-        if (!payload) return;
+        if (!payload || payload.ok !== true) {
+          throw new Error("invalid health payload");
+        }
+        watchdogFailCount = 0;
         if (payload.maintenance === true) {
           showMaintenanceOnMain(true);
           return;
         }
         showMaintenanceOnMain(false);
+        if (state.userQuota && state.userQuota.unavailable) {
+          var u = getStoredUser();
+          if (u && u.phone) checkUserStatusOnline(u.phone);
+        }
         if (payload.version && payload.version !== APP_VERSION) {
           var lastReloadedVersion = sessionStorage.getItem("quizora_reloaded_ver");
           if (lastReloadedVersion !== payload.version) {
@@ -3597,10 +3611,19 @@
         }
       })
       .catch(function(){
-        // Do not force maintenance or reload on brief network blips
+        watchdogFailCount++;
+        if (watchdogFailCount >= 2 || navigator.onLine === false) {
+          showMaintenanceOnMain(true);
+        }
       });
   }
   window.setInterval(liveHealthWatchdog, 4000);
+  window.addEventListener("offline", function(){
+    if (!isLocalHost) showMaintenanceOnMain(true);
+  });
+  window.addEventListener("online", function(){
+    if (!isLocalHost) liveHealthWatchdog();
+  });
   document.addEventListener("visibilitychange", function(){
     if (!document.hidden && !isLocalHost) liveHealthWatchdog();
   });

@@ -61,7 +61,7 @@ _ORIG_STDOUT = sys.stdout
 
 PORT_BASE = int(os.environ.get("PORT", "8700"))
 _server_port = PORT_BASE
-VERSION = "2.4.15"
+VERSION = "2.4.16"
 MAX_ACCOUNTS = 5000
 MAX_LOG_LINES = 800
 STATUS_LOG_LINES = 120
@@ -1228,9 +1228,16 @@ def _install_qureo():
                 merged = bank.get(str(cid), {})
                 if not isinstance(merged, dict):
                     merged = {}
+                synthetic = getattr(self_, "_last_synthetic_keys", set()) or set()
                 for q, pair in key.items():
                     q_str = str(q)
-                    if q_str.startswith("_obj_") or not isinstance(pair, (tuple, list)) or len(pair) != 2:
+                    if (
+                        q_str.startswith("_obj_")
+                        or q_str in synthetic
+                        or re.search(r"_(?:step_)?\d+$", q_str)
+                        or not isinstance(pair, (tuple, list))
+                        or len(pair) != 2
+                    ):
                         continue
                     merged[q_str] = [pair[0], pair[1]]
                 bank[str(cid)] = merged

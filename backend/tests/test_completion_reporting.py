@@ -1003,5 +1003,84 @@ class CompletionReportingTests(unittest.TestCase):
         next_button.click.assert_called()
         retry_button.click.assert_not_called()
 
+    def test_qureo_lecture_talks_skips_dialogue_and_avoids_unbound_errors(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {
+            "90001": {
+                "90001030": ["description", 'console.log("Programming");'],
+                "9000103012": ["code", 'console.log("Hello");'],
+                "tests": {"90001030": ["description", 'console.log("Programming");']},
+            }
+        }
+        solver.answer_file = "unused.json"
+        solver._bank_lock = threading.Lock()
+        solver._course_code = "javascript_ar"
+        solver._req = Mock(return_value=SimpleNamespace(status=200))
+        talks = [
+            {"id": 9000103001, "type": "serif", "body": {"serif": "مرحبا"}},
+            {"id": 9000103002, "type": "lecture", "body": {"serif": "شرح"}},
+            {
+                "id": 9000103005,
+                "type": "choice_question",
+                "value": {"choice_question": {"value": "1"}},
+                "body": {"choices": [{"value": 1, "is_correct": True}]},
+            },
+            {
+                "id": 9000103012,
+                "type": "try",
+                "value": {"try": {"answer": "console.log(0);"}},
+                "body": {"codes": [{"default_code": "console.log(0);"}]},
+            },
+            {
+                "id": 9000103017,
+                "type": "try",
+                "body": {"codes": [{"placeholders": [{"name": "fitbBlock1", "model_answer": 'console.log("Good morning");'}]}]},
+            },
+        ]
+
+        cnt = solver._solve_lecture_talks(90001030, 90001, talks=talks)
+
+        self.assertEqual(cnt, 3)
+        put_paths = [c.args[1] for c in solver._req.call_args_list]
+        self.assertNotIn("/api/study/students/lecture-talks/9000103001", put_paths)
+        self.assertNotIn("/api/study/students/lecture-talks/9000103002", put_paths)
+        self.assertIn("/api/study/students/lecture-talks/9000103012", put_paths)
+        self.assertIn("/api/study/students/lecture-talks/9000103017", put_paths)
+
+    def test_qureo_normalize_answer_code_and_save_key_skips_synthetic_aliases(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {
+            "90021": {
+                "9002102010": ["code", "let x = 1;"],
+                "9002102012": ["code", "let y = 2;"],
+            }
+        }
+        solver.answer_file = "unused.json"
+        solver._bank_lock = threading.Lock()
+        solver._save_answers = Mock()
+
+        norm = solver._normalize_answer_item({"type": "description", "answer_code": "let number;"})
+        self.assertEqual(norm["kind"], "code")
+        self.assertEqual(norm["value"], "let number;")
+
+        key = solver._stored_key("90021")
+        key[90021099] = ("choice", 555)
+        solver._save_key("90021", key)
+
+        saved_keys = set(solver.answers["90021"].keys())
+        self.assertIn("90021099", saved_keys)
+        self.assertFalse(any("_step_" in k for k in saved_keys))
+        self.assertNotIn("900210201", saved_keys)
+
+    def test_qureo_solve_chapter_returns_none_when_test_fails(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.complete_chapter_lectures = Mock()
+        solver.solve_test = Mock(return_value={"ok": False, "correct": 0, "reason": "لا توجد أسئلة"})
+
+        with patch("qureo_solver.stop_requested", return_value=False):
+            row = solver._solve_chapter({"id": 90001, "name": "مقدمة", "question_count": 6}, None, None)
+
+        self.assertIsNone(row)
+
 if __name__ == "__main__":
     unittest.main()
