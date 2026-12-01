@@ -455,6 +455,7 @@
   .track-copy,.year-copy,.service-copy{display:grid;gap:3px;min-width:0;overflow:hidden}
   .track-copy b,.year-copy b,.service-copy b{font-size:13px;font-weight:850}
   .track-copy small,.year-copy small,.service-copy small{color:var(--muted);font-size:11px;line-height:1.6}
+  .track-copy .track-coverage{color:#594259;font-size:12px;font-weight:800;line-height:1.45}
   .year-number{background:#F1ECF6;color:var(--ink-2);font-size:13px;direction:ltr}
   .year-card.selected .year-number{background:linear-gradient(135deg,var(--brand-600),var(--brand-800));color:#fff}
   .selection-check,.service-check{
@@ -1595,6 +1596,7 @@
   @media (max-width:520px){
     .track-grid,.year-grid{grid-template-columns:1fr}
     .track-card,.year-card{min-height:74px}
+    .track-card[data-track="general"]{min-height:92px}
     .panel-head h2{font-size:19px}
     .selection-heading{margin-bottom:12px}
     .service-heading{display:block}
@@ -2197,7 +2199,7 @@
         <div class="track-grid">
           <button type="button" class="track-card selected" data-track="general" aria-pressed="true">
             <span class="track-symbol" aria-hidden="true">ع</span>
-            <span class="track-copy"><b>حكومي</b><small>(التعليم الفني والأزهري)</small></span>
+            <span class="track-copy"><b>حكومي</b><small class="track-coverage">(التعليم الفني والأزهري)</small></span>
             <span class="selection-check" aria-hidden="true">✓</span>
           </button>
           <button type="button" class="track-card is-disabled" data-track="languages" disabled aria-disabled="true" title="قسم اللغات مغلق حالياً" style="cursor:not-allowed;opacity:0.55;filter:grayscale(0.6);">
