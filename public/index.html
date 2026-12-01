@@ -39,6 +39,7 @@
 <script>
 (function() {
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
+  var isOfficialSite = /^(quizora\.online|www\.quizora\.online)$/i.test(location.hostname);
   var key = "quizora_user_session_v1";
   var appConfig = window.APP_CONFIG || {};
   var base = (typeof appConfig.apiBaseUrl === "string" && appConfig.apiBaseUrl) ? appConfig.apiBaseUrl : "https://api.quizora.online";
@@ -93,7 +94,7 @@
           location.replace("/maintenance.html");
           return;
         }
-        if (typeof status.tunnel === "string") {
+        if (!isOfficialSite && typeof status.tunnel === "string") {
           try {
             var tunnel = new URL(status.tunnel);
             if (tunnel.protocol === "https:" &&
@@ -2392,7 +2393,7 @@
   var isOfficialSite = /^(quizora\.online|www\.quizora\.online)$/i.test(location.hostname);
   var localPythonBase = isLocalHost ? (location.port === "8700" ? "" : location.protocol + "//" + location.hostname + ":8700") : "";
 
-  var API_BASE_CANDIDATES = isOfficialSite ? [""] : [
+  var API_BASE_CANDIDATES = isOfficialSite ? ["", "https://api.quizora.online"] : [
     configuredApiBase,
     "https://api.quizora.online"
   ].filter(function(base){

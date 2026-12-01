@@ -16,6 +16,42 @@ export default {
       });
     }
 
+    if (url.pathname === '/site_status.json' && request.method === 'GET') {
+      const assetResponse = await env.ASSETS.fetch(request);
+      let savedStatus = {};
+      try {
+        savedStatus = await assetResponse.clone().json();
+      } catch (_) {}
+
+      try {
+        const healthUrl = new URL('/api/health', backendOrigin);
+        healthUrl.searchParams.set('_t', Date.now().toString());
+        const healthResponse = await fetch(healthUrl.toString(), {
+          headers: { 'Accept': 'application/json', 'ngrok-skip-browser-warning': '1' },
+          cache: 'no-store',
+        });
+        const health = await healthResponse.json();
+        if (health && typeof health.maintenance === 'boolean' &&
+            (healthResponse.ok || health.maintenance)) {
+          return new Response(JSON.stringify({
+            ...savedStatus,
+            enabled: !health.maintenance,
+          }), {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+              'CDN-Cache-Control': 'no-store',
+            },
+          });
+        }
+      } catch (err) {
+        console.error('Live site status lookup failed:', err);
+      }
+
+      return assetResponse;
+    }
+
     // Proxy API requests through the configured Cloudflare Tunnel hostname.
     if (url.pathname.startsWith('/api/')) {
       try {

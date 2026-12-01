@@ -273,9 +273,8 @@
       .then(function(response) { return response.ok ? response.json() : null; })
       .catch(function() { return null; })
       .then(function(status) {
-        if (status && status.enabled === false) return;
         var bases = [];
-        if (status && typeof status.tunnel === "string") {
+        if (!isOfficialSite && status && status.enabled !== false && typeof status.tunnel === "string") {
           try {
             var tunnel = new URL(status.tunnel);
             if (tunnel.protocol === "https:" && tunnelPattern.test(tunnel.hostname)) {
