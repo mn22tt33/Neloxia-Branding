@@ -1152,6 +1152,14 @@ class QureoSolver:
                 return str(entry_pair[1] or "")
             return ""
 
+        def _extract_quoted_literals(txt):
+            return [
+                m.strip()
+                for m in re.findall(r'["\']([A-Za-z0-9 _!?\.,\'+-]{3,})["\']', str(txt or ""))
+                if m.strip()
+                and m.strip().lower() not in ("python", "javascript", "html", "css", "code", "try", "good", "fitbblock1", "fitbblock2")
+            ]
+
         def _entry_matches_literals(entry_pair, entry_obj, lits):
             if not lits:
                 return False
@@ -1159,6 +1167,15 @@ class QureoSolver:
             if not txt:
                 return False
             return any(lit in txt for lit in lits)
+
+        def _entry_conflicts_with_literals(entry_pair, entry_obj, lits):
+            if not lits:
+                return False
+            txt = _entry_code_text(entry_pair, entry_obj)
+            if not txt:
+                return False
+            entry_lits = _extract_quoted_literals(txt)
+            return bool(entry_lits) and not any(el in lits for el in entry_lits) and not any(pl in txt for pl in lits)
 
         def _submit_with_reset_retry(talk_id_arg, payloads, had_existing=False):
             last_resp = None
@@ -1374,6 +1391,8 @@ class QureoSolver:
 
                     best_k = None
                     best_pair = None
+                    fallback_k = None
+                    fallback_pair = None
                     for ck in cand_keys:
                         if not ck or ck in test_ids or ck in synthetic_keys:
                             continue
@@ -1390,6 +1409,8 @@ class QureoSolver:
                             if _entry_matches_literals(cp, co, prompt_lits):
                                 best_k, best_pair = ck, cp
                                 break
+                            if fallback_pair is None and not _entry_conflicts_with_literals(cp, co, prompt_lits):
+                                fallback_k, fallback_pair = ck, cp
                         else:
                             if best_pair is None:
                                 best_k, best_pair = ck, cp
@@ -1399,13 +1420,17 @@ class QureoSolver:
                         # سؤال تشغيل فقط بدون تعديل — لا تأخذ كود تحدٍ آخر بالخطأ
                         stored = None
                         matched_bank_key = None
-                    elif prompt_lits and best_pair is None:
-                        # لا تستخدم كوداً من البنك يتناقض مع النص المطلوب في السؤال!
-                        stored = None
-                        matched_bank_key = None
                     elif best_pair is not None:
                         stored = best_pair
                         matched_bank_key = best_k
+                    elif prompt_lits and fallback_pair is not None:
+                        # فقرة فراغ أو مقتطف بدون نصوص مقتبسة متناقضة — نستخدم الترتيب المتسلسل الدقيق للدرس
+                        stored = fallback_pair
+                        matched_bank_key = fallback_k
+                    elif prompt_lits:
+                        # لا تستخدم كوداً من البنك يتناقض مع النص المطلوب في السؤال!
+                        stored = None
+                        matched_bank_key = None
 
                 stored_obj = key.get(f"_obj_{matched_bank_key or tid_str}")
                 is_run_only_bank = is_run_only_prompt or (isinstance(stored_obj, dict) and bool(stored_obj.get("run_only")))
@@ -1526,7 +1551,10 @@ class QureoSolver:
                         if not p_code and code_val:
                             if "\n" in str(code_val):
                                 lines = [line.strip() for line in str(code_val).split("\n") if line.strip()]
-                                p_code = lines[-1] if lines else code_val
+                                if len(lines) == len(phs) and len(phs) > 1:
+                                    p_code = lines[p_idx]
+                                else:
+                                    p_code = lines[-1] if lines else code_val
                             else:
                                 p_code = code_val
                         if p_code and re.search(r"[\u0600-\u06FF]", str(p_code)):
@@ -2087,6 +2115,7 @@ class QureoSolver:
                         ct_id = ct.get("id")
                         ct_body = ct.get("body") if isinstance(ct.get("body"), dict) else {}
                         stored_val = None
+                        matched_ck = None
                         if is_py_ch and not is_run_only:
                             seq_prefix = str(lid)[:-1] if len(str(lid)) >= 2 else ""
                             seq_num = len(choice_talks) + step_num
@@ -2095,6 +2124,8 @@ class QureoSolver:
                                 cand_ks.append(str(ct_id))
                             if seq_prefix:
                                 cand_ks.extend(f"{seq_prefix}{qi:02d}" for qi in range(1, 20))
+                            fallback_val = None
+                            fallback_ck = None
                             for ck in cand_ks:
                                 cv = key.get(ck)
                                 if not (isinstance(cv, (list, tuple)) and len(cv) >= 2 and cv[0] != "choice"):
@@ -2104,23 +2135,39 @@ class QureoSolver:
                                 if prompt_lits:
                                     if any(pl in str(ctxt or "") for pl in prompt_lits):
                                         stored_val = cv
+                                        matched_ck = ck
                                         break
+                                    cand_lits = [
+                                        m.strip()
+                                        for m in re.findall(r'["\']([A-Za-z0-9 _!?\.,\'+-]{3,})["\']', str(ctxt or ""))
+                                        if m.strip()
+                                    ]
+                                    if fallback_val is None and not cand_lits:
+                                        fallback_val = cv
+                                        fallback_ck = ck
                                 else:
                                     stored_val = cv
+                                    matched_ck = ck
                                     break
+                            if stored_val is None and fallback_val is not None:
+                                stored_val = fallback_val
+                                matched_ck = fallback_ck
                         else:
                             stored_val = key.get(ct_id) or key.get(str(ct_id))
+                            matched_ck = str(ct_id)
                             if not stored_val:
                                 for sk in (f"{lid}_step_{step_num}", f"{lid}_{step_num}", f"{lid}{step_num}", f"{lid}0{step_num}"):
                                     stored_val = key.get(sk) or key.get(int(sk) if str(sk).isdigit() else 0)
-                                    if stored_val: break
+                                    if stored_val:
+                                        matched_ck = str(sk)
+                                        break
                         if stored_val and not is_run_only:
                             v = stored_val[1] if isinstance(stored_val, (list, tuple)) else stored_val
                             if isinstance(v, dict):
                                 if v.get("run_only"): is_run_only = True
                                 v = v.get("value") or v.get("code") or ""
                             elif isinstance(stored_val, (list, tuple)) and stored_val[0] == "partial":
-                                co = key.get(f"_obj_{ct_id}")
+                                co = key.get(f"_obj_{matched_ck or ct_id}")
                                 if isinstance(co, dict):
                                     v = co.get("code") or co.get("value") or ""
                             if v and str(v).strip():
@@ -2536,6 +2583,8 @@ class QureoSolver:
             return
 
         has_new_completions = False
+        new_complete_attempts = 0
+        locked_complete_404s = 0
 
         # حل وفحص المحاضرات غير المكتملة بالتتابع: بدء المحاضرة، حل التحديات البرمجية وفقرات الشرح، ثم إكمالها
         for lec in all_lectures:
@@ -2593,12 +2642,18 @@ class QureoSolver:
                 continue
 
             if is_new:
+                new_complete_attempts += 1
                 r = self._req("PUT", f"/api/study/students/lectures/{lid}/complete", {})
                 if r.status in (200, 204):
                     has_new_completions = True
                     print(f"   📗 محاضرة {lec.get('seq')}: {lec.get('title', '')} — تم اعتمادها بنجاح", flush=True)
                 else:
+                    if r.status == 404:
+                        locked_complete_404s += 1
                     print(f"   ⚠️ تعذّر تأكيد إكمال المحاضرة {lid} ({r.status})؛ سأتابع.", flush=True)
+
+        if new_complete_attempts > 0 and locked_complete_404s == new_complete_attempts:
+            self._last_chapter_locked = True
 
         if not has_new_completions and not force_review:
             return
@@ -3247,10 +3302,31 @@ class QureoSolver:
 
         # المنصة تشترط ترتيبًا صارمًا: الفصل لا يُفتح إلا بعد إتمام الفصل السابق،
         # وكل محاضرة لازم تتعمل بالترتيب كمان — فالحل تسلسلي بالترتيب مع التخطي الفوري للمكتمل.
+        first_failed_label = None
+        consecutive_locked = 0
         for ch in chapters:
+            self._last_chapter_locked = False
             row = do_chapter(ch)
+            if row:
+                consecutive_locked = 0
+                continue
             if row is None:
                 label = ch.get("name") or f"#{ch.get('id')}"
+                if first_failed_label is None:
+                    first_failed_label = label
+                if getattr(self, "_last_chapter_locked", False) and first_failed_label != label:
+                    consecutive_locked += 1
+                    print(
+                        f"🔒 الفصل {label} مقفول على المنصة لأن الفصل {first_failed_label} لم يكتمل بعد.",
+                        flush=True,
+                    )
+                    if consecutive_locked >= 2:
+                        print(
+                            f"⛔ توقف المسار مؤقتاً لأن الفصول التالية مقفولة خلف الفصل {first_failed_label} — تجنّب إهدار محاولات 404.",
+                            flush=True,
+                        )
+                        break
+                    continue
                 print(
                     f"⚠️ لم يتأكد اكتمال الفصل {label}؛ أعاد المحرك المحاولة لهذا الفصل.",
                     flush=True,

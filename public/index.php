@@ -13,7 +13,7 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED & ~E_NOTICE & ~E_WARN
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $rootDir = dirname(__DIR__);
-$appVersion = '2.4.20';
+$appVersion = '2.4.21';
 $localRunDir = $rootDir . '/.local-run';
 
 if (!is_dir($localRunDir)) {

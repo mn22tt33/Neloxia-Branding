@@ -1380,5 +1380,81 @@ class CompletionReportingTests(unittest.TestCase):
         retry_button.click.assert_called()
         editor.fill.assert_called_with('print("Good evening")')
 
+    def test_qureo_python_chapter12_multi_placeholder_and_snippet_no_false_reject(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {
+            "511012": {
+                "5110120401": {"kind": "code", "value": "", "run_only": True},
+                "5110120402": {"kind": "code", "value": "import random\nprint(random.random())"},
+                "5110120403": {
+                    "kind": "code",
+                    "value": "import random\nrandom.random() >= 0.5:",
+                },
+            }
+        }
+        solver.answer_file = "unused.json"
+        solver._course_code = "python"
+        solver.page = None
+        submitted = {}
+
+        def fake_req(method, path, data=None, retry=True):
+            if method == "PUT":
+                submitted[path] = data
+            return SimpleNamespace(status=200, text="{}")
+
+        solver._req = Mock(side_effect=fake_req)
+        solver.api_get_json = Mock(return_value={})
+        talks = [
+            {"id": 51101204007, "type": "try", "body": {"serif": "انقر على تشغيل الكود دون تعديل البرنامج", "codes": [{"preset_code": "import random\nprint(1)"}]}},
+            {"id": 51101204011, "type": "try", "body": {"serif": "استدع random.random", "codes": [{}]}},
+            {
+                "id": 51101204020,
+                "type": "try",
+                "body": {
+                    "serif": 'if random.random() >= 0.5: print("A bright day") else: print("Take it slow and do your best")',
+                    "codes": [{"placeholders": [{"name": "fitbBlock1"}, {"name": "fitbBlock2"}]}],
+                },
+            },
+        ]
+
+        cnt = solver._solve_lecture_talks(511012040, 511012, talks=talks)
+        self.assertEqual(cnt, 3)
+        self.assertEqual(
+            submitted["/api/study/students/lecture-talks/51101204020"]["value"]["try_partial"]["answers"],
+            [
+                {"name": "fitbBlock1", "code": "import random"},
+                {"name": "fitbBlock2", "code": "random.random() >= 0.5:"},
+            ],
+        )
+
+    def test_qureo_solve_course_stops_locked_cascade_instead_of_looping_all_chapters(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.current_course = "Python"
+        solver.max_chapters = None
+        solver._bank_lock = threading.Lock()
+        solver.resolve_section_id = Mock(return_value=42)
+        chapters = [
+            {"id": 511012, "name": "الدالة (1)", "seq": 12, "question_count": 6},
+            {"id": 511013, "name": "الدالة (2)", "seq": 13, "question_count": 5},
+            {"id": 511014, "name": "مراجعة الفهم", "seq": 14, "question_count": 8},
+            {"id": 511015, "name": "المصفوفة (1)", "seq": 15, "question_count": 5},
+        ]
+        progress_rows = [{"chapter_id": c["id"], "best_correct_count": 0, "lecture_count": 3, "completed_lecture_count": 0} for c in chapters]
+        solver.api_get_json = Mock(side_effect=[{"chapters": chapters}, progress_rows, progress_rows])
+
+        def fake_solve_chapter(ch, *a):
+            if ch["id"] >= 511013:
+                solver._last_chapter_locked = True
+            return None
+
+        solver._solve_chapter = Mock(side_effect=fake_solve_chapter)
+        with patch.object(qureo_solver, "emit_progress"):
+            with self.assertRaisesRegex(RuntimeError, "الدالة \\(1\\)"):
+                solver.solve_course()
+
+        # Chapter 12 tries 1 + 2 retries = 3 calls; 511013 + 511014 detect lock once each (no retries); 511015 is skipped!
+        called_ids = [call.args[0]["id"] for call in solver._solve_chapter.call_args_list]
+        self.assertEqual(called_ids, [511012, 511012, 511012, 511013, 511014])
+
 if __name__ == "__main__":
     unittest.main()
