@@ -1100,7 +1100,89 @@ class QureoSolver:
                 return "css"
             return default_lang
 
-        interactive_idx = 0
+        def _extract_prompt_info(b, b_codes):
+            parts = []
+            q_obj = b.get("question")
+            if isinstance(q_obj, dict):
+                parts.append(str(q_obj.get("text") or ""))
+            for fld in ("serif", "text", "sample_output", "expected_output", "copy_text", "example"):
+                if b.get(fld):
+                    parts.append(str(b.get(fld)))
+            for bc in b_codes:
+                if isinstance(bc, dict):
+                    for fld in ("sample_output", "expected_output", "copy_text"):
+                        if bc.get(fld):
+                            parts.append(str(bc.get(fld)))
+            full = "\n".join(parts)
+            lits = [
+                m.strip()
+                for m in re.findall(r'["\']([A-Za-z0-9 _!?\.,\'+-]{3,})["\']', full)
+                if m.strip()
+            ]
+            lits = [
+                lit
+                for lit in lits
+                if lit.lower() not in ("python", "javascript", "html", "css", "code", "try", "good")
+            ]
+            is_ro = any(
+                p in full
+                for p in (
+                    "دون تعديل البرنامج",
+                    "دون تعديل الكود",
+                    "بدون تعديل البرنامج",
+                    "بدون تعديل الكود",
+                    "دون تعديل",
+                    "بدون تعديل",
+                    "تشغيل الكود فقط",
+                    "تشغيل الكود دون",
+                )
+            )
+            return full, lits, is_ro
+
+        def _entry_code_text(entry_pair, entry_obj):
+            if isinstance(entry_obj, dict):
+                txt = entry_obj.get("code") or entry_obj.get("value") or ""
+                if not txt and isinstance(entry_obj.get("answers"), list):
+                    txt = " ".join(str(a.get("code") or "") for a in entry_obj["answers"] if isinstance(a, dict))
+                if txt:
+                    return str(txt)
+            if isinstance(entry_pair, (list, tuple)) and len(entry_pair) >= 2:
+                if entry_pair[0] == "partial" and isinstance(entry_pair[1], list):
+                    return " ".join(str(a.get("code") or "") for a in entry_pair[1] if isinstance(a, dict))
+                return str(entry_pair[1] or "")
+            return ""
+
+        def _entry_matches_literals(entry_pair, entry_obj, lits):
+            if not lits:
+                return False
+            txt = _entry_code_text(entry_pair, entry_obj)
+            if not txt:
+                return False
+            return any(lit in txt for lit in lits)
+
+        def _submit_with_reset_retry(talk_id_arg, payloads, had_existing=False):
+            last_resp = None
+            for pl in payloads:
+                last_resp = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id_arg}", pl)
+                if getattr(last_resp, "status", 0) in (200, 201, 204):
+                    return last_resp
+            if had_existing or getattr(last_resp, "status", 0) in (403, 409, 422, 423):
+                for r_method, r_path in (
+                    ("DELETE", f"/api/study/students/lecture-talks/{talk_id_arg}"),
+                    ("POST", f"/api/study/students/lecture-talks/{talk_id_arg}/retry"),
+                    ("PUT", f"/api/study/students/lecture-talks/{talk_id_arg}/retry"),
+                ):
+                    try:
+                        self._req(r_method, r_path, {} if r_method != "DELETE" else None)
+                    except Exception:
+                        pass
+                for pl in payloads:
+                    last_resp = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id_arg}", pl)
+                    if getattr(last_resp, "status", 0) in (200, 201, 204):
+                        return last_resp
+            return last_resp
+
+        lq_step_idx = 0
         for talk in talks:
             if not isinstance(talk, dict):
                 continue
@@ -1178,25 +1260,21 @@ class QureoSolver:
             if not is_choice and not is_code:
                 continue
 
-            interactive_idx += 1
+            # عداد الأسئلة التفاعلية فقط (دون فقرات description الإضافية) لضبط تطابق lq_key في بايثون
+            if is_choice or is_strict_code_type or has_placeholders or has_model_answer or has_body_code_fields:
+                lq_step_idx += 1
 
             # 1) أسئلة الاختيار والاستبيان (choice_question / choice_survey)
             if is_choice:
                 selected_val = None
                 # أ) فحص بنك الإجابات المخزن أولاً (إجابات المستخدم المعتمدة)
                 stored = stored_entry
-                if not (stored and isinstance(stored, (list, tuple)) and len(stored) >= 2 and stored[0] == "choice"):
-                    if chapter_number >= 500000:
-                        lid_s = str(lid)
-                        for step_k in (
-                            f"{lid_s[:-1]}{interactive_idx:02d}" if len(lid_s) >= 2 else "",
-                        ):
-                            if not step_k or step_k in test_ids or step_k in synthetic_keys:
-                                continue
-                            cand_s = key.get(step_k)
-                            if isinstance(cand_s, (list, tuple)) and len(cand_s) >= 2 and cand_s[0] == "choice":
-                                stored = cand_s
-                                break
+                if chapter_number >= 500000 and str(lid)[:-1].isdigit():
+                    seq_k = f"{str(lid)[:-1]}{lq_step_idx:02d}"
+                    if seq_k not in test_ids and seq_k not in synthetic_keys:
+                        cand_seq = key.get(seq_k)
+                        if isinstance(cand_seq, (list, tuple)) and len(cand_seq) >= 2 and cand_seq[0] == "choice":
+                            stored = cand_seq
                 if stored and isinstance(stored, (list, tuple)) and len(stored) >= 2 and stored[0] == "choice":
                     target = stored[1]
                     for c in choices:
@@ -1243,11 +1321,15 @@ class QureoSolver:
 
                 if selected_val is not None:
                     tag = "choice_survey" if "survey" in talk_type else "choice_question"
-                    payload = {"value": {tag: {"value": str(selected_val)}}}
-                    r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", payload)
-                    if r.status not in (200, 201, 204):
-                        r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", {"value": {"value": str(selected_val)}})
-                    if r.status in (200, 201, 204):
+                    r = _submit_with_reset_retry(
+                        talk_id,
+                        [
+                            {"value": {tag: {"value": str(selected_val)}}},
+                            {"value": {"value": str(selected_val)}},
+                        ],
+                        had_existing=bool(existing_ans),
+                    )
+                    if getattr(r, "status", 0) in (200, 201, 204):
                         solved_count += 1
                         print(f"   💬 [سؤال شرح] المحاضرة {lid} - حل السؤال الاختياري {talk_id}", flush=True)
                     else:
@@ -1266,28 +1348,70 @@ class QureoSolver:
                     or has_stored_code
                 )
 
+                _, prompt_lits, is_run_only_prompt = _extract_prompt_info(body, body_codes)
+
                 stored = stored_entry
                 if stored and isinstance(stored, (list, tuple)) and len(stored) >= 1 and stored[0] == "choice":
                     stored = None
                     matched_bank_key = None
-                if not stored and chapter_number >= 500000:
+
+                # في مسار Python: المفاتيح المتسلسلة للدرس (lq_key مثل 5110010402) أدق من مفاتيح JS المنسوخة،
+                # مع التحقق المطابق لنص السؤال حتى لا يُكتب كود سؤال مكان سؤال آخر أبداً!
+                if chapter_number >= 500000:
                     lid_s = str(lid)
-                    for step_k in (
-                        f"{lid_s[:-1]}{interactive_idx:02d}" if len(lid_s) >= 2 else "",
-                    ):
-                        if not step_k or step_k in test_ids or step_k in synthetic_keys:
+                    seq_prefix = lid_s[:-1] if len(lid_s) >= 2 else ""
+                    cand_keys = []
+                    if seq_prefix:
+                        seq_k = f"{seq_prefix}{lq_step_idx:02d}"
+                        cand_keys.append(seq_k)
+                    if matched_bank_key and matched_bank_key not in cand_keys:
+                        cand_keys.append(matched_bank_key)
+                    if seq_prefix:
+                        for q_i in range(1, 20):
+                            qk = f"{seq_prefix}{q_i:02d}"
+                            if qk not in cand_keys:
+                                cand_keys.append(qk)
+
+                    best_k = None
+                    best_pair = None
+                    for ck in cand_keys:
+                        if not ck or ck in test_ids or ck in synthetic_keys:
                             continue
-                        cand_s = key.get(step_k)
-                        if isinstance(cand_s, (list, tuple)) and len(cand_s) >= 2 and cand_s[0] != "choice":
-                            stored = cand_s
-                            matched_bank_key = step_k
-                            break
+                        cp = key.get(ck)
+                        if not (isinstance(cp, (list, tuple)) and len(cp) >= 2 and cp[0] != "choice"):
+                            continue
+                        co = key.get(f"_obj_{ck}")
+                        if is_run_only_prompt:
+                            if isinstance(co, dict) and co.get("run_only"):
+                                best_k, best_pair = ck, cp
+                                break
+                            continue
+                        if prompt_lits:
+                            if _entry_matches_literals(cp, co, prompt_lits):
+                                best_k, best_pair = ck, cp
+                                break
+                        else:
+                            if best_pair is None:
+                                best_k, best_pair = ck, cp
+                                break
+
+                    if is_run_only_prompt and best_pair is None:
+                        # سؤال تشغيل فقط بدون تعديل — لا تأخذ كود تحدٍ آخر بالخطأ
+                        stored = None
+                        matched_bank_key = None
+                    elif prompt_lits and best_pair is None:
+                        # لا تستخدم كوداً من البنك يتناقض مع النص المطلوب في السؤال!
+                        stored = None
+                        matched_bank_key = None
+                    elif best_pair is not None:
+                        stored = best_pair
+                        matched_bank_key = best_k
 
                 stored_obj = key.get(f"_obj_{matched_bank_key or tid_str}")
-                is_run_only_bank = isinstance(stored_obj, dict) and bool(stored_obj.get("run_only"))
+                is_run_only_bank = is_run_only_prompt or (isinstance(stored_obj, dict) and bool(stored_obj.get("run_only")))
 
                 # أ) فحص بنك الإجابات المخزن أولاً (إجابات المستخدم المعتمدة — استبعاد إجابات الاختيارات)
-                if stored:
+                if stored and not is_run_only_prompt:
                     if isinstance(stored, dict):
                         sk = str(stored.get("kind", "")).lower()
                         if sk in ("code", "description"):
@@ -1428,8 +1552,8 @@ class QureoSolver:
                                 solved_count += 1
                                 continue
                         payload = {"value": {"try_partial": {"lang": lang_str, "answers": answers}}}
-                        r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", payload)
-                        if r.status in (200, 201, 204):
+                        r = _submit_with_reset_retry(talk_id, [payload], had_existing=bool(existing_ans))
+                        if getattr(r, "status", 0) in (200, 201, 204):
                             solved_count += 1
                             print(f"   🧩 [تحدي فراغات الشرح] المحاضرة {lid} - تم إرسال try_partial للفقرة {talk_id}", flush=True)
                             continue
@@ -1464,39 +1588,19 @@ class QureoSolver:
                         if (not ev_lang or ev_lang == lang_str) and ans_code and str(ans_code).strip() == str(code_val).strip():
                             solved_count += 1
                             continue
+                        print(f"   🔄 [إعادة محاولة] المحاضرة {lid} - الكود المحفوظ للفقرة {talk_id} مختلف؛ جاري استبداله بالكود الصحيح", flush=True)
 
-                payload = {
-                    "value": {
-                        "try": {
-                            "lang": lang_str,
-                            "answer": str(code_val),
-                        }
-                    }
-                }
-                r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", payload)
-                if r.status not in (200, 201, 204):
-                    r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", {
-                        "value": {
-                            "try": {
-                                "answer": str(code_val),
-                                "code": str(code_val),
-                                "lang": lang_str
-                            }
-                        }
-                    })
-                if r.status not in (200, 201, 204):
-                    r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", {
-                        "value": {
-                            "answer": str(code_val),
-                            "code": str(code_val),
-                            "lang": lang_str
-                        }
-                    })
-                if r.status not in (200, 201, 204):
-                    r = self._req("PUT", f"/api/study/students/lecture-talks/{talk_id}", {
-                        "value": str(code_val)
-                    })
-                if r.status in (200, 201, 204):
+                r = _submit_with_reset_retry(
+                    talk_id,
+                    [
+                        {"value": {"try": {"lang": lang_str, "answer": str(code_val)}}},
+                        {"value": {"try": {"answer": str(code_val), "code": str(code_val), "lang": lang_str}}},
+                        {"value": {"answer": str(code_val), "code": str(code_val), "lang": lang_str}},
+                        {"value": str(code_val)},
+                    ],
+                    had_existing=bool(existing_ans),
+                )
+                if getattr(r, "status", 0) in (200, 201, 204):
                     solved_count += 1
                     print(f"   💻 [تحدي برمجي داخل الشرح] المحاضرة {lid} - تم إرسال كود التحدي للفقرة {talk_id}", flush=True)
                 else:
@@ -1801,10 +1905,17 @@ class QureoSolver:
                     ttype = str(t.get("type") or "").lower()
                     tbody = t.get("body") if isinstance(t.get("body"), dict) else {}
                     tchoices = tbody.get("choices") or t.get("choices") or []
-                    has_codes = bool(tbody.get("codes")) or bool(tbody.get("placeholders")) or ("codes" in t) or bool(tbody.get("code") or tbody.get("sample_code") or tbody.get("model_answer"))
+                    tb_codes = tbody.get("codes") if isinstance(tbody.get("codes"), list) else []
+                    has_interactive_codes = (
+                        bool(tbody.get("placeholders"))
+                        or bool(t.get("placeholders"))
+                        or any(isinstance(c, dict) and (c.get("placeholders") or c.get("model_answer")) for c in tb_codes)
+                        or bool(tbody.get("sample_code") or tbody.get("model_answer") or tbody.get("default_code"))
+                        or str(tbody.get("type") or "").lower() == "code"
+                    )
                     if tchoices or "choice" in ttype or "survey" in ttype:
                         choice_talks.append(t)
-                    elif has_codes or any(k in ttype for k in ("try", "code", "program", "editor", "exercise", "practice", "puzzle")):
+                    elif has_interactive_codes or any(k in ttype for k in ("try", "code", "program", "editor", "exercise", "practice", "puzzle")):
                         code_talks.append(t)
 
             max_steps = 12
@@ -1927,9 +2038,10 @@ class QureoSolver:
                 # 5) قراءة حالة الصفحة والحوار الحالي
                 body_txt = ""
                 try:
-                    body_txt = self.page.locator("body").inner_text()
+                    raw_bt = self.page.locator("body").inner_text()
+                    body_txt = raw_bt if isinstance(raw_bt, str) else ""
                 except Exception:
-                    pass
+                    body_txt = ""
 
                 # فحص زر التالي / الخطوة التالية
                 next_step_btn = None
@@ -1945,19 +2057,7 @@ class QureoSolver:
                 has_success_dialogue = any(w in body_txt for w in ("هذا صحيح", "ممتاز", "أحسنت", "صحيح", "تمت الطباعة بنجاح"))
                 has_error_dialogue = any(w in body_txt for w in ("لم تتم الطباعة", "حاول مرة أخرى", "لم تنجح", "خطأ", "غير صحيح"))
 
-                # إذا كانت الخطوة محلولة بنجاح مسبقاً (زر التالي نشط ورد المعلم إيجابي ولا يوجد خطأ):
-                # نضغط على التالي فوراً دون إعادة كتابة ولا ضغط "أعد المحاولة"
-                if next_step_btn and has_success_dialogue and not has_error_dialogue:
-                    try:
-                        next_step_btn.click(timeout=1200)
-                        self.page.wait_for_timeout(300)
-                        solved_any = True
-                        print(f"   ⏩ الخطوة {step_num} محلولة بنجاح مسبقاً، تم الانتقال للخطوة التالية.", flush=True)
-                        continue
-                    except Exception:
-                        pass
-
-                # 6) استخراج الكود المطلوب لهذه الخطوة تحديداً
+                # 6) استخراج الكود المطلوب لهذه الخطوة تحديداً (قبل قرار التخطي للتحقق من تطابق المحرر)
                 target_code = None
                 run_only_phrases = (
                     "دون تعديل البرنامج", "دون تعديل الكود", "دون تعديل",
@@ -1972,24 +2072,57 @@ class QureoSolver:
                     "اضغط على تشغيل الكود فقط", "اضغط علي تشغيل الكود فقط"
                 )
                 is_run_only = any(p in body_txt for p in run_only_phrases)
+                is_py_ch = str(chapter_id).isdigit() and int(chapter_id) >= 500000
+                prompt_lits = [
+                    m.strip()
+                    for m in re.findall(r'["\']([A-Za-z0-9 _!?\.,\'+-]{3,})["\']', body_txt or "")
+                    if m.strip() and m.strip().lower() not in ("python", "javascript", "html", "css", "code", "try", "good")
+                ]
 
-                # أ) أولاً: البحث في قائمة code_talks بالترتيب المطابق لرقم الخطوة
+                # أ) أولاً: البحث في قائمة code_talks بالترتيب المطابق لرقم الخطوة (مع تفضيل lq_key في بايثون والتحقق من النص)
                 if code_talks:
                     code_idx = step_num - 1
                     if 0 <= code_idx < len(code_talks):
                         ct = code_talks[code_idx]
                         ct_id = ct.get("id")
                         ct_body = ct.get("body") if isinstance(ct.get("body"), dict) else {}
-                        stored_val = key.get(ct_id) or key.get(str(ct_id))
-                        if not stored_val:
-                            for sk in (f"{lid}_step_{step_num}", f"{lid}_{step_num}", f"{lid}{step_num}", f"{lid}0{step_num}"):
-                                stored_val = key.get(sk) or key.get(int(sk) if str(sk).isdigit() else 0)
-                                if stored_val: break
-                        if stored_val:
+                        stored_val = None
+                        if is_py_ch and not is_run_only:
+                            seq_prefix = str(lid)[:-1] if len(str(lid)) >= 2 else ""
+                            seq_num = len(choice_talks) + step_num
+                            cand_ks = [f"{seq_prefix}{seq_num:02d}", f"{seq_prefix}{step_num:02d}"] if seq_prefix else []
+                            if str(ct_id):
+                                cand_ks.append(str(ct_id))
+                            if seq_prefix:
+                                cand_ks.extend(f"{seq_prefix}{qi:02d}" for qi in range(1, 20))
+                            for ck in cand_ks:
+                                cv = key.get(ck)
+                                if not (isinstance(cv, (list, tuple)) and len(cv) >= 2 and cv[0] != "choice"):
+                                    continue
+                                co = key.get(f"_obj_{ck}")
+                                ctxt = (co.get("code") or co.get("value")) if isinstance(co, dict) else str(cv[1] or "")
+                                if prompt_lits:
+                                    if any(pl in str(ctxt or "") for pl in prompt_lits):
+                                        stored_val = cv
+                                        break
+                                else:
+                                    stored_val = cv
+                                    break
+                        else:
+                            stored_val = key.get(ct_id) or key.get(str(ct_id))
+                            if not stored_val:
+                                for sk in (f"{lid}_step_{step_num}", f"{lid}_{step_num}", f"{lid}{step_num}", f"{lid}0{step_num}"):
+                                    stored_val = key.get(sk) or key.get(int(sk) if str(sk).isdigit() else 0)
+                                    if stored_val: break
+                        if stored_val and not is_run_only:
                             v = stored_val[1] if isinstance(stored_val, (list, tuple)) else stored_val
                             if isinstance(v, dict):
                                 if v.get("run_only"): is_run_only = True
                                 v = v.get("value") or v.get("code") or ""
+                            elif isinstance(stored_val, (list, tuple)) and stored_val[0] == "partial":
+                                co = key.get(f"_obj_{ct_id}")
+                                if isinstance(co, dict):
+                                    v = co.get("code") or co.get("value") or ""
                             if v and str(v).strip():
                                 target_code = self._clean_python_code(str(v))
                         if not target_code and not is_run_only:
@@ -2019,8 +2152,10 @@ class QureoSolver:
                                 if v.get("run_only"): is_run_only = True
                                 v = v.get("value") or v.get("code") or ""
                             if v and str(v).strip():
-                                target_code = self._clean_python_code(str(v))
-                                break
+                                cand_clean = self._clean_python_code(str(v))
+                                if not (is_py_ch and prompt_lits and not any(pl in cand_clean for pl in prompt_lits)):
+                                    target_code = cand_clean
+                                    break
 
                 # ج) ثالثاً: مطابقة المفاتيح التي تبدأ برقم المحاضرة مرتبة
                 if not target_code and not is_run_only:
@@ -2035,7 +2170,9 @@ class QureoSolver:
                                 if v.get("run_only"): is_run_only = True
                                 v = v.get("value") or v.get("code") or ""
                             if v and str(v).strip():
-                                target_code = self._clean_python_code(str(v))
+                                cand_clean = self._clean_python_code(str(v))
+                                if not (is_py_ch and prompt_lits and not any(pl in cand_clean for pl in prompt_lits)):
+                                    target_code = cand_clean
 
                 # د) رابعاً: استخراج ديناميكي من كتل الأكواد المعروضة داخل السؤال على الشاشة
                 if not target_code and not is_run_only:
@@ -2074,6 +2211,44 @@ class QureoSolver:
                         }''')
                         if isinstance(res_code, str) and res_code.strip():
                             target_code = self._clean_python_code(str(res_code))
+                    except Exception:
+                        pass
+
+                # قراءة الكود الحالي داخل المحرر للتحقق إن كان خاطئاً ويحتاج إعادة محاولة
+                editor_val = None
+                try:
+                    ev_res = self.page.evaluate('''() => {
+                        try {
+                            if (window.monaco && window.monaco.editor) {
+                                const eds = window.monaco.editor.getEditors();
+                                if (eds && eds.length && eds[0].getValue) return eds[0].getValue();
+                            }
+                            if (window.ace) {
+                                const el = document.querySelector('.ace_editor');
+                                if (el) return ace.edit(el).getValue();
+                            }
+                        } catch(e) {}
+                        return null;
+                    }''')
+                    if isinstance(ev_res, str):
+                        editor_val = ev_res
+                except Exception:
+                    editor_val = None
+                editor_mismatch = (
+                    isinstance(editor_val, str)
+                    and bool(editor_val.strip())
+                    and bool(target_code)
+                    and editor_val.strip() != str(target_code).strip()
+                )
+
+                # إذا كانت الخطوة محلولة بنجاح مسبقاً (زر التالي نشط، والمحرر غير مختلف عن الكود المطلوب، ولا يوجد خطأ):
+                if next_step_btn and has_success_dialogue and not has_error_dialogue and not editor_mismatch:
+                    try:
+                        next_step_btn.click(timeout=1200)
+                        self.page.wait_for_timeout(300)
+                        solved_any = True
+                        print(f"   ⏩ الخطوة {step_num} محلولة بنجاح مسبقاً، تم الانتقال للخطوة التالية.", flush=True)
+                        continue
                     except Exception:
                         pass
 
@@ -2132,7 +2307,7 @@ class QureoSolver:
 
                 # 8) فحص هل السؤال تم حله بشكل خاطئ سابقاً ويتطلب ضغط [أعد المحاولة] لفك قفله
                 retry_loc = self.page.locator("button:has-text('أعد المحاولة'), a:has-text('أعد المحاولة'), .retry-button, [data-testid*='retry']")
-                needs_unlock = has_error_dialogue or (run_is_disabled and not has_success_dialogue)
+                needs_unlock = has_error_dialogue or editor_mismatch or (run_is_disabled and (not has_success_dialogue or not next_step_btn))
                 if needs_unlock and _is_loc_active(retry_loc):
                     print(f"   🔄 رصد قفل أو محاولة سابقة في الخطوة {step_num}، جاري النقر على [أعد المحاولة] لإعادة التعيين والحل الصحيح...", flush=True)
                     try:

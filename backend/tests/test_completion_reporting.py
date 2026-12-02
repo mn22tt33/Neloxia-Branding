@@ -1255,5 +1255,130 @@ class CompletionReportingTests(unittest.TestCase):
             'print("Step Fallback Works")',
         )
 
+    def test_qureo_python_rejects_shifted_key_using_prompt_literals_and_retries_locked_wrong_talk(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {
+            "511001": {
+                "talks": {
+                    # مفاتيح JS المنسوخة مزاحة +1 (نفس خلل لقطات الشاشة!)
+                    "51100104013": {"kind": "code", "value": 'print("Good night")'},
+                    "51100104021": {"kind": "code", "value": 'print("Let\'s do our best")'},
+                    # مفاتيح lq_key المتسلسلة للدرس 4 صحيحة
+                    "5110010401": {"kind": "choice", "value": 1, "text": "المحرر"},
+                    "5110010402": {"kind": "code", "value": 'print("Good evening")'},
+                    "5110010403": {"kind": "code", "value": 'print("Good night")'},
+                    "5110010404": {"kind": "code", "value": "", "run_only": True},
+                    "5110010405": {"kind": "code", "value": 'print("Let\'s do our best")'},
+                }
+            }
+        }
+        solver.answer_file = "unused.json"
+        solver._bank_lock = threading.Lock()
+        solver._course_code = "python_ar"
+        reset_called = []
+        submitted = {}
+        locked_talks = {51100104013}
+
+        def fake_req(method, path, body=None):
+            if method == "DELETE" or "/retry" in str(path):
+                reset_called.append((method, path))
+                for tid in list(locked_talks):
+                    if str(tid) in str(path):
+                        locked_talks.discard(tid)
+                return SimpleNamespace(status=200)
+            if method == "PUT":
+                tid_match = [tid for tid in (51100104013, 51100104021) if str(tid) in str(path)]
+                if tid_match and tid_match[0] in locked_talks:
+                    return SimpleNamespace(status=409)
+                submitted[path] = body
+                return SimpleNamespace(status=200)
+            return SimpleNamespace(status=200)
+
+        solver._req = fake_req
+        solver.api_get_json = Mock(return_value=None)
+        talks = [
+            {
+                "id": 51100104004,
+                "type": "choice_question",
+                "body": {"choices": [{"value": 1}]},
+            },
+            {
+                "id": 51100104013,
+                "type": "try",
+                "value": {"try": {"lang": "python", "answer": 'print("Good night")'}},
+                "body": {"question": {"text": 'أدخل البرنامج نفسه كما يلي: print("Good evening")'}},
+            },
+            {
+                "id": 51100104021,
+                "type": "try",
+                "value": {"try": {"lang": "python", "answer": 'print("Let\'s do our best")'}},
+                "body": {"question": {"text": '(1) اطبع "Good night" في وحدة التحكم'}},
+            },
+        ]
+
+        cnt = solver._solve_lecture_talks(511001040, 511001, talks=talks)
+
+        self.assertEqual(cnt, 3)
+        self.assertTrue(any("51100104013" in p for _, p in reset_called))
+        self.assertEqual(
+            submitted["/api/study/students/lecture-talks/51100104013"]["value"]["try"]["answer"],
+            'print("Good evening")',
+        )
+        self.assertEqual(
+            submitted["/api/study/students/lecture-talks/51100104021"]["value"]["try"]["answer"],
+            'print("Good night")',
+        )
+
+    def test_qureo_lecture_browser_clicks_retry_when_editor_has_wrong_code_despite_intro_text(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {"511001": {"5110010401": ["code", 'print("Good evening")']}}
+        solver.answer_file = "unused.json"
+
+        editor = MagicMock()
+        retry_button = MagicMock()
+        retry_button.count.return_value = 1
+        retry_button.is_visible.return_value = True
+        next_button = MagicMock()
+        next_button.is_visible.return_value = True
+        next_button.is_enabled.return_value = True
+        run_btn = MagicMock()
+        run_btn.is_visible.return_value = True
+        run_btn.is_disabled.return_value = True
+
+        def mock_locator(selector):
+            loc = MagicMock()
+            if "التالي" in selector or "الخطوة التالية" in selector:
+                loc.count.return_value = 1
+                loc.first = next_button
+                return loc
+            if "أعد المحاولة" in selector:
+                loc.count.return_value = 1
+                loc.first = retry_button
+                return loc
+            loc.count.return_value = 0
+            loc.last = editor
+            loc.first = MagicMock()
+            loc.first.is_visible.return_value = False
+            loc.inner_text.return_value = 'أحسنت! تمكنت من كتابة الأحرف. print("Good evening")'
+            return loc
+
+        page = MagicMock()
+        page.locator = Mock(side_effect=mock_locator)
+        page.get_by_text.return_value.count.return_value = 1
+        page.get_by_text.return_value.nth.return_value = run_btn
+
+        def fake_eval(script, *args):
+            if "getValue" in script:
+                return 'print("Good night")'
+            return None
+
+        page.evaluate = Mock(side_effect=fake_eval)
+        solver.page = page
+
+        solved = solver.solve_lecture_in_browser(511001040, "511001")
+        self.assertTrue(solved)
+        retry_button.click.assert_called()
+        editor.fill.assert_called_with('print("Good evening")')
+
 if __name__ == "__main__":
     unittest.main()
