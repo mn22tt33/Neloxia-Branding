@@ -62,6 +62,8 @@ JSON_HEADERS = {
     "Referer": BASE + "/",
     "User-Agent": USER_AGENT,
 }
+TEST_RESULT_POLL_ATTEMPTS = 12
+TEST_RESULT_POLL_INTERVAL_SECONDS = 0.25
 
 BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 ANSWER_FILE = os.path.join(BACKEND_DIR, "data", "qureo_answers.json")
@@ -1098,6 +1100,7 @@ class QureoSolver:
                 return "css"
             return default_lang
 
+        interactive_idx = 0
         for talk in talks:
             if not isinstance(talk, dict):
                 continue
@@ -1110,8 +1113,11 @@ class QureoSolver:
 
             # البحث عن إجابة محفوظة تخص هذه الفقرة تحديداً (مع استبعاد مفاتيح الخطوات الافتراضية وأسئلة الاختبار النهائي)
             stored_entry = None
+            matched_bank_key = None
             if tid_str not in synthetic_keys and (tid_str not in test_ids or tid_str == str(lid)):
                 stored_entry = key.get(talk_id) or key.get(tid_str)
+                if stored_entry is not None:
+                    matched_bank_key = tid_str
             if not stored_entry:
                 for k, v in key.items():
                     k_str = str(k)
@@ -1125,20 +1131,23 @@ class QureoSolver:
                     ):
                         if tid_str.endswith(k_str) or k_str.endswith(tid_str):
                             stored_entry = v
+                            matched_bank_key = k_str
                             break
 
             # تحديد نوع الفقرة بدقة من بنية المنصة فقط (سؤال اختيار، استبيان، أو تحدي برمجي)
             # تنبيه: شرائح الشرح العادية (serif/talk/lecture) التي تعرض مجرد مثال كود في body.codes
             # بدون placeholders أو model_answer ليست تحديات تفاعلية؛ يجب تخطيها حتى لا يرفضها السيرفر.
             body_codes = body.get("codes") if isinstance(body.get("codes"), list) else (talk.get("codes") if isinstance(talk.get("codes"), list) else [])
-            has_placeholders = bool(body.get("placeholders")) or any(
-                isinstance(c, dict) and bool(c.get("placeholders")) for c in body_codes
+            has_placeholders = (
+                bool(body.get("placeholders"))
+                or bool(talk.get("placeholders"))
+                or any(isinstance(c, dict) and bool(c.get("placeholders")) for c in body_codes)
             )
             has_model_answer = any(
                 isinstance(c, dict) and bool(c.get("model_answer")) for c in body_codes
             )
             has_body_code_fields = bool(
-                body.get("sample_code") or body.get("model_answer") or body.get("default_code") or body.get("initial_code")
+                body.get("sample_code") or body.get("model_answer") or body.get("default_code") or body.get("initial_code") or body.get("preset_code")
             )
             has_stored_code = bool(stored_entry) and (
                 (isinstance(stored_entry, (list, tuple)) and len(stored_entry) >= 2 and stored_entry[0] != "choice")
@@ -1169,11 +1178,25 @@ class QureoSolver:
             if not is_choice and not is_code:
                 continue
 
+            interactive_idx += 1
+
             # 1) أسئلة الاختيار والاستبيان (choice_question / choice_survey)
             if is_choice:
                 selected_val = None
                 # أ) فحص بنك الإجابات المخزن أولاً (إجابات المستخدم المعتمدة)
                 stored = stored_entry
+                if not (stored and isinstance(stored, (list, tuple)) and len(stored) >= 2 and stored[0] == "choice"):
+                    if chapter_number >= 500000:
+                        lid_s = str(lid)
+                        for step_k in (
+                            f"{lid_s[:-1]}{interactive_idx:02d}" if len(lid_s) >= 2 else "",
+                        ):
+                            if not step_k or step_k in test_ids or step_k in synthetic_keys:
+                                continue
+                            cand_s = key.get(step_k)
+                            if isinstance(cand_s, (list, tuple)) and len(cand_s) >= 2 and cand_s[0] == "choice":
+                                stored = cand_s
+                                break
                 if stored and isinstance(stored, (list, tuple)) and len(stored) >= 2 and stored[0] == "choice":
                     target = stored[1]
                     for c in choices:
@@ -1228,6 +1251,7 @@ class QureoSolver:
                         solved_count += 1
                         print(f"   💬 [سؤال شرح] المحاضرة {lid} - حل السؤال الاختياري {talk_id}", flush=True)
                     else:
+                        print(f"   ⚠️ تعذر إرسال اختيار {talk_id} (status={getattr(r, 'status', '?')})", flush=True)
                         unresolved_talk_ids.append(talk_id)
                 continue
 
@@ -1242,11 +1266,27 @@ class QureoSolver:
                     or has_stored_code
                 )
 
-                stored_obj = key.get(f"_obj_{tid_str}")
+                stored = stored_entry
+                if stored and isinstance(stored, (list, tuple)) and len(stored) >= 1 and stored[0] == "choice":
+                    stored = None
+                    matched_bank_key = None
+                if not stored and chapter_number >= 500000:
+                    lid_s = str(lid)
+                    for step_k in (
+                        f"{lid_s[:-1]}{interactive_idx:02d}" if len(lid_s) >= 2 else "",
+                    ):
+                        if not step_k or step_k in test_ids or step_k in synthetic_keys:
+                            continue
+                        cand_s = key.get(step_k)
+                        if isinstance(cand_s, (list, tuple)) and len(cand_s) >= 2 and cand_s[0] != "choice":
+                            stored = cand_s
+                            matched_bank_key = step_k
+                            break
+
+                stored_obj = key.get(f"_obj_{matched_bank_key or tid_str}")
                 is_run_only_bank = isinstance(stored_obj, dict) and bool(stored_obj.get("run_only"))
 
                 # أ) فحص بنك الإجابات المخزن أولاً (إجابات المستخدم المعتمدة — استبعاد إجابات الاختيارات)
-                stored = stored_entry
                 if stored:
                     if isinstance(stored, dict):
                         sk = str(stored.get("kind", "")).lower()
@@ -1260,6 +1300,8 @@ class QureoSolver:
                             code_val = stored[1]
                         elif stored[0] == "partial":
                             stored_ans = {"kind": "partial", "answers": stored[1]}
+                            if isinstance(stored_obj, dict):
+                                code_val = stored_obj.get("code") or stored_obj.get("value")
                     elif isinstance(stored, str):
                         code_val = stored
 
@@ -1302,7 +1344,7 @@ class QureoSolver:
                 if not code_val:
                     for c in body_codes:
                         if isinstance(c, dict):
-                            for fld in ("code", "default_code", "initial_code"):
+                            for fld in ("code", "default_code", "initial_code", "preset_code", "starter_code", "template", "source"):
                                 cand = c.get(fld)
                                 if isinstance(cand, str) and cand.strip():
                                     cand_s = cand.strip()
@@ -1321,7 +1363,13 @@ class QureoSolver:
                             break
 
                 if not code_val:
-                    code_val = body.get("default_code") or body.get("sample_code") or body.get("initial_code")
+                    code_val = (
+                        body.get("default_code")
+                        or body.get("sample_code")
+                        or body.get("initial_code")
+                        or body.get("preset_code")
+                        or body.get("starter_code")
+                    )
 
                 # 1) فحص وجود فراغات إكمال الأكواد (placeholders / partial fill)
                 phs = []
@@ -1331,6 +1379,8 @@ class QureoSolver:
                         break
                 if not phs and isinstance(body.get("placeholders"), list):
                     phs = body.get("placeholders")
+                if not phs and isinstance(talk.get("placeholders"), list):
+                    phs = talk.get("placeholders")
 
                 default_lang = "python" if "python" in str(getattr(self, "_course_code", "") or "").lower() or chapter_number >= 500000 else "javascript"
 
@@ -1383,8 +1433,11 @@ class QureoSolver:
                             solved_count += 1
                             print(f"   🧩 [تحدي فراغات الشرح] المحاضرة {lid} - تم إرسال try_partial للفقرة {talk_id}", flush=True)
                             continue
-                        unresolved_talk_ids.append(talk_id)
-                        continue
+                        cleaned_fallback = self._clean_python_code(str(code_val)) if code_val else ""
+                        if not cleaned_fallback:
+                            print(f"   ⚠️ تعذر إرسال try_partial للفقرة {talk_id} (status={getattr(r, 'status', '?')})", flush=True)
+                            unresolved_talk_ids.append(talk_id)
+                            continue
 
                 # 2) التحديات البرمجية الكاملة (try)
                 # تنظيف الكود البرمجي من أي شوائب أو ملاحظات عربية
@@ -1396,6 +1449,7 @@ class QureoSolver:
                     if is_run_only_bank or not requires_submission:
                         solved_count += 1
                         continue
+                    print(f"   ⚠️ لم يُعثر على كود للفقرة {talk_id} (type={talk_type})", flush=True)
                     unresolved_talk_ids.append(talk_id)
                     continue
 
@@ -1449,6 +1503,7 @@ class QureoSolver:
                     if not requires_submission:
                         # شريحة وصفية غير تفاعلية رفضت PUT — لا تحجب اعتماد المحاضرة
                         continue
+                    print(f"   ⚠️ فشل إرسال كود الفقرة {talk_id} (type={talk_type}, phs={len(phs)}, status={getattr(r, 'status', '?')})", flush=True)
                     # محاولة المسارات البديلة فقط في حال تعذّر إرسال الفقرة الأساسية
                     for ans_kind in ("description", "code"):
                         try:
@@ -1686,7 +1741,7 @@ class QureoSolver:
                         rebuilt.append(cleaned_t)
                 curr = "".join(rebuilt)
             curr_strip = curr.strip()
-            if not curr_strip or curr_strip in (':', ';', ',', '.', '()', '{}', '[]'):
+            if not curr_strip or re.sub(r"\s+", "", curr_strip) in (":", ";", ",", ".", "()", "{}", "[]"):
                 continue
             cleaned_lines.append(curr.rstrip())
         return "\n".join(cleaned_lines).strip()
@@ -2764,7 +2819,7 @@ class QureoSolver:
                     alt_base = "review-questions" if base == "test-questions" else "test-questions"
                     self._answer_q(alt_base, qid, "description", {"answer_code": val})
         result = {}
-        for _ in range(12):
+        for _ in range(TEST_RESULT_POLL_ATTEMPTS):
             candidate = self.api_get_json(result_path, {}) or {}
             if isinstance(candidate.get("result"), dict):
                 candidate = candidate["result"]
@@ -2780,7 +2835,7 @@ class QureoSolver:
             ):
                 result = candidate
                 break
-            time.sleep(0.075)
+            time.sleep(TEST_RESULT_POLL_INTERVAL_SECONDS)
         if not result and "review" in str(result_path):
             alt_res = self.api_get_json(f"/api/study/students/chapters/{cid}/test/result", {}) or {}
             if alt_res:

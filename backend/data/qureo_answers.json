@@ -51,211 +51,180 @@
     "print(\"Hello\")\nprint(\"My name is\")\n#print(\"Riki\")\nprint(\"Cody\")"
    ]
   },
-  "51100102021": {
-   "kind": "code",
-   "value": "100",
-   "code": "100"
-  },
-  "5110010201": {
-   "kind": "code",
-   "value": "100",
-   "code": "100"
-  },
-  "51100102": {
-   "kind": "code",
-   "value": "",
-   "code": ""
-  },
-  "51100103012": {
-   "kind": "code",
-   "value": "print(\"Hello\")",
-   "code": "print(\"Hello\")"
-  },
-  "5110010301": {
-   "kind": "code",
-   "value": "print(\"Hello\")",
-   "code": "print(\"Hello\")"
-  },
-  "51100103": {
-   "kind": "code",
-   "value": "print(\"Hello\")",
-   "code": "print(\"Hello\")"
-  },
-  "51100103017": {
-   "kind": "code",
-   "value": "print(\"Good morning\")",
-   "code": "print(\"Good morning\")"
-  },
-  "5110010302": {
-   "kind": "code",
-   "value": "print(\"Good morning\")",
-   "code": "print(\"Good morning\")"
-  },
-  "51100104004": {
-   "kind": "choice",
-   "value": 1,
-   "text": "المحرر"
-  },
-  "5110010401": {
-   "kind": "choice",
-   "value": 1,
-   "text": "المحرر"
-  },
-  "51100104": {
-   "kind": "code",
-   "value": "",
-   "code": ""
-  },
-  "51100104007": {
-   "kind": "code",
-   "value": "print(\"Good evening\")",
-   "code": "print(\"Good evening\")"
-  },
-  "5110010402": {
-   "kind": "code",
-   "value": "print(\"Good evening\")",
-   "code": "print(\"Good evening\")"
-  },
-  "51100104013": {
-   "kind": "code",
-   "value": "print(\"Good night\")",
-   "code": "print(\"Good night\")"
-  },
-  "5110010403": {
-   "kind": "code",
-   "value": "print(\"Good night\")",
-   "code": "print(\"Good night\")"
-  },
-  "51100104016": {
-   "kind": "code",
-   "value": "",
-   "run_only": true
-  },
-  "5110010404": {
-   "kind": "code",
-   "value": "",
-   "run_only": true
-  },
-  "51100104021": {
-   "kind": "code",
-   "value": "print(\"Let's do our best\")",
-   "code": "print(\"Let's do our best\")"
-  },
-  "5110010405": {
-   "kind": "code",
-   "value": "print(\"Let's do our best\")",
-   "code": "print(\"Let's do our best\")"
-  },
-  "51100105007": {
-   "kind": "code",
-   "value": "",
-   "run_only": true
-  },
-  "5110010501": {
-   "kind": "code",
-   "value": "",
-   "run_only": true
-  },
-  "51100105013": {
-   "kind": "partial",
-   "answers": [
+  "51100102021": [
+   "code",
+   "100"
+  ],
+  "5110010201": [
+   "code",
+   "100"
+  ],
+  "51100102": [
+   "code",
+   ""
+  ],
+  "51100103012": [
+   "code",
+   "print(\"Hello\")"
+  ],
+  "5110010301": [
+   "code",
+   "print(\"Hello\")"
+  ],
+  "51100103": [
+   "code",
+   "print(\"Hello\")"
+  ],
+  "51100103017": [
+   "code",
+   "print(\"Good morning\")"
+  ],
+  "5110010302": [
+   "code",
+   "print(\"Good morning\")"
+  ],
+  "51100104004": [
+   "choice",
+   1
+  ],
+  "5110010401": [
+   "choice",
+   1
+  ],
+  "51100104": [
+   "code",
+   ""
+  ],
+  "51100104007": [
+   "code",
+   "print(\"Good evening\")"
+  ],
+  "5110010402": [
+   "code",
+   "print(\"Good evening\")"
+  ],
+  "51100104013": [
+   "code",
+   "print(\"Good night\")"
+  ],
+  "5110010403": [
+   "code",
+   "print(\"Good night\")"
+  ],
+  "51100104016": [
+   "code",
+   ""
+  ],
+  "5110010404": [
+   "code",
+   ""
+  ],
+  "51100104021": [
+   "code",
+   "print(\"Let's do our best\")"
+  ],
+  "5110010405": [
+   "code",
+   "print(\"Let's do our best\")"
+  ],
+  "51100105007": [
+   "code",
+   ""
+  ],
+  "5110010501": [
+   "code",
+   ""
+  ],
+  "51100105013": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
-  },
-  "5110010502": {
-   "kind": "partial",
-   "answers": [
+   ]
+  ],
+  "5110010502": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
-  },
-  "51100105": {
-   "kind": "partial",
-   "answers": [
+   ]
+  ],
+  "51100105": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
-  },
-  "51100106004": {
-   "kind": "partial",
-   "answers": [
+   ]
+  ],
+  "51100106004": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
-  },
-  "5110010601": {
-   "kind": "partial",
-   "answers": [
+   ]
+  ],
+  "5110010601": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
-  },
-  "51100106": {
-   "kind": "partial",
-   "answers": [
+   ]
+  ],
+  "51100106": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "#This is a practice memo\nprint(\"Good morning\")\nprint(\"Hello\")\nprint(\"Good evening\")"
-  },
-  "51100106008": {
-   "kind": "partial",
-   "answers": [
+   ]
+  ],
+  "51100106008": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "print(\"Bread\")\n#print(\"Grapes\")\nprint(\"Yogurt\")"
-  },
-  "5110010602": {
-   "kind": "partial",
-   "answers": [
+   ]
+  ],
+  "5110010602": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "print(\"Bread\")\n#print(\"Grapes\")\nprint(\"Yogurt\")"
-  },
-  "51100106013": {
-   "kind": "partial",
-   "answers": [
+   ]
+  ],
+  "51100106013": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "print(\"Mercury\")\n#print(\"Fish\")\nprint(\"Venus\")\nprint(\"Mars\")"
-  },
-  "5110010603": {
-   "kind": "partial",
-   "answers": [
+   ]
+  ],
+  "5110010603": [
+   "partial",
+   [
     {
      "name": "fitbBlock1",
      "code": "#"
     }
-   ],
-   "code": "print(\"Mercury\")\n#print(\"Fish\")\nprint(\"Venus\")\nprint(\"Mars\")"
-  },
+   ]
+  ],
   "talks": {
    "51100102021": {
     "kind": "code",
@@ -56654,78 +56623,78 @@
     "answer_code": "function mul(num1, num2) {\n    let result = num1 * num2;\n    return result;\n}\nconsole.log(mul(9, 7));"
    }
   },
-  "9002401007": [
-   "code",
-   "let score = 82;\nif (score == 100) {\n  console.log(\"Perfect Score\");\n} else if (score >= 75) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Retest\");\n}"
-  ],
-  "9002401010": [
-   "choice",
-   "1"
-  ],
-  "9002401016": [
-   "choice",
-   "2"
-  ],
-  "9002401017": [
-   "choice",
-   "1"
-  ],
-  "9002401027": [
-   "code",
-   "let score = 90;\nlet rank = 1;\nif (score >= 80) {\n  console.log(\"Test Passed\");\n  if (rank == 1) {\n    console.log(\"Trophy Acquired\");\n  }\n}"
-  ],
-  "9002401036": [
-   "code",
-   "for (let i = 0; i < 3; i++) {\n  console.log(\"Apple\");\n  if (i == 1) {\n    console.log(\"Banana\");\n  }\n}"
-  ],
-  "9002401043": [
-   "code",
-   "function goodNight(){\n  let greeting = \"Good night!\";\n  return greeting;\n}\nconsole.log(goodNight());"
-  ],
-  "9002401049": [
-   "code",
-   "function calc(num1, num2) {\n  let result = num1 * num2;\n  return result;\n}\nconsole.log(calc(55, 75));"
-  ],
-  "90024010": [
-   "code",
-   "let A = 5\nlet B = 10\nif (A > B) {\n  console.log(\"A is larger\");\n} else if (A < B) {\n  console.log(\"B is larger\");\n}"
-  ],
-  "90024020": [
-   "choice",
-   900240201
-  ],
-  "90024030": [
-   "code",
-   "let science = 100;\nlet math = 100;\nif (science == 100) {\n  console.log(\"Science is 100 points\");\n  if (math == 100) {\n    console.log(\"Science and Math are 100 points\");\n  }\n}"
-  ],
-  "90024040": [
-   "code",
-   "for (let i=0 ; i < 7 ; i++){\n console.log(\"Good morning\");\n}"
-  ],
-  "90024050": [
-   "choice",
-   900240501
-  ],
-  "90024060": [
-   "choice",
-   900240601
-  ],
-  "90024070": [
-   "choice",
-   900240701
-  ],
-  "90024080": [
-   "code",
-   "function divide3(num) {\n    let result = num / 3;\n    return result;\n}\nconsole.log(divide3(12345));"
-  ],
-  "90024090": [
-   "choice",
-   900240901
-  ],
-  "90024100": [
-   "code",
-   "function mul(num1, num2) {\n    let result = num1 * num2;\n    return result;\n}\nconsole.log(mul(9, 7));"
-  ]
+  "9002401007": {
+   "kind": "code",
+   "value": "let score = 82;\nif (score == 100) {\n  console.log(\"Perfect Score\");\n} else if (score >= 75) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Retest\");\n}"
+  },
+  "9002401010": {
+   "kind": "choice",
+   "value": "1"
+  },
+  "9002401016": {
+   "kind": "choice",
+   "value": "2"
+  },
+  "9002401017": {
+   "kind": "choice",
+   "value": "1"
+  },
+  "9002401027": {
+   "kind": "code",
+   "value": "let score = 90;\nlet rank = 1;\nif (score >= 80) {\n  console.log(\"Test Passed\");\n  if (rank == 1) {\n    console.log(\"Trophy Acquired\");\n  }\n}"
+  },
+  "9002401036": {
+   "kind": "code",
+   "value": "for (let i = 0; i < 3; i++) {\n  console.log(\"Apple\");\n  if (i == 1) {\n    console.log(\"Banana\");\n  }\n}"
+  },
+  "9002401043": {
+   "kind": "code",
+   "value": "function goodNight(){\n  let greeting = \"Good night!\";\n  return greeting;\n}\nconsole.log(goodNight());"
+  },
+  "9002401049": {
+   "kind": "code",
+   "value": "function calc(num1, num2) {\n  let result = num1 * num2;\n  return result;\n}\nconsole.log(calc(55, 75));"
+  },
+  "90024010": {
+   "kind": "code",
+   "value": "let A = 5\nlet B = 10\nif (A > B) {\n  console.log(\"A is larger\");\n} else if (A < B) {\n  console.log(\"B is larger\");\n}"
+  },
+  "90024020": {
+   "kind": "choice",
+   "value": 900240201
+  },
+  "90024030": {
+   "kind": "code",
+   "value": "let science = 100;\nlet math = 100;\nif (science == 100) {\n  console.log(\"Science is 100 points\");\n  if (math == 100) {\n    console.log(\"Science and Math are 100 points\");\n  }\n}"
+  },
+  "90024040": {
+   "kind": "code",
+   "value": "for (let i=0 ; i < 7 ; i++){\n console.log(\"Good morning\");\n}"
+  },
+  "90024050": {
+   "kind": "choice",
+   "value": 900240501
+  },
+  "90024060": {
+   "kind": "choice",
+   "value": 900240601
+  },
+  "90024070": {
+   "kind": "choice",
+   "value": 900240701
+  },
+  "90024080": {
+   "kind": "code",
+   "value": "function divide3(num) {\n    let result = num / 3;\n    return result;\n}\nconsole.log(divide3(12345));"
+  },
+  "90024090": {
+   "kind": "choice",
+   "value": 900240901
+  },
+  "90024100": {
+   "kind": "code",
+   "value": "function mul(num1, num2) {\n    let result = num1 * num2;\n    return result;\n}\nconsole.log(mul(9, 7));"
+  }
  },
  "90025": {
   "name": "التكرار (3)",
@@ -56777,50 +56746,50 @@
     "answer_code": "let num = 5040;\nfor(let i = 1; i <= 5; i++){\n  num = num / i;\n}\nconsole.log(num);"
    }
   },
-  "9002501022": [
-   "choice",
-   "1"
-  ],
-  "9002502004": [
-   "code",
-   "let num = 1;\nfor (let i = 0; i < 5; i++) {\n  num = num * 2;\n}\nconsole.log(num);"
-  ],
-  "9002502010": [
-   "code",
-   "let num = 1;\nfor (let i = 0; i < 4; i++) {\n  num = num * 4;\n}\nconsole.log(num);"
-  ],
-  "9002502022": [
-   "code",
-   "let num = 1;\nfor (let i = 1; i <= 4; i++) {\n  num = num * 4;\n}\nconsole.log(num);"
-  ],
-  "9002503015": [
-   "code",
-   "let num = 1;\nfor (let i = 1; i <= 5; i++) {\n  num = num * i;\n}\nconsole.log(num);"
-  ],
-  "9002503018": [
-   "code",
-   "let num = 1;\nfor (let i = 1; i <= 10; i++) {\n  num = num * i;\n}\nconsole.log(num);"
-  ],
-  "90025010": [
-   "choice",
-   900250101
-  ],
-  "90025020": [
-   "code",
-   "let num = 1;\nfor(let i = 0; i < 5; i++){\n  num = num * 7;\n}\nconsole.log(num);"
-  ],
-  "90025030": [
-   "choice",
-   900250301
-  ],
-  "90025040": [
-   "code",
-   "let num = 0;\nfor (let i = 0; i < 6; i++) {\n  num = num + i;\n}\nconsole.log(num);"
-  ],
-  "90025050": [
-   "code",
-   "let num = 5040;\nfor(let i = 1; i <= 5; i++){\n  num = num / i;\n}\nconsole.log(num);"
-  ]
+  "9002501022": {
+   "kind": "choice",
+   "value": "1"
+  },
+  "9002502004": {
+   "kind": "code",
+   "value": "let num = 1;\nfor (let i = 0; i < 5; i++) {\n  num = num * 2;\n}\nconsole.log(num);"
+  },
+  "9002502010": {
+   "kind": "code",
+   "value": "let num = 1;\nfor (let i = 0; i < 4; i++) {\n  num = num * 4;\n}\nconsole.log(num);"
+  },
+  "9002502022": {
+   "kind": "code",
+   "value": "let num = 1;\nfor (let i = 1; i <= 4; i++) {\n  num = num * 4;\n}\nconsole.log(num);"
+  },
+  "9002503015": {
+   "kind": "code",
+   "value": "let num = 1;\nfor (let i = 1; i <= 5; i++) {\n  num = num * i;\n}\nconsole.log(num);"
+  },
+  "9002503018": {
+   "kind": "code",
+   "value": "let num = 1;\nfor (let i = 1; i <= 10; i++) {\n  num = num * i;\n}\nconsole.log(num);"
+  },
+  "90025010": {
+   "kind": "choice",
+   "value": 900250101
+  },
+  "90025020": {
+   "kind": "code",
+   "value": "let num = 1;\nfor(let i = 0; i < 5; i++){\n  num = num * 7;\n}\nconsole.log(num);"
+  },
+  "90025030": {
+   "kind": "choice",
+   "value": 900250301
+  },
+  "90025040": {
+   "kind": "code",
+   "value": "let num = 0;\nfor (let i = 0; i < 6; i++) {\n  num = num + i;\n}\nconsole.log(num);"
+  },
+  "90025050": {
+   "kind": "code",
+   "value": "let num = 5040;\nfor(let i = 1; i <= 5; i++){\n  num = num / i;\n}\nconsole.log(num);"
+  }
  },
  "90026": {
   "name": "المصفوفات (2)",
@@ -56904,74 +56873,74 @@
     "answer_code": "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nfor (let i = 0; i < scoreList.length; i++) {\n  if (scoreList[i] >= 80) {\n    console.log(\"80 points or higher\");\n  }\n}"
    }
   },
-  "9002601010": [
-   "choice",
-   "2"
-  ],
-  "9002601020": [
-   "code",
-   "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4];"
-  ],
-  "9002601027": [
-   "choice",
-   "2"
-  ],
-  "9002601033": [
-   "code",
-   "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4];\nconsole.log(tempList[2]);"
-  ],
-  "9002601036": [
-   "code",
-   "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4];\nconsole.log(tempList[3]);"
-  ],
-  "9002602012": [
-   "code",
-   "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4, 36.9, 37.0];"
-  ],
-  "9002602034": [
-   "code",
-   "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4, 36.9, 37.0];\nlet sum = 0;\nfor(let i = 0; i < 7; i++){\n  sum = sum + tempList[i];\n}\nconsole.log(sum / 7);"
-  ],
-  "9002603015": [
-   "code",
-   "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nconsole.log(tempList.length);"
-  ],
-  "9002603021": [
-   "code",
-   "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nlet sum = 0;\nfor (let i = 0; i < 14; i++) {\n  sum = sum + tempList[i];\n}\nconsole.log(sum / 14);"
-  ],
-  "9002603034": [
-   "code",
-   "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nlet sum = 0;\nfor(let i = 0; i < tempList.length; i++){\n  sum = sum + tempList[i];\n}\nconsole.log(sum / tempList.length);"
-  ],
-  "9002604021": [
-   "code",
-   "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nfor (let i = 0; i < tempList.length; i++) {\n  if (tempList[i] >= 37.0) {\n    console.log(\"Be careful!\");\n  }\n}"
-  ],
-  "9002604024": [
-   "code",
-   "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nfor (let i = 0; i < tempList.length; i++) {\n  if (tempList[i] >= 37.5) {\n    console.log(\"Avoid going outside!\");\n  }\n}"
-  ],
-  "90026010": [
-   "choice",
-   900260101
-  ],
-  "90026020": [
-   "code",
-   "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nconsole.log(scoreList[5]);"
-  ],
-  "90026030": [
-   "code",
-   "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nlet sum = 0;\nfor(let i = 0; i < 7; i++){\n  sum = sum + scoreList[i];\n}\nconsole.log(sum / 7);"
-  ],
-  "90026040": [
-   "code",
-   "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nconsole.log(scoreList.length);"
-  ],
-  "90026050": [
-   "code",
-   "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nfor (let i = 0; i < scoreList.length; i++) {\n  if (scoreList[i] >= 80) {\n    console.log(\"80 points or higher\");\n  }\n}"
-  ]
+  "9002601010": {
+   "kind": "choice",
+   "value": "2"
+  },
+  "9002601020": {
+   "kind": "code",
+   "value": "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4];"
+  },
+  "9002601027": {
+   "kind": "choice",
+   "value": "2"
+  },
+  "9002601033": {
+   "kind": "code",
+   "value": "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4];\nconsole.log(tempList[2]);"
+  },
+  "9002601036": {
+   "kind": "code",
+   "value": "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4];\nconsole.log(tempList[3]);"
+  },
+  "9002602012": {
+   "kind": "code",
+   "value": "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4, 36.9, 37.0];"
+  },
+  "9002602034": {
+   "kind": "code",
+   "value": "let tempList = [36.2, 36.5, 36.3, 36.8, 36.4, 36.9, 37.0];\nlet sum = 0;\nfor(let i = 0; i < 7; i++){\n  sum = sum + tempList[i];\n}\nconsole.log(sum / 7);"
+  },
+  "9002603015": {
+   "kind": "code",
+   "value": "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nconsole.log(tempList.length);"
+  },
+  "9002603021": {
+   "kind": "code",
+   "value": "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nlet sum = 0;\nfor (let i = 0; i < 14; i++) {\n  sum = sum + tempList[i];\n}\nconsole.log(sum / 14);"
+  },
+  "9002603034": {
+   "kind": "code",
+   "value": "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nlet sum = 0;\nfor(let i = 0; i < tempList.length; i++){\n  sum = sum + tempList[i];\n}\nconsole.log(sum / tempList.length);"
+  },
+  "9002604021": {
+   "kind": "code",
+   "value": "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nfor (let i = 0; i < tempList.length; i++) {\n  if (tempList[i] >= 37.0) {\n    console.log(\"Be careful!\");\n  }\n}"
+  },
+  "9002604024": {
+   "kind": "code",
+   "value": "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nfor (let i = 0; i < tempList.length; i++) {\n  if (tempList[i] >= 37.5) {\n    console.log(\"Avoid going outside!\");\n  }\n}"
+  },
+  "90026010": {
+   "kind": "choice",
+   "value": 900260101
+  },
+  "90026020": {
+   "kind": "code",
+   "value": "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nconsole.log(scoreList[5]);"
+  },
+  "90026030": {
+   "kind": "code",
+   "value": "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nlet sum = 0;\nfor(let i = 0; i < 7; i++){\n  sum = sum + scoreList[i];\n}\nconsole.log(sum / 7);"
+  },
+  "90026040": {
+   "kind": "code",
+   "value": "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nconsole.log(scoreList.length);"
+  },
+  "90026050": {
+   "kind": "code",
+   "value": "let scoreList = [52, 60, 79, 82, 66, 59, 88];\nfor (let i = 0; i < scoreList.length; i++) {\n  if (scoreList[i] >= 80) {\n    console.log(\"80 points or higher\");\n  }\n}"
+  }
  },
  "90027": {
   "name": "مراجعة الفهم",
@@ -57034,58 +57003,58 @@
     "answer_code": "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nfor (let i = 0; i < scoreList.length; i++) {\n  if (scoreList[i] >= 80) {\n    console.log(\"Pass\");\n  }\n}"
    }
   },
-  "9002701008": [
-   "code",
-   "let num = 1;\nfor (let i = 0; i < 7; i++) {\n  num = num * 7;\n}\nconsole.log(num);"
-  ],
-  "9002701013": [
-   "code",
-   "let num = 1;\nfor (let i = 1; i <= 5; i++) {\n  num = num * i;\n}\nconsole.log(num);"
-  ],
-  "9002701016": [
-   "code",
-   "let num = 1;\nfor (let i = 1; i <= 15; i++) {\n  num = num * i;\n}\nconsole.log(num);"
-  ],
-  "9002701021": [
-   "choice",
-   "2"
-  ],
-  "9002701024": [
-   "code",
-   "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4];\nconsole.log(tempList[4]);"
-  ],
-  "9002701035": [
-   "code",
-   "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nlet sum = 0;\nfor(let i = 0; i < tempList.length; i++){\n  sum = sum + tempList[i];\n}\nconsole.log(sum / tempList.length);"
-  ],
-  "9002701043": [
-   "code",
-   "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nfor (let i = 0; i < tempList.length; i++) {\n  if (tempList[i] >= 37.0) {\n    console.log(\"Be careful!\");\n  }\n}"
-  ],
-  "90027010": [
-   "code",
-   "let num = 1;\nfor (let i = 0; i < 3; i++) {\n  num = num * 9;\n}\nconsole.log(num);"
-  ],
-  "90027020": [
-   "choice",
-   900270201
-  ],
-  "90027030": [
-   "code",
-   "let num = 5040;\nfor (let i = 1; i <= 5; i++) {\n  num = num / i;\n}\nconsole.log(num);"
-  ],
-  "90027040": [
-   "code",
-   "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nconsole.log(scoreList[4]);"
-  ],
-  "90027050": [
-   "code",
-   "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nconsole.log(scoreList.length);"
-  ],
-  "90027060": [
-   "code",
-   "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nfor (let i = 0; i < scoreList.length; i++) {\n  if (scoreList[i] >= 80) {\n    console.log(\"Pass\");\n  }\n}"
-  ]
+  "9002701008": {
+   "kind": "code",
+   "value": "let num = 1;\nfor (let i = 0; i < 7; i++) {\n  num = num * 7;\n}\nconsole.log(num);"
+  },
+  "9002701013": {
+   "kind": "code",
+   "value": "let num = 1;\nfor (let i = 1; i <= 5; i++) {\n  num = num * i;\n}\nconsole.log(num);"
+  },
+  "9002701016": {
+   "kind": "code",
+   "value": "let num = 1;\nfor (let i = 1; i <= 15; i++) {\n  num = num * i;\n}\nconsole.log(num);"
+  },
+  "9002701021": {
+   "kind": "choice",
+   "value": "2"
+  },
+  "9002701024": {
+   "kind": "code",
+   "value": "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4];\nconsole.log(tempList[4]);"
+  },
+  "9002701035": {
+   "kind": "code",
+   "value": "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nlet sum = 0;\nfor(let i = 0; i < tempList.length; i++){\n  sum = sum + tempList[i];\n}\nconsole.log(sum / tempList.length);"
+  },
+  "9002701043": {
+   "kind": "code",
+   "value": "let tempList = [36.0, 36.5, 36.3, 36.8, 36.4, 36.9, 36.6, 37.0, 37.1, 36.9, 36.4, 36.6, 36.7, 36.5];\nfor (let i = 0; i < tempList.length; i++) {\n  if (tempList[i] >= 37.0) {\n    console.log(\"Be careful!\");\n  }\n}"
+  },
+  "90027010": {
+   "kind": "code",
+   "value": "let num = 1;\nfor (let i = 0; i < 3; i++) {\n  num = num * 9;\n}\nconsole.log(num);"
+  },
+  "90027020": {
+   "kind": "choice",
+   "value": 900270201
+  },
+  "90027030": {
+   "kind": "code",
+   "value": "let num = 5040;\nfor (let i = 1; i <= 5; i++) {\n  num = num / i;\n}\nconsole.log(num);"
+  },
+  "90027040": {
+   "kind": "code",
+   "value": "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nconsole.log(scoreList[4]);"
+  },
+  "90027050": {
+   "kind": "code",
+   "value": "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nconsole.log(scoreList.length);"
+  },
+  "90027060": {
+   "kind": "code",
+   "value": "let scoreList = [52, 90, 70, 83, 63, 72, 89];\nfor (let i = 0; i < scoreList.length; i++) {\n  if (scoreList[i] >= 80) {\n    console.log(\"Pass\");\n  }\n}"
+  }
  },
  "90028": {
   "name": "for of",
@@ -57140,54 +57109,54 @@
     "answer_code": "let wordList = [\"Good morning\", \"Good night\", \"Hello\"];\nfor (let word of wordList) {\n  console.log(word);\n}"
    }
   },
-  "9002801015": [
-   "code",
-   "let degreeList = [2, 1, 2, 1, 0, 1, 1];\nconsole.log(degreeList[4]);"
-  ],
-  "9002801019": [
-   "choice",
-   "2"
-  ],
-  "9002801026": [
-   "code",
-   "let degreeList = [2, 1, 2, 1, 0, 1, 1];\nfor (let i = 0; i < 7; i++) {\n  console.log(degreeList[i]);\n}"
-  ],
-  "9002801035": [
-   "code",
-   "let degreeList = [2, 1, 2, 1, 0, 1, 1];\nfor (let i = 0; i < degreeList.length; i++) {\n  console.log(degreeList[i]);\n}"
-  ],
-  "9002802023": [
-   "code",
-   "let degreeList = [8, 6, 11, 10, 9, 7, 12];\nfor (let degree of degreeList) {\n  console.log(degree);\n}"
-  ],
-  "9002803009": [
-   "code",
-   "let numList = [5, 10, 15, 20];\nfor (let num of numList) {\n  console.log(num);\n}"
-  ],
-  "9002803014": [
-   "code",
-   "let wordList = [\"apple\", \"banana\", \"orange\"];\nfor (let word of wordList) {\n  console.log(word);\n}"
-  ],
-  "90028010": [
-   "choice",
-   900280101
-  ],
-  "90028020": [
-   "choice",
-   900280201
-  ],
-  "90028030": [
-   "choice",
-   900280301
-  ],
-  "90028040": [
-   "code",
-   "let numList = [2, 4, 6, 8];\nfor (let num of numList) {\n  console.log(num);\n}"
-  ],
-  "90028050": [
-   "code",
-   "let wordList = [\"Good morning\", \"Good night\", \"Hello\"];\nfor (let word of wordList) {\n  console.log(word);\n}"
-  ]
+  "9002801015": {
+   "kind": "code",
+   "value": "let degreeList = [2, 1, 2, 1, 0, 1, 1];\nconsole.log(degreeList[4]);"
+  },
+  "9002801019": {
+   "kind": "choice",
+   "value": "2"
+  },
+  "9002801026": {
+   "kind": "code",
+   "value": "let degreeList = [2, 1, 2, 1, 0, 1, 1];\nfor (let i = 0; i < 7; i++) {\n  console.log(degreeList[i]);\n}"
+  },
+  "9002801035": {
+   "kind": "code",
+   "value": "let degreeList = [2, 1, 2, 1, 0, 1, 1];\nfor (let i = 0; i < degreeList.length; i++) {\n  console.log(degreeList[i]);\n}"
+  },
+  "9002802023": {
+   "kind": "code",
+   "value": "let degreeList = [8, 6, 11, 10, 9, 7, 12];\nfor (let degree of degreeList) {\n  console.log(degree);\n}"
+  },
+  "9002803009": {
+   "kind": "code",
+   "value": "let numList = [5, 10, 15, 20];\nfor (let num of numList) {\n  console.log(num);\n}"
+  },
+  "9002803014": {
+   "kind": "code",
+   "value": "let wordList = [\"apple\", \"banana\", \"orange\"];\nfor (let word of wordList) {\n  console.log(word);\n}"
+  },
+  "90028010": {
+   "kind": "choice",
+   "value": 900280101
+  },
+  "90028020": {
+   "kind": "choice",
+   "value": 900280201
+  },
+  "90028030": {
+   "kind": "choice",
+   "value": 900280301
+  },
+  "90028040": {
+   "kind": "code",
+   "value": "let numList = [2, 4, 6, 8];\nfor (let num of numList) {\n  console.log(num);\n}"
+  },
+  "90028050": {
+   "kind": "code",
+   "value": "let wordList = [\"Good morning\", \"Good night\", \"Hello\"];\nfor (let word of wordList) {\n  console.log(word);\n}"
+  }
  },
  "90029": {
   "name": "الشروط (5)",

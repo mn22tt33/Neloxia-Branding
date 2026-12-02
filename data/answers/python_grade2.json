@@ -164,7 +164,7 @@
           "code": "#"
         }
       ],
-      "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
+      "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
     },
     "5110010502": {
       "kind": "partial",
@@ -174,7 +174,7 @@
           "code": "#"
         }
       ],
-      "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
+      "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
     },
     "51100105": {
       "kind": "partial",
@@ -460,7 +460,7 @@
             "code": "#"
           }
         ],
-        "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
+        "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
       },
       "05013": {
         "kind": "partial",
@@ -470,7 +470,7 @@
             "code": "#"
           }
         ],
-        "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
+        "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
       },
       "5110010502": {
         "kind": "partial",
@@ -480,7 +480,7 @@
             "code": "#"
           }
         ],
-        "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
+        "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
       },
       "51100105": {
         "kind": "partial",
@@ -500,7 +500,7 @@
             "code": "#"
           }
         ],
-        "code": "(  )\n#When executed, characters are print to the console\nprint(\"Hello\")"
+        "code": "#When executed, characters are print to the console\nprint(\"Hello\")"
       },
       "51100106004": {
         "kind": "partial",

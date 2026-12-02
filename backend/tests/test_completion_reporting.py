@@ -780,6 +780,26 @@ class CompletionReportingTests(unittest.TestCase):
         self.assertEqual(result["correct"], 0)
         self.assertEqual(solver._submit_attempt.call_count, 12)
 
+    def test_qureo_attempt_waits_for_delayed_platform_result(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver._start_test = Mock()
+        solver.api_get_json = Mock(
+            side_effect=[{}] * 9 + [{"correct_count": 1, "total_count": 1}]
+        )
+        sleep = Mock()
+
+        with patch.object(qureo_solver.time, "sleep", sleep):
+            result = solver._submit_attempt(
+                42, [], "review-questions", "/result", {}
+            )
+
+        self.assertEqual(result["correct_count"], 1)
+        self.assertEqual(solver.api_get_json.call_count, 10)
+        self.assertEqual(
+            [call.args[0] for call in sleep.call_args_list],
+            [qureo_solver.TEST_RESULT_POLL_INTERVAL_SECONDS] * 9,
+        )
+
     def test_qureo_learns_fifth_of_eight_then_reaches_perfect(self):
         solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
         solver.api_get_json = Mock(side_effect=[
@@ -1181,6 +1201,58 @@ class CompletionReportingTests(unittest.TestCase):
         self.assertEqual(
             by_path["/api/study/students/lecture-talks/51101101015"]["value"]["try_partial"]["lang"],
             "python",
+        )
+
+    def test_qureo_python_partial_bank_falls_back_to_full_code_and_step_order(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {
+            "511001": {
+                "talks": {
+                    "51100105013": {
+                        "kind": "partial",
+                        "answers": [{"name": "fitbBlock1", "code": "#"}],
+                        "code": '(  )\n#When executed, characters are print to the console\nprint("Hello")',
+                    },
+                    "5110010502": {
+                        "kind": "code",
+                        "value": 'print("Step Fallback Works")',
+                    },
+                }
+            }
+        }
+        solver.answer_file = "unused.json"
+        solver._bank_lock = threading.Lock()
+        solver._course_code = "python_ar"
+        submitted = []
+
+        def fake_req(method, path, body=None):
+            if method == "PUT":
+                submitted.append((path, body))
+                # محاكاة رفض try_partial على فقرة 51100105099 للتحقق من التحويل التلقائي إلى try بالكود الكامل
+                if isinstance(body, dict) and "try_partial" in (body.get("value") or {}):
+                    return SimpleNamespace(status=400)
+            return SimpleNamespace(status=200)
+
+        solver._req = fake_req
+        solver.api_get_json = Mock(return_value=None)
+        talks = [
+            # 1) نمط 51100105013 بدون placeholders في API ولكن مخزن كـ partial في البنك
+            {"id": 51100105013, "type": "try", "body": {"codes": [{}]}},
+            # 2) فقرة بمعرف مختلف في Qureo وتُحل بالترتيب (5110010502)
+            {"id": 51100105099, "type": "try", "body": {"codes": [{"placeholders": [{"name": "fitbBlock1"}]}]}},
+        ]
+
+        cnt = solver._solve_lecture_talks(511001050, 511001, talks=talks)
+
+        self.assertEqual(cnt, 2)
+        by_path = [(p, b) for p, b in submitted if isinstance(b, dict) and "try" in (b.get("value") or {})]
+        self.assertEqual(
+            by_path[0][1]["value"]["try"]["answer"],
+            '#When executed, characters are print to the console\nprint("Hello")',
+        )
+        self.assertEqual(
+            by_path[1][1]["value"]["try"]["answer"],
+            'print("Step Fallback Works")',
         )
 
 if __name__ == "__main__":
