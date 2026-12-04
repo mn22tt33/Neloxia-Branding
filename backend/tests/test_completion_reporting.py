@@ -1456,5 +1456,67 @@ class CompletionReportingTests(unittest.TestCase):
         called_ids = [call.args[0]["id"] for call in solver._solve_chapter.call_args_list]
         self.assertEqual(called_ids, [511012, 511012, 511012, 511013, 511014])
 
+    def test_qureo_python_scores_numbers_and_identifiers_even_when_shifted_and_skips_display_description(self):
+        solver = qureo_solver.QureoSolver.__new__(qureo_solver.QureoSolver)
+        solver.answers = {
+            "511006": {
+                "5110060401": {"kind": "code", "value": "", "code": ""},
+                "5110060402": {
+                    "kind": "partial",
+                    "answers": [{"name": "fitbBlock1", "code": "height > 132"}],
+                    "code": 'height = 91\nif height > 132:\n    print("Available")\nelse:\n    print("Unavailable")',
+                },
+                "5110060403": {
+                    "kind": "partial",
+                    "answers": [{"name": "fitbBlock1", "code": "height < 90"}],
+                    "code": 'height = 91\nif height < 90:\n    print("Unavailable")\nelse:\n    print("Available")',
+                },
+            }
+        }
+        solver.answer_file = "unused.json"
+        solver._course_code = "python"
+        solver.page = None
+        submitted = {}
+
+        def fake_req(method, path, data=None, retry=True):
+            if method == "PUT":
+                submitted[path] = data
+            return SimpleNamespace(status=200, text="{}")
+
+        solver._req = Mock(side_effect=fake_req)
+        solver.api_get_json = Mock(return_value={})
+        talks = [
+            # شريحة عرض فقط لا ينبغي أن تزيح العداد ولا أن تفشل عند رفض description
+            {"id": 51100604001, "type": "description", "body": {"default_code": "demo = 1", "codes": [{"code": "demo = 1"}]}},
+            # Qureo وضع سؤال height < 90 هنا بالخطأ في مكان خطوة 1 رغم أنه مخزن في 03
+            {
+                "id": 51100604027,
+                "type": "try",
+                "body": {
+                    "serif": "إذا كانت قيمة المتغير height أقل من 90 فاطبع Unavailable",
+                    "codes": [{"placeholders": [{"name": "fitbBlock1"}]}],
+                },
+            },
+            {
+                "id": 51100604020,
+                "type": "try",
+                "body": {
+                    "serif": "إذا كانت قيمة المتغير height أكبر من 132 فاطبع Available",
+                    "codes": [{"placeholders": [{"name": "fitbBlock1"}]}],
+                },
+            },
+        ]
+
+        cnt = solver._solve_lecture_talks(511006040, 511006, talks=talks)
+        self.assertGreaterEqual(cnt, 2)
+        self.assertEqual(
+            submitted["/api/study/students/lecture-talks/51100604027"]["value"]["try_partial"]["answers"],
+            [{"name": "fitbBlock1", "code": "height < 90"}],
+        )
+        self.assertEqual(
+            submitted["/api/study/students/lecture-talks/51100604020"]["value"]["try_partial"]["answers"],
+            [{"name": "fitbBlock1", "code": "height > 132"}],
+        )
+
 if __name__ == "__main__":
     unittest.main()

@@ -6456,134 +6456,204 @@
     "import math\nimport random\nprint(math.floor(random.random() * 10))"
    ]
   },
-  "51101201035": [
-   "code",
-   ""
-  ],
-  "5110120101": [
-   "code",
-   ""
-  ],
-  "51101202012": [
-   "code",
-   "print(round(10.6))"
-  ],
-  "5110120201": [
-   "code",
-   "print(round(10.6))"
-  ],
-  "51101202": [
-   "code",
-   "print(round(10.6))"
-  ],
-  "51101202016": [
-   "code",
-   "print(round(9.7))"
-  ],
-  "5110120202": [
-   "code",
-   "print(round(9.7))"
-  ],
-  "51101202023": [
-   "code",
-   "print(max(10, 25, 18))"
-  ],
-  "5110120203": [
-   "code",
-   "print(max(10, 25, 18))"
-  ],
-  "51101202032": [
-   "code",
-   "print(min(5, 10, 50))"
-  ],
-  "5110120204": [
-   "code",
-   "print(min(5, 10, 50))"
-  ],
-  "51101204007": [
-   "code",
-   ""
-  ],
-  "5110120301": [
-   "code",
-   ""
-  ],
-  "51101204024": [
-   "code",
-   "import math\nprint(round(9.5))\nprint(math.floor(9.5))"
-  ],
-  "5110120302": [
-   "code",
-   "import math\nprint(round(9.5))\nprint(math.floor(9.5))"
-  ],
-  "51101203": [
-   "code",
-   "import math\nprint(round(9.5))\nprint(math.floor(9.5))"
-  ],
-  "51101204034": [
-   "code",
-   "import math\nprint(math.floor(7.8))"
-  ],
-  "5110120303": [
-   "code",
-   "import math\nprint(math.floor(7.8))"
-  ],
-  "51101204041": [
-   "code",
-   ""
-  ],
-  "5110120401": [
-   "code",
-   ""
-  ],
-  "51101204047": [
-   "code",
-   "import random\nprint(random.random())"
-  ],
-  "5110120402": [
-   "code",
-   "import random\nprint(random.random())"
-  ],
-  "51101204": [
-   "code",
-   "import random\nprint(random.random())"
-  ],
-  "51101205008": [
-   "code",
-   "import random\nrandom.random() >= 0.5:"
-  ],
-  "5110120403": [
-   "code",
-   "import random\nrandom.random() >= 0.5:"
-  ],
-  "51101205011": [
-   "code",
-   "import random\nprint(random.random())"
-  ],
-  "5110120501": [
-   "code",
-   "import random\nprint(random.random())"
-  ],
-  "51101205": [
-   "code",
-   "import random\nprint(random.random())"
-  ],
-  "51101205020": [
-   "code",
-   "random.random() * 10"
-  ],
-  "5110120502": [
-   "code",
-   "random.random() * 10"
-  ],
-  "51101205024": [
-   "code",
-   "math.floor(random.random() * 10)"
-  ],
-  "5110120503": [
-   "code",
-   "math.floor(random.random() * 10)"
-  ],
+  "51101201035": {
+   "kind": "code",
+   "value": "",
+   "run_only": true
+  },
+  "5110120101": {
+   "kind": "code",
+   "value": "",
+   "run_only": true
+  },
+  "51101202012": {
+   "kind": "code",
+   "value": "print(round(10.6))",
+   "code": "print(round(10.6))"
+  },
+  "5110120201": {
+   "kind": "code",
+   "value": "print(round(10.6))",
+   "code": "print(round(10.6))"
+  },
+  "51101202": {
+   "kind": "code",
+   "value": "print(round(10.6))",
+   "code": "print(round(10.6))"
+  },
+  "51101202016": {
+   "kind": "code",
+   "value": "print(round(9.7))",
+   "code": "print(round(9.7))"
+  },
+  "5110120202": {
+   "kind": "code",
+   "value": "print(round(9.7))",
+   "code": "print(round(9.7))"
+  },
+  "51101202023": {
+   "kind": "code",
+   "value": "print(max(10, 25, 18))",
+   "code": "print(max(10, 25, 18))"
+  },
+  "5110120203": {
+   "kind": "code",
+   "value": "print(max(10, 25, 18))",
+   "code": "print(max(10, 25, 18))"
+  },
+  "51101202032": {
+   "kind": "code",
+   "value": "print(min(5, 10, 50))",
+   "code": "print(min(5, 10, 50))"
+  },
+  "5110120204": {
+   "kind": "code",
+   "value": "print(min(5, 10, 50))",
+   "code": "print(min(5, 10, 50))"
+  },
+  "51101204007": {
+   "kind": "code",
+   "value": "",
+   "run_only": true
+  },
+  "5110120301": {
+   "kind": "code",
+   "value": "",
+   "run_only": true
+  },
+  "51101204024": {
+   "kind": "code",
+   "value": "import math\nprint(round(9.5))\nprint(math.floor(9.5))",
+   "code": "import math\nprint(round(9.5))\nprint(math.floor(9.5))"
+  },
+  "5110120302": {
+   "kind": "code",
+   "value": "import math\nprint(round(9.5))\nprint(math.floor(9.5))",
+   "code": "import math\nprint(round(9.5))\nprint(math.floor(9.5))"
+  },
+  "51101203": {
+   "kind": "code",
+   "value": "import math\nprint(round(9.5))\nprint(math.floor(9.5))",
+   "code": "import math\nprint(round(9.5))\nprint(math.floor(9.5))"
+  },
+  "51101204034": {
+   "kind": "code",
+   "value": "import math\nprint(math.floor(7.8))",
+   "code": "import math\nprint(math.floor(7.8))"
+  },
+  "5110120303": {
+   "kind": "code",
+   "value": "import math\nprint(math.floor(7.8))",
+   "code": "import math\nprint(math.floor(7.8))"
+  },
+  "51101204041": {
+   "kind": "code",
+   "value": "",
+   "run_only": true
+  },
+  "5110120401": {
+   "kind": "code",
+   "value": "",
+   "run_only": true
+  },
+  "51101204047": {
+   "kind": "code",
+   "value": "import random\nprint(random.random())",
+   "code": "import random\nprint(random.random())"
+  },
+  "5110120402": {
+   "kind": "code",
+   "value": "import random\nprint(random.random())",
+   "code": "import random\nprint(random.random())"
+  },
+  "51101204": {
+   "kind": "code",
+   "value": "import random\nprint(random.random())",
+   "code": "import random\nprint(random.random())"
+  },
+  "51101205008": {
+   "kind": "partial",
+   "answers": [
+    {
+     "name": "fitbBlock1",
+     "code": "import random"
+    },
+    {
+     "name": "fitbBlock2",
+     "code": "random.random() >= 0.5:"
+    }
+   ],
+   "code": "import random\nif random.random() >= 0.5:\n    print(\"A bright day\")\nelse:\n    print(\"Take it slow and do your best\")"
+  },
+  "5110120403": {
+   "kind": "partial",
+   "answers": [
+    {
+     "name": "fitbBlock1",
+     "code": "import random"
+    },
+    {
+     "name": "fitbBlock2",
+     "code": "random.random() >= 0.5:"
+    }
+   ],
+   "code": "import random\nif random.random() >= 0.5:\n    print(\"A bright day\")\nelse:\n    print(\"Take it slow and do your best\")"
+  },
+  "51101205011": {
+   "kind": "code",
+   "value": "import random\nprint(random.random())",
+   "code": "import random\nprint(random.random())"
+  },
+  "5110120501": {
+   "kind": "code",
+   "value": "import random\nprint(random.random())",
+   "code": "import random\nprint(random.random())"
+  },
+  "51101205": {
+   "kind": "code",
+   "value": "import random\nprint(random.random())",
+   "code": "import random\nprint(random.random())"
+  },
+  "51101205020": {
+   "kind": "partial",
+   "answers": [
+    {
+     "name": "fitbBlock1",
+     "code": "random.random() * 10"
+    }
+   ],
+   "code": "import random\nprint(random.random() * 10)"
+  },
+  "5110120502": {
+   "kind": "partial",
+   "answers": [
+    {
+     "name": "fitbBlock1",
+     "code": "random.random() * 10"
+    }
+   ],
+   "code": "import random\nprint(random.random() * 10)"
+  },
+  "51101205024": {
+   "kind": "partial",
+   "answers": [
+    {
+     "name": "fitbBlock1",
+     "code": "math.floor(random.random() * 10)"
+    }
+   ],
+   "code": "import random\nimport math\nprint(math.floor(random.random() * 10))"
+  },
+  "5110120503": {
+   "kind": "partial",
+   "answers": [
+    {
+     "name": "fitbBlock1",
+     "code": "math.floor(random.random() * 10)"
+    }
+   ],
+   "code": "import random\nimport math\nprint(math.floor(random.random() * 10))"
+  },
   "talks": {
    "51101201035": {
     "kind": "code",
@@ -6801,24 +6871,60 @@
     "code": "import random\nprint(random.random())"
    },
    "51101205008": {
-    "kind": "code",
-    "value": "import random\nrandom.random() >= 0.5:",
-    "code": "import random\nrandom.random() >= 0.5:"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "import random"
+     },
+     {
+      "name": "fitbBlock2",
+      "code": "random.random() >= 0.5:"
+     }
+    ],
+    "code": "import random\nif random.random() >= 0.5:\n    print(\"A bright day\")\nelse:\n    print(\"Take it slow and do your best\")"
    },
    "05008": {
-    "kind": "code",
-    "value": "import random\nrandom.random() >= 0.5:",
-    "code": "import random\nrandom.random() >= 0.5:"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "import random"
+     },
+     {
+      "name": "fitbBlock2",
+      "code": "random.random() >= 0.5:"
+     }
+    ],
+    "code": "import random\nif random.random() >= 0.5:\n    print(\"A bright day\")\nelse:\n    print(\"Take it slow and do your best\")"
    },
    "5110120403": {
-    "kind": "code",
-    "value": "import random\nrandom.random() >= 0.5:",
-    "code": "import random\nrandom.random() >= 0.5:"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "import random"
+     },
+     {
+      "name": "fitbBlock2",
+      "code": "random.random() >= 0.5:"
+     }
+    ],
+    "code": "import random\nif random.random() >= 0.5:\n    print(\"A bright day\")\nelse:\n    print(\"Take it slow and do your best\")"
    },
    "step_10": {
-    "kind": "code",
-    "value": "import random\nrandom.random() >= 0.5:",
-    "code": "import random\nrandom.random() >= 0.5:"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "import random"
+     },
+     {
+      "name": "fitbBlock2",
+      "code": "random.random() >= 0.5:"
+     }
+    ],
+    "code": "import random\nif random.random() >= 0.5:\n    print(\"A bright day\")\nelse:\n    print(\"Take it slow and do your best\")"
    },
    "51101205011": {
     "kind": "code",
@@ -6846,44 +6952,84 @@
     "code": "import random\nprint(random.random())"
    },
    "51101205020": {
-    "kind": "code",
-    "value": "random.random() * 10",
-    "code": "random.random() * 10"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "random.random() * 10"
+     }
+    ],
+    "code": "import random\nprint(random.random() * 10)"
    },
    "05020": {
-    "kind": "code",
-    "value": "random.random() * 10",
-    "code": "random.random() * 10"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "random.random() * 10"
+     }
+    ],
+    "code": "import random\nprint(random.random() * 10)"
    },
    "5110120502": {
-    "kind": "code",
-    "value": "random.random() * 10",
-    "code": "random.random() * 10"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "random.random() * 10"
+     }
+    ],
+    "code": "import random\nprint(random.random() * 10)"
    },
    "step_12": {
-    "kind": "code",
-    "value": "random.random() * 10",
-    "code": "random.random() * 10"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "random.random() * 10"
+     }
+    ],
+    "code": "import random\nprint(random.random() * 10)"
    },
    "51101205024": {
-    "kind": "code",
-    "value": "math.floor(random.random() * 10)",
-    "code": "math.floor(random.random() * 10)"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "math.floor(random.random() * 10)"
+     }
+    ],
+    "code": "import random\nimport math\nprint(math.floor(random.random() * 10))"
    },
    "05024": {
-    "kind": "code",
-    "value": "math.floor(random.random() * 10)",
-    "code": "math.floor(random.random() * 10)"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "math.floor(random.random() * 10)"
+     }
+    ],
+    "code": "import random\nimport math\nprint(math.floor(random.random() * 10))"
    },
    "5110120503": {
-    "kind": "code",
-    "value": "math.floor(random.random() * 10)",
-    "code": "math.floor(random.random() * 10)"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "math.floor(random.random() * 10)"
+     }
+    ],
+    "code": "import random\nimport math\nprint(math.floor(random.random() * 10))"
    },
    "step_13": {
-    "kind": "code",
-    "value": "math.floor(random.random() * 10)",
-    "code": "math.floor(random.random() * 10)"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "math.floor(random.random() * 10)"
+     }
+    ],
+    "code": "import random\nimport math\nprint(math.floor(random.random() * 10))"
    }
   },
   "1035": [

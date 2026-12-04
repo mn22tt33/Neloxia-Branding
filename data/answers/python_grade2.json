@@ -64,7 +64,7 @@
   "51100102": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "51100103012": {
    "kind": "code",
@@ -104,7 +104,7 @@
   "51100104": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "51100104007": {
    "kind": "code",
@@ -275,7 +275,7 @@
    "51100102": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_1": {
     "kind": "code",
@@ -345,7 +345,7 @@
    "51100104": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_4": {
     "kind": "choice",
@@ -933,7 +933,7 @@
   "51100205": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "5110020502": {
    "kind": "choice",
@@ -1374,7 +1374,7 @@
    "51100205": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_17": {
     "kind": "choice",
@@ -2084,14 +2084,14 @@
    "run_only": true
   },
   "51100503026": {
-   "kind": "code",
-   "value": "true",
-   "code": "true"
+   "kind": "choice",
+   "value": 1,
+   "text": "true"
   },
   "5110050303": {
-   "kind": "code",
-   "value": "true",
-   "code": "true"
+   "kind": "choice",
+   "value": 1,
+   "text": "true"
   },
   "51100503": {
    "kind": "code",
@@ -2335,24 +2335,24 @@
     "run_only": true
    },
    "step_8": {
-    "kind": "code",
-    "value": "",
-    "run_only": true
+    "kind": "choice",
+    "value": 1,
+    "text": "true"
    },
    "51100503026": {
-    "kind": "code",
-    "value": "true",
-    "code": "true"
+    "kind": "choice",
+    "value": 1,
+    "text": "true"
    },
    "03026": {
-    "kind": "code",
-    "value": "true",
-    "code": "true"
+    "kind": "choice",
+    "value": 1,
+    "text": "true"
    },
    "5110050303": {
-    "kind": "code",
-    "value": "true",
-    "code": "true"
+    "kind": "choice",
+    "value": 1,
+    "text": "true"
    },
    "51100503": {
     "kind": "code",
@@ -2423,7 +2423,7 @@
   "51100601": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "51100601016": {
    "kind": "code",
@@ -2679,7 +2679,7 @@
    "51100601": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_0": {
     "kind": "choice",
@@ -3288,14 +3288,14 @@
    "code": "cup = 2\nif cup == 0:\n    print(\"We need to go buy some!\")\nelif cup <= 3:\n    print(\"It's almost gone\")\nelse:\n    print(\"There is still some\")"
   },
   "51100703025": {
-   "kind": "code",
-   "value": "\"10",
-   "code": "\"10"
+   "kind": "choice",
+   "value": 1,
+   "text": "10"
   },
   "5110070303": {
-   "kind": "code",
-   "value": "\"10",
-   "code": "\"10"
+   "kind": "choice",
+   "value": 1,
+   "text": "10"
   },
   "51100703027": {
    "kind": "code",
@@ -3534,24 +3534,24 @@
     "code": "cup = 2\nif cup == 0:\n    print(\"We need to go buy some!\")\nelif cup <= 3:\n    print(\"It's almost gone\")\nelse:\n    print(\"There is still some\")"
    },
    "51100703025": {
-    "kind": "code",
-    "value": "\"10",
-    "code": "\"10"
+    "kind": "choice",
+    "value": 1,
+    "text": "10"
    },
    "03025": {
-    "kind": "code",
-    "value": "\"10",
-    "code": "\"10"
+    "kind": "choice",
+    "value": 1,
+    "text": "10"
    },
    "5110070303": {
-    "kind": "code",
-    "value": "\"10",
-    "code": "\"10"
+    "kind": "choice",
+    "value": 1,
+    "text": "10"
    },
    "step_6": {
-    "kind": "code",
-    "value": "\"10",
-    "code": "\"10"
+    "kind": "choice",
+    "value": 1,
+    "text": "10"
    },
    "51100703027": {
     "kind": "code",
@@ -3661,14 +3661,24 @@
    "code": "False"
   },
   "51100801015": {
-   "kind": "code",
-   "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-   "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+   "kind": "partial",
+   "answers": [
+    {
+     "name": "fitbBlock1",
+     "code": "else:\n    print(\"Let's try a little harder\")"
+    }
+   ],
+   "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
   },
   "5110080103": {
-   "kind": "code",
-   "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-   "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+   "kind": "partial",
+   "answers": [
+    {
+     "name": "fitbBlock1",
+     "code": "else:\n    print(\"Let's try a little harder\")"
+    }
+   ],
+   "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
   },
   "51100801021": {
    "kind": "code",
@@ -3682,13 +3692,13 @@
   },
   "51100801026": {
    "kind": "code",
-   "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-   "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+   "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+   "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
   },
   "5110080105": {
    "kind": "code",
-   "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-   "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+   "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+   "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
   },
   "talks": {
    "51100801007": {
@@ -3737,24 +3747,44 @@
     "code": "False"
    },
    "51100801015": {
-    "kind": "code",
-    "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-    "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "else:\n    print(\"Let's try a little harder\")"
+     }
+    ],
+    "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
    },
    "01015": {
-    "kind": "code",
-    "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-    "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "else:\n    print(\"Let's try a little harder\")"
+     }
+    ],
+    "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
    },
    "5110080103": {
-    "kind": "code",
-    "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-    "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "else:\n    print(\"Let's try a little harder\")"
+     }
+    ],
+    "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
    },
    "step_2": {
-    "kind": "code",
-    "value": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")",
-    "code": "else:\n    print(\"Let's try a little harder\")\nbooks = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
+    "kind": "partial",
+    "answers": [
+     {
+      "name": "fitbBlock1",
+      "code": "else:\n    print(\"Let's try a little harder\")"
+     }
+    ],
+    "code": "books = 80\nif books == 100:\n    print(\"Reading Champion Badge\")\nelse:\n    print(\"Let's try a little harder\")"
    },
    "51100801021": {
     "kind": "code",
@@ -3778,23 +3808,23 @@
    },
    "51100801026": {
     "kind": "code",
-    "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-    "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+    "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+    "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
    },
    "01026": {
     "kind": "code",
-    "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-    "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+    "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+    "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
    },
    "5110080105": {
     "kind": "code",
-    "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-    "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+    "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+    "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
    },
    "step_4": {
     "kind": "code",
-    "value": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
-    "code": "4\nenglish = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
+    "value": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")",
+    "code": "english = 77\nif english == 100:\n    print(\"Perfect score\")\nelif english >= 75:\n    print(\"Pass\")\nelse:\n    print(\"Make-up exam\")"
    }
   }
  },
@@ -3905,7 +3935,7 @@
   "51100902": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "51100902009": {
    "kind": "code",
@@ -4046,7 +4076,7 @@
    "51100902": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_2": {
     "kind": "code",
@@ -4311,13 +4341,13 @@
   },
   "51101004013": {
    "kind": "code",
-   "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-   "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+   "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+   "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
   },
   "5110100402": {
    "kind": "code",
-   "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-   "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+   "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+   "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
   },
   "51101004029": {
    "kind": "code",
@@ -4602,23 +4632,23 @@
    },
    "51101004013": {
     "kind": "code",
-    "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-    "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+    "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+    "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
    },
    "04013": {
     "kind": "code",
-    "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-    "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+    "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+    "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
    },
    "5110100402": {
     "kind": "code",
-    "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-    "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+    "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+    "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
    },
    "step_8": {
     "kind": "code",
-    "value": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")",
-    "code": "2\nfor i in range(1, 3):\n    print(\"She sells seashells\")"
+    "value": "for i in range(1, 3):\n    print(\"She sells seashells\")",
+    "code": "for i in range(1, 3):\n    print(\"She sells seashells\")"
    },
    "51101004029": {
     "kind": "code",
@@ -5584,7 +5614,7 @@
   "51101303": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "51101303016": {
    "kind": "code",
@@ -5840,7 +5870,7 @@
    "51101303": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_6": {
     "kind": "code",
@@ -9310,7 +9340,7 @@
   "51102103": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "51102105009": {
    "kind": "choice",
@@ -9445,7 +9475,7 @@
   "51102107": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "5110210704": {
    "kind": "choice",
@@ -9470,7 +9500,7 @@
   "51102108": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "5110210802": {
    "kind": "code",
@@ -9575,7 +9605,7 @@
   "51102112": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "5110211203": {
    "kind": "choice",
@@ -9961,7 +9991,7 @@
    "51102103": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_8": {
     "kind": "choice",
@@ -10211,7 +10241,7 @@
    "51102107": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_25": {
     "kind": "choice",
@@ -10256,7 +10286,7 @@
    "51102108": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_29": {
     "kind": "code",
@@ -10441,7 +10471,7 @@
    "51102112": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_42": {
     "kind": "choice",
@@ -10668,19 +10698,19 @@
    ]
   },
   "51102201019": {
-   "kind": "code",
-   "value": "for statement",
-   "code": "for statement"
+   "kind": "choice",
+   "value": 1,
+   "text": "for statement"
   },
   "5110220101": {
-   "kind": "code",
-   "value": "for statement",
-   "code": "for statement"
+   "kind": "choice",
+   "value": 1,
+   "text": "for statement"
   },
   "51102201": {
-   "kind": "code",
-   "value": "for statement",
-   "code": "for statement"
+   "kind": "choice",
+   "value": 1,
+   "text": "for statement"
   },
   "51102201023": {
    "kind": "code",
@@ -10724,8 +10754,8 @@
   },
   "51102202": {
    "kind": "code",
-   "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-   "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+   "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+   "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
   },
   "51102202036": {
    "kind": "code",
@@ -10769,8 +10799,8 @@
   },
   "51102203": {
    "kind": "code",
-   "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-   "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+   "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+   "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
   },
   "51102203036": {
    "kind": "code",
@@ -10795,7 +10825,7 @@
   "51102204": {
    "kind": "code",
    "value": "",
-   "code": ""
+   "run_only": true
   },
   "51102204011": {
    "kind": "code",
@@ -10923,14 +10953,9 @@
    "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
   },
   "51102207": {
-   "kind": "partial",
-   "answers": [
-    {
-     "name": "fitbBlock1",
-     "code": "for i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
-    }
-   ],
-   "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
+   "kind": "code",
+   "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")",
+   "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
   },
   "5110220702": {
    "kind": "partial",
@@ -10949,8 +10974,8 @@
   },
   "51102208": {
    "kind": "code",
-   "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-   "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+   "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+   "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
   },
   "5110220802": {
    "kind": "code",
@@ -10994,29 +11019,29 @@
   },
   "talks": {
    "51102201019": {
-    "kind": "code",
-    "value": "for statement",
-    "code": "for statement"
+    "kind": "choice",
+    "value": 1,
+    "text": "for statement"
    },
    "01019": {
-    "kind": "code",
-    "value": "for statement",
-    "code": "for statement"
+    "kind": "choice",
+    "value": 1,
+    "text": "for statement"
    },
    "5110220101": {
-    "kind": "code",
-    "value": "for statement",
-    "code": "for statement"
+    "kind": "choice",
+    "value": 1,
+    "text": "for statement"
    },
    "51102201": {
-    "kind": "code",
-    "value": "for statement",
-    "code": "for statement"
+    "kind": "choice",
+    "value": 1,
+    "text": "for statement"
    },
    "step_0": {
-    "kind": "code",
-    "value": "for statement",
-    "code": "for statement"
+    "kind": "choice",
+    "value": 1,
+    "text": "for statement"
    },
    "51102201023": {
     "kind": "code",
@@ -11095,8 +11120,8 @@
    },
    "51102202": {
     "kind": "code",
-    "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-    "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+    "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+    "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
    },
    "step_4": {
     "kind": "code",
@@ -11180,8 +11205,8 @@
    },
    "51102203": {
     "kind": "code",
-    "value": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)",
-    "code": "num = 1\nfor i in range(2, 7):\nnum = num * i\nprint(num)"
+    "value": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)",
+    "code": "num = 1\nfor i in range(2, 7):\n    num = num * i\nprint(num)"
    },
    "step_8": {
     "kind": "code",
@@ -11226,7 +11251,7 @@
    "51102204": {
     "kind": "code",
     "value": "",
-    "code": ""
+    "run_only": true
    },
    "step_10": {
     "kind": "choice",
@@ -11459,14 +11484,9 @@
     "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
    },
    "51102207": {
-    "kind": "partial",
-    "answers": [
-     {
-      "name": "fitbBlock1",
-      "code": "for i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
-     }
-    ],
-    "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\nif body_temp_list[i] >= 37.0:\nprint(\"Caution!\")"
+    "kind": "code",
+    "value": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")",
+    "code": "body_temp_list = [36.1, 36.4, 36.6, 36.5, 36.7, 36.0, 36.2, 36.8, 37.1, 36.5, 36.9, 36.4, 36.7, 37.2]\nfor i in range(len(body_temp_list)):\n    if body_temp_list[i] >= 37.0:\n        print(\"Caution!\")"
    },
    "step_21": {
     "kind": "partial",
@@ -11505,8 +11525,8 @@
    },
    "51102208": {
     "kind": "code",
-    "value": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)",
-    "code": "num = 1\nfor i in range(4):\nnum = num * 3\nprint(num)"
+    "value": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)",
+    "code": "num = 1\nfor i in range(4):\n    num = num * 3\nprint(num)"
    },
    "step_23": {
     "kind": "code",
