@@ -1974,6 +1974,31 @@ class PostgresQueue:
                         """
                     )
                     rows = cursor.fetchall()
+                    logs = {}
+                    job_ids = [row["id"] for row in rows]
+                    if job_ids:
+                        cursor.execute(
+                            """
+                            SELECT job_id, created_at, level, message
+                            FROM (
+                                SELECT job_id, created_at, level, message, id,
+                                       row_number() OVER (
+                                           PARTITION BY job_id ORDER BY id DESC
+                                       ) AS line_number
+                                FROM quizora_job_logs
+                                WHERE job_id = ANY(%s)
+                            ) recent
+                            WHERE line_number <= 80
+                            ORDER BY job_id, id
+                            """,
+                            (job_ids,),
+                        )
+                        for line in cursor.fetchall():
+                            logs.setdefault(line["job_id"], []).append({
+                                "t": line["created_at"].strftime("%H:%M:%S"),
+                                "level": line["level"],
+                                "msg": line["message"],
+                            })
                     cursor.execute(
                         """
                         SELECT job_id, code_ciphertext, mode, detail,
@@ -2032,6 +2057,7 @@ class PostgresQueue:
                     "position": display_rank,
                     "queue_rank": display_rank,
                     "progress": row["progress"],
+                    "lines": logs.get(row["id"], []),
                     "elapsed_seconds": (
                         max(0, int(current_time - row["started_at"].timestamp()))
                         if row["started_at"] is not None

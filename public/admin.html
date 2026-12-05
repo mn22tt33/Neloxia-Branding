@@ -101,9 +101,38 @@
     .bulk-account-row { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(140px, 1fr) auto; gap: 8px; align-items: end; }
     .bulk-account-field { display: grid; gap: 6px; color: var(--muted); font-size: 11px; }
     .bulk-account-field input { min-height: 40px; width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 0 11px; color: var(--text); background: #0b1828; direction: ltr; }
+    .bulk-account-row.is-invalid input { border-color: rgba(255,125,134,.8); box-shadow: 0 0 0 2px rgba(255,125,134,.1); }
+    .bulk-account-row.is-accepted input { border-color: rgba(84,223,194,.35); }
+    .bulk-account-error { grid-column: 1 / -1; color: #ff9da5; font-size: 11px; line-height: 1.5; }
+    .bulk-account-row.is-accepted .bulk-account-error { color: var(--teal); }
     .bulk-account-remove { min-height: 40px; }
     .bulk-start-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
     .bulk-start-state { margin-inline-end: auto; color: var(--muted); font-size: 11px; }
+    .bulk-monitor { display: grid; gap: 10px; }
+    .bulk-monitor-card { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: rgba(7,17,31,.72); }
+    .bulk-monitor-tabs { display: flex; gap: 7px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: thin; }
+    .bulk-monitor-tab { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; min-height: 42px; max-width: 240px; padding: 0 11px; border: 1px solid var(--line); border-radius: 11px; color: var(--muted); background: rgba(13,26,43,.9); font: inherit; font-size: 11px; cursor: pointer; }
+    .bulk-monitor-tab[aria-selected="true"] { border-color: rgba(84,223,194,.5); color: var(--teal); background: rgba(84,223,194,.1); }
+    .bulk-monitor-tab-number { display: grid; flex: none; place-items: center; width: 23px; height: 23px; border-radius: 50%; color: #071b1a; background: var(--teal); font-weight: 900; }
+    .bulk-monitor-tab-code { flex: 1 1 auto; min-width: 0; max-width: 180px; direction: ltr; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bulk-monitor-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-bottom: 1px solid var(--line); }
+    .bulk-monitor-code { direction: ltr; color: #dce8f6; font: 800 13px Consolas, monospace; }
+    .bulk-monitor-state { color: var(--amber); font-size: 11px; }
+    .bulk-monitor-chapters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 11px 13px; }
+    .bulk-monitor-chapter { display: block; min-width: 0; padding: 8px 10px; border: 1px solid rgba(84,223,194,.23); border-radius: 9px; color: var(--teal); background: rgba(84,223,194,.07); font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+    .bulk-monitor-chapter.is-active { border-color: rgba(255,191,105,.25); color: var(--amber); background: rgba(255,191,105,.06); }
+    .bulk-terminal { max-height: 210px; overflow: auto; padding: 10px 13px; border-top: 1px solid var(--line); color: #c4d2e2; font: 11px/1.7 Consolas, "Segoe UI", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .bulk-terminal-line + .bulk-terminal-line { margin-top: 2px; }
+    .bulk-terminal-line.is-error { color: #ff9da5; }
+    .bulk-terminal-line.is-warning { color: var(--amber); }
+    .bulk-monitor-empty { padding: 12px; color: var(--muted); font-size: 11px; text-align: center; }
+    @media (max-width: 760px) {
+      .bulk-monitor-tab { max-width: 190px; }
+      .bulk-monitor-tab-code { max-width: 125px; }
+      .bulk-monitor-head { align-items: flex-start; flex-direction: column; }
+      .bulk-monitor-chapters { padding: 9px; }
+      .bulk-terminal { max-height: 240px; padding: 9px; font-size: 10px; }
+    }
     .subscription-code-field { display: grid; gap: 7px; color: var(--muted); font-size: 11px; }
     .admin-login { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
     .admin-login[hidden], #adminApp[hidden] { display: none !important; }
@@ -339,6 +368,7 @@
     .error { min-height: 0; margin-bottom: 14px; padding: 12px 16px; border: 1px solid rgba(255,125,134,.22); border-radius: 12px; color: #ffb9be; background: rgba(255,125,134,.07); }
     .error[hidden] { display: none; }
     .solved-history-actions { display: flex; align-items: center; gap: 8px; }
+    .solved-history-search { flex: 1 1 220px; min-width: 180px; max-width: 280px; }
     .solved-clear {
       min-height: 40px; padding: 0 13px; border: 1px solid rgba(255,125,134,.28);
       border-radius: 11px; color: #ffb9be; background: rgba(255,125,134,.08);
@@ -409,6 +439,7 @@
     .phone-badge-clickable:hover { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.6); color: #fff; transform: translateY(-1px); }
     .user-modal-dialog { border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 24px; background: linear-gradient(165deg, #0e1e38 0%, #081326 100%); color: #f2f6fc; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 40px rgba(37, 99, 235, 0.25); padding: 0; width: min(480px, calc(100% - 32px)); margin: auto; }
     .user-modal-dialog::backdrop { background: rgba(4, 9, 20, 0.85); backdrop-filter: blur(14px); }
+    .unlimited-password-input { width: 100%; margin-top: 10px; padding: 12px; border: 1px solid rgba(179,205,235,.25); border-radius: 10px; background: #07111f; color: #fff; font: inherit; }
     .user-modal-content { padding: 26px 22px; }
     .user-modal-head { display: flex; align-items: center; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid rgba(179, 205, 235, 0.12); position: relative; }
     .user-modal-avatar { width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(6, 182, 212, 0.3)); border: 1.5px solid rgba(56, 189, 248, 0.45); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
@@ -556,6 +587,10 @@
       .preference-state { display: block; min-width: 0; flex: 1 1 100%; }
       .site-preview { min-width: 0; white-space: normal; }
       .board-head { align-items: flex-start; flex-wrap: wrap; padding: 15px; }
+      .solved-history-actions { width: 100%; flex-wrap: wrap; }
+      .solved-history-search { flex-basis: 100%; max-width: none; }
+      .bulk-account-row { grid-template-columns: minmax(0, 1fr); }
+      .bulk-account-remove { justify-self: start; }
       .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
       .toolbar .search { grid-column: 1 / -1; min-width: 0; }
       .subscription-code-actions { grid-template-columns:1fr; }
@@ -632,7 +667,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">Q</div>
-        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.22</p></div>
+        <div><p class="brand-name">QUIZORA</p><p class="brand-subtitle">لوحة إدارة التشغيل • v2.4.23</p></div>
       </div>
       <div class="topbar-actions"></div>
     </header>
@@ -739,6 +774,7 @@
           <button class="refresh-button" id="addBulkAccount" type="button">إضافة كود</button>
           <button class="refresh-button" id="startBulkAccounts" type="button">ابدأ الحل الآن</button>
         </div>
+        <div class="bulk-monitor" id="bulkRunMonitor" aria-live="polite" hidden></div>
       </section>
 
     <section class="stats" aria-label="ملخص التشغيل">
@@ -805,6 +841,9 @@
             <header class="board-head">
               <div><h2 class="board-title">سجل الحلول الناجحة</h2><p class="board-caption">يُحدّث السجل تلقائيًا عند اكتمال أي عملية.</p></div>
               <div class="solved-history-actions">
+                <label class="search solved-history-search">
+                  <input id="solvedHistorySearch" type="search" placeholder="ابحث بكود العملية..." aria-label="البحث بكود العملية المكتملة" autocomplete="off">
+                </label>
                 <button class="refresh-button" id="solvedHistoryRefresh" type="button">تحديث الآن</button>
                 <button class="solved-clear" id="clearSolvedHistory" type="button">حذف السجل</button>
               </div>
@@ -1024,6 +1063,22 @@
       </footer>
     </div>
   </dialog>
+  <dialog class="user-modal-dialog" id="unlimitedPasswordDialog" aria-labelledby="unlimitedPasswordTitle">
+    <form method="dialog" class="user-modal-content">
+      <header class="user-modal-head">
+        <div style="flex:1;min-width:0;">
+          <h2 class="user-modal-title" id="unlimitedPasswordTitle">تأكيد تفعيل الحل بلا حدود</h2>
+          <p class="user-modal-subtitle">أدخل كلمة مرور التأكيد للمتابعة.</p>
+        </div>
+      </header>
+      <label for="unlimitedPasswordInput">كلمة مرور التأكيد</label>
+      <input id="unlimitedPasswordInput" class="unlimited-password-input" type="password" autocomplete="current-password" required>
+      <footer class="user-modal-actions">
+        <button type="submit" class="btn-user-modal-unlimited" value="confirm">تأكيد التفعيل</button>
+        <button type="submit" class="btn-user-modal-cancel" value="cancel" formnovalidate>إلغاء</button>
+      </footer>
+    </form>
+  </dialog>
   <div class="toast" id="toast" role="status"></div>
   <script src="/config.js?v=2.0.27"></script>
   <script>
@@ -1133,6 +1188,9 @@
     let refreshing = false;
     let refreshFailures = 0;
     let refreshTimer = null;
+    const bulkMonitorCodes = new Set();
+    const bulkMonitorHistory = new Map();
+    let bulkMonitorSelectedCode = "";
     let usersOffset = 0;
     let usersRequestId = 0;
     let usersLoaded = false;
@@ -1793,19 +1851,58 @@
       }
     }
 
+    async function confirmUnlimitedActivation(scope) {
+      if (!window.confirm(
+        "سيتم منح " + scope + " صلاحية الحل بلا حدود. هل تريد المتابعة؟"
+      )) return null;
+
+      const dialog = document.getElementById("unlimitedPasswordDialog");
+      const input = document.getElementById("unlimitedPasswordInput");
+      if (!dialog || !input || typeof dialog.showModal !== "function") {
+        throw new Error("تعذّر فتح نافذة تأكيد كلمة المرور.");
+      }
+      input.value = "";
+      dialog.returnValue = "";
+      return new Promise((resolve) => {
+        dialog.addEventListener("close", function onClose() {
+          dialog.removeEventListener("close", onClose);
+          const password = dialog.returnValue === "confirm" ? input.value : null;
+          input.value = "";
+          resolve(password);
+        }, { once: true });
+        dialog.showModal();
+        input.focus();
+      });
+    }
+
     async function manageUser(user, action, button) {
-      const actionLabel = action === "delete"
-        ? "حذف الحساب نهائيًا"
-        : action === "block" ? "حظر المستخدم" : "فك حظر المستخدم";
-      if (!window.confirm(actionLabel + " لـ " + user.full_name + (action === "delete" ? "؟ لا يمكن التراجع عن هذا الإجراء." : "؟"))) {
-        return;
+      let confirmationPassword = null;
+      if (action === "toggle_unlimited" && !user.unlimited_quota) {
+        confirmationPassword = await confirmUnlimitedActivation(
+          "هذا المستخدم (" + user.full_name + ")"
+        );
+        if (!confirmationPassword) return;
+      } else {
+        const actionLabel = action === "delete"
+          ? "حذف الحساب نهائيًا"
+          : action === "block" ? "حظر المستخدم"
+          : action === "unblock" ? "فك حظر المستخدم"
+          : "إلغاء الحل بلا حدود";
+        const warning = action === "delete" ? " لا يمكن التراجع عن هذا الإجراء." : "";
+        if (!window.confirm(actionLabel + " لـ " + user.full_name + "؟" + warning)) {
+          return;
+        }
       }
       button.disabled = true;
       try {
         const response = await adminFetch("/api/admin/users", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: user.id, action })
+          body: JSON.stringify({
+            id: user.id,
+            action,
+            ...(confirmationPassword ? { confirmation_password: confirmationPassword } : {})
+          })
         });
         const data = await response.json();
         if (!response.ok || !data.ok) throw new Error(data.message || "تعذّر تحديث المستخدم.");
@@ -1849,23 +1946,140 @@
       return Number.isNaN(date.getTime()) ? "وقت غير متاح" : date.toLocaleString("ar-EG");
     }
 
+    function renderBulkMonitor(data) {
+      const root = document.getElementById("bulkRunMonitor");
+      for (const job of data.jobs || []) {
+        if (bulkMonitorCodes.has(String(job.code))) {
+          bulkMonitorHistory.set(job.id, job);
+        }
+      }
+      const jobs = Array.from(bulkMonitorHistory.values()).filter((job) =>
+        bulkMonitorCodes.has(String(job.code))
+      );
+      const codeOrder = new Map(
+        Array.from(bulkMonitorCodes, (code, index) => [code, index])
+      );
+      jobs.sort((first, second) =>
+        codeOrder.get(String(first.code)) - codeOrder.get(String(second.code))
+      );
+      root.replaceChildren();
+      root.hidden = jobs.length === 0;
+      if (!jobs.length) return;
+      if (!jobs.some((job) => String(job.code) === bulkMonitorSelectedCode)) {
+        bulkMonitorSelectedCode = String(jobs[0].code);
+      }
+
+      const tabs = document.createElement("div");
+      tabs.className = "bulk-monitor-tabs";
+      tabs.setAttribute("role", "tablist");
+      tabs.setAttribute("aria-label", "اختيار طرفية الكود");
+      jobs.forEach((job, index) => {
+        const code = String(job.code);
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "bulk-monitor-tab";
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-selected", String(code === bulkMonitorSelectedCode));
+        tab.setAttribute("aria-label", "عرض طرفية الكود رقم " + (index + 1) + ": " + code);
+        addText(tab, "span", "bulk-monitor-tab-number", String(index + 1));
+        addText(tab, "span", "bulk-monitor-tab-code", code);
+        tab.addEventListener("click", () => {
+          bulkMonitorSelectedCode = code;
+          if (lastPayload) renderBulkMonitor(lastPayload);
+        });
+        tabs.appendChild(tab);
+      });
+      root.appendChild(tabs);
+
+      const job = jobs.find((item) => String(item.code) === bulkMonitorSelectedCode) || jobs[0];
+      const progress = job.progress || {};
+      const chapters = Array.isArray(progress.chapters) ? progress.chapters : [];
+      const course = String(progress.course || "");
+      const courseChapters = chapters.filter((chapter) => chapter.course === course);
+      const liveJob = (data.jobs || []).find((item) => item.id === job.id);
+      const card = document.createElement("section");
+      card.className = "bulk-monitor-card";
+      const head = document.createElement("header");
+      head.className = "bulk-monitor-head";
+      addText(head, "strong", "bulk-monitor-code", job.code);
+      const isRunning = Boolean(liveJob && liveJob.running);
+      addText(
+        head,
+        "span",
+        "bulk-monitor-state",
+        liveJob
+          ? (isRunning ? (job.phase || "قيد الحل الآن") : "في انتظار التنفيذ")
+          : "لم تعد ظاهرة في قائمة العمليات"
+      );
+      card.appendChild(head);
+
+      const chapterList = document.createElement("div");
+      chapterList.className = "bulk-monitor-chapters";
+      chapters.forEach((chapter) => {
+        const label = [chapter.course, "الفصل " + chapter.number, chapter.title]
+          .filter(Boolean).join(" — ");
+        addText(chapterList, "div", "bulk-monitor-chapter", "✓ " + label + " — مكتمل");
+      });
+      const remaining = Math.max(0, Number(progress.total) - courseChapters.length);
+      if (liveJob && isRunning && remaining > 0) {
+        addText(
+          chapterList,
+          "div",
+          "bulk-monitor-chapter is-active",
+          "⋯ الفصل " + (courseChapters.length + 1) + " — قيد التنفيذ"
+        );
+      }
+      if (!chapterList.children.length) {
+        addText(chapterList, "div", "bulk-monitor-empty", "جارٍ تجهيز العملية وقراءة الفصول...");
+      }
+      card.appendChild(chapterList);
+
+      const terminal = document.createElement("div");
+      terminal.className = "bulk-terminal";
+      terminal.setAttribute("role", "log");
+      terminal.setAttribute("aria-label", "سجل تنفيذ الكود " + job.code);
+      const lines = Array.isArray(job.lines) ? job.lines.slice(-50) : [];
+      if (!lines.length) {
+        addText(terminal, "div", "bulk-terminal-line", progress.title || "بانتظار أول تحديث من المحرك...");
+      } else {
+        lines.forEach((line) => {
+          const level = String(line.level || "").toLowerCase();
+          const lineClass = level === "error"
+            ? "bulk-terminal-line is-error"
+            : (level === "warning" || level === "warn" ? "bulk-terminal-line is-warning" : "bulk-terminal-line");
+          addText(terminal, "div", lineClass, (line.t ? "[" + line.t + "] " : "") + (line.msg || ""));
+        });
+      }
+      card.appendChild(terminal);
+      root.appendChild(card);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
     function renderSolvedHistory(data) {
       const events = Array.isArray(data.solved_events) ? data.solved_events : [];
+      const query = document.getElementById("solvedHistorySearch").value.trim().toLocaleLowerCase();
+      const filteredEvents = events.filter((event) =>
+        String(event.code || "").toLocaleLowerCase().includes(query)
+      );
       document.getElementById("clearSolvedHistory").disabled = events.length === 0;
       document.getElementById("solvedHistoryError").hidden = true;
       document.getElementById("solvedHistorySummary").textContent =
-        events.length + " عملية ناجحة محفوظة.";
+        query
+          ? "عرض " + filteredEvents.length + " من " + events.length + " عملية."
+          : events.length + " عملية ناجحة محفوظة.";
       const eventsRoot = document.getElementById("solvedEvents");
       eventsRoot.replaceChildren();
-      if (!events.length) {
+      if (!filteredEvents.length) {
         addText(
           eventsRoot,
           "div",
           "solved-empty",
-          "لا توجد عمليات حل ناجحة مسجلة بعد."
+          events.length
+            ? "لا توجد عملية مكتملة تطابق هذا الكود."
+            : "لا توجد عمليات حل ناجحة مسجلة بعد."
         );
       } else {
-        [...events].reverse().forEach((event) => {
+        [...filteredEvents].reverse().forEach((event) => {
           const entry = document.createElement("article");
           entry.className = "solved-event";
           const head = document.createElement("div");
@@ -1895,6 +2109,7 @@
       document.getElementById("solvedCount").textContent = data.solved_count;
       document.getElementById("updated").textContent = "آخر تحديث " + new Date().toLocaleTimeString("ar-EG");
       errorBox.hidden = true;
+      renderBulkMonitor(data);
       if (!document.getElementById("solvedHistoryView").hidden) {
         renderSolvedHistory(data);
       }
@@ -2093,25 +2308,55 @@
         row.remove();
         if (!list.children.length) addBulkAccountRow();
       });
-      row.append(codeField, passwordField, removeButton);
+      const rowState = document.createElement("div");
+      rowState.className = "bulk-account-error";
+      rowState.hidden = true;
+      row.append(codeField, passwordField, removeButton, rowState);
       list.appendChild(row);
+      for (const input of [codeInput, passwordInput]) {
+        input.addEventListener("input", () => {
+          row.classList.remove("is-invalid", "is-accepted");
+          rowState.hidden = true;
+          rowState.textContent = "";
+        });
+      }
       codeInput.focus();
+    }
+
+    function showBulkAccountErrors(rows, errors) {
+      rows.forEach((row) => {
+        row.classList.remove("is-invalid", "is-accepted");
+        row.querySelectorAll("input").forEach((input) => input.removeAttribute("aria-invalid"));
+        const status = row.querySelector(".bulk-account-error");
+        status.hidden = true;
+        status.textContent = "";
+      });
+      (Array.isArray(errors) ? errors : []).forEach((error) => {
+        const row = rows[Number(error.row_index)];
+        if (!row) return;
+        row.classList.add("is-invalid");
+        row.querySelectorAll("input").forEach((input) => input.setAttribute("aria-invalid", "true"));
+        const status = row.querySelector(".bulk-account-error");
+        status.textContent = error.message || "تعذّر قبول هذا الكود.";
+        status.hidden = false;
+      });
     }
 
     async function startBulkAccounts() {
       const button = document.getElementById("startBulkAccounts");
       const state = document.getElementById("bulkStartState");
-      const accounts = Array.from(document.querySelectorAll(".bulk-account-row")).map(row => ({
+      const rows = Array.from(document.querySelectorAll(".bulk-account-row"));
+      const accounts = rows.map(row => ({
         code: row.querySelector(".bulk-account-code").value.trim(),
         password: row.querySelector(".bulk-account-password").value
-      })).filter(account => account.code && account.password);
-      if (!accounts.length) {
+      }));
+      if (!accounts.some(account => account.code && account.password)) {
         showToast("أدخل كودًا وكلمة مرور لحساب واحد على الأقل.");
         return;
       }
       button.disabled = true;
       button.textContent = "جار البدء...";
-      state.textContent = "بدء الحسابات المحددة بدون انتظار الدور...";
+      state.textContent = "جار التحقق من الأكواد وبدء الصحيحة...";
       try {
         const selected = document.getElementById("bulkStartMode").value;
         const lang = document.getElementById("bulkStartLang").value;
@@ -2130,9 +2375,39 @@
           body: JSON.stringify({ accounts, mode, lang, courses, subject: "7", max_chapters, scope })
         });
         const data = await response.json();
-        if (!response.ok || !data.ok) throw new Error(data.message || "تعذر بدء الأكواد المتعددة.");
-        state.textContent = data.message;
-        showToast(data.message);
+        const accountErrors = Array.isArray(data.account_errors) ? data.account_errors : [];
+        showBulkAccountErrors(rows, accountErrors);
+        if (!response.ok || !data.ok) {
+          if (accountErrors.length) {
+            bulkMonitorCodes.clear();
+            state.textContent = data.message || "صحح الأكواد المحددة بالأحمر.";
+            showToast(state.textContent);
+            return;
+          }
+          throw new Error(data.message || "تعذر بدء الأكواد المتعددة.");
+        }
+        const rejectedRows = new Set(accountErrors.map(error => Number(error.row_index)));
+        bulkMonitorCodes.clear();
+        bulkMonitorHistory.clear();
+        bulkMonitorSelectedCode = "";
+        accounts.forEach((account, index) => {
+          if (!rejectedRows.has(index) && account.code && account.password) {
+            bulkMonitorCodes.add(account.code);
+            if (!bulkMonitorSelectedCode) bulkMonitorSelectedCode = account.code;
+            rows[index].classList.add("is-accepted");
+            rows[index].querySelectorAll("input").forEach(input => input.removeAttribute("aria-invalid"));
+            const rowState = rows[index].querySelector(".bulk-account-error");
+            rowState.textContent = "تم قبول الكود وبدء العملية.";
+            rowState.hidden = false;
+          }
+        });
+        const acceptedCount = accounts.filter((account, index) =>
+          account.code && account.password && !rejectedRows.has(index)
+        ).length;
+        state.textContent = accountErrors.length
+          ? "بدأت " + acceptedCount + " عملية، وتعذّر قبول " + accountErrors.length + " كود."
+          : data.message;
+        showToast(state.textContent);
         await refresh();
       } catch (error) {
         state.textContent = "تعذر بدء التشغيل الجماعي.";
@@ -2287,18 +2562,23 @@
 
     async function saveUnlimitedSetting() {
       const nextValue = unlimitedToggle.checked;
-      if (nextValue && !window.confirm(
-        "سيتم إلغاء قيد الحل مرة واحدة كل 24 ساعة لجميع المستخدمين وإظهارها كهدية من الإدارة. هل تريد المتابعة؟"
-      )) {
-        unlimitedToggle.checked = false;
-        return;
+      let confirmationPassword = null;
+      if (nextValue) {
+        confirmationPassword = await confirmUnlimitedActivation("جميع المستخدمين");
+        if (!confirmationPassword) {
+          unlimitedToggle.checked = false;
+          return;
+        }
       }
       unlimitedToggle.disabled = true;
       try {
         const response = await adminFetch("/api/admin/unlimited-mode", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ enabled: nextValue })
+          body: JSON.stringify({
+            enabled: nextValue,
+            ...(confirmationPassword ? { confirmation_password: confirmationPassword } : {})
+          })
         });
         const data = await response.json();
         if (!response.ok || !data.ok) {
@@ -2466,6 +2746,9 @@
     document.getElementById("refreshButton").addEventListener("click", refresh);
     document.getElementById("solvedCard").addEventListener("click", () => selectView("solvedHistoryView"));
     document.getElementById("solvedHistoryRefresh").addEventListener("click", refresh);
+    document.getElementById("solvedHistorySearch").addEventListener("input", () => {
+      if (lastPayload) renderSolvedHistory(lastPayload);
+    });
     document.getElementById("clearSolvedHistory").addEventListener("click", async () => {
       if (!window.confirm("هل تريد حذف سجل العمليات الناجحة بالكامل؟ لا يمكن التراجع.")) return;
       const button = document.getElementById("clearSolvedHistory");

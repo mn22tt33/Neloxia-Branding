@@ -252,7 +252,7 @@
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.addEventListener("message", function(event){
       if (event.data && event.data.type === "SW_UPDATED") {
-        var swVer = event.data.version || "2.4.22";
+        var swVer = event.data.version || "2.4.23";
         if (!sessionStorage.getItem("sw_reloaded_flag_" + swVer)) {
           sessionStorage.setItem("sw_reloaded_flag_" + swVer, "1");
           window.location.reload(true);
@@ -260,7 +260,7 @@
       }
     });
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("/sw.js?v=2.4.22", {
+      navigator.serviceWorker.register("/sw.js?v=2.4.23", {
         updateViaCache: "none"
       }).then(function(registration){
         return registration.update();
@@ -1276,6 +1276,115 @@
     align-items: center;
     justify-content: center;
   }
+  .telegram-welcome-dialog {
+    width: min(440px, calc(100% - 28px));
+    max-width: 440px;
+    padding: 0;
+    overflow: visible;
+    border: 1px solid rgba(125, 211, 252, 0.3);
+    border-radius: 26px;
+    background: linear-gradient(155deg, #102247 0%, #09152d 100%);
+    color: #F8FAFC;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5), 0 0 42px rgba(37, 99, 235, 0.2);
+    direction: rtl;
+    text-align: right;
+  }
+  .telegram-welcome-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(7px);
+  }
+  .telegram-welcome-content { position: relative; padding: 30px; }
+  .telegram-welcome-close {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    background: rgba(255,255,255,.08);
+    color: #E2E8F0;
+    font: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .telegram-welcome-mark {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(56,189,248,.36);
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(37,99,235,.35), rgba(14,165,233,.3));
+    color: #7DD3FC;
+    box-shadow: 0 10px 24px rgba(37,99,235,.2);
+  }
+  .telegram-welcome-mark svg { width: 30px; height: 30px; fill: currentColor; }
+  .telegram-welcome-kicker {
+    margin: 0 0 7px;
+    color: #7DD3FC;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .telegram-welcome-title {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(21px, 5vw, 26px);
+    font-weight: 900;
+    line-height: 1.45;
+  }
+  .telegram-welcome-copy {
+    margin: 10px 0 22px;
+    color: #CBD5E1;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .telegram-welcome-actions { display: grid; gap: 10px; }
+  .telegram-welcome-join,
+  .telegram-welcome-done {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 16px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 850;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .telegram-welcome-join {
+    border-color: rgba(255,255,255,.2);
+    background: linear-gradient(135deg, #0284C7, #2563EB 55%, #1D4ED8);
+    box-shadow: 0 10px 24px rgba(37,99,235,.28);
+  }
+  .telegram-welcome-join svg { width: 20px; height: 20px; fill: currentColor; }
+  .telegram-welcome-done {
+    border-color: rgba(52,211,153,.28);
+    background: rgba(16,185,129,.15);
+    color: #A7F3D0;
+  }
+  .telegram-welcome-join:hover,
+  .telegram-welcome-done:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .telegram-welcome-note {
+    display: block;
+    margin-top: 15px;
+    color: #94A3B8;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .telegram-welcome-content { padding: 26px 22px 22px; }
+  }
   .profile-input-group {
     display: grid;
     gap: 6px;
@@ -2051,7 +2160,7 @@
     <img class="brand-logo" src="/assets/quizora-logo.png" alt="شعار QUIZORA الجديد">
     <div class="brand-copy">
       <h1>QUIZORA</h1>
-      <span class="brand-version" aria-label="الإصدار 2.4.22">v2.4.22</span>
+      <span class="brand-version" aria-label="الإصدار 2.4.23">v2.4.23</span>
     </div>
   </div>
   <div id="headerQuotaBadge" class="header-quota-badge">
@@ -2354,6 +2463,26 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<dialog class="telegram-welcome-dialog" id="telegramWelcomeDialog" aria-labelledby="telegramWelcomeTitle">
+  <div class="telegram-welcome-content">
+    <button class="telegram-welcome-close" id="telegramWelcomeClose" type="button" aria-label="إغلاق">×</button>
+    <div class="telegram-welcome-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+    </div>
+    <p class="telegram-welcome-kicker">أخبار QUIZORA وتحديثاتها</p>
+    <h2 class="telegram-welcome-title" id="telegramWelcomeTitle">خليك عارف كل جديد أول بأول</h2>
+    <p class="telegram-welcome-copy">انضم لينا على تيليجرام عشان يوصلك كل جديد، ولو اتغيّر رابط الموقع هتلاقي الرابط الجديد في الجروب.</p>
+    <div class="telegram-welcome-actions">
+      <a class="telegram-welcome-join" href="https://t.me/QUIZORA_Q" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.77-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+        انضم لجروب تيليجرام
+      </a>
+      <button class="telegram-welcome-done" id="telegramWelcomeDone" type="button">انضميت ✅</button>
+    </div>
+    <small class="telegram-welcome-note">هتوصلك التحديثات والروابط الجديدة أول ما تنزل.</small>
+  </div>
+</dialog>
+
 <div class="server-offline-overlay" id="serverOfflineNotice" role="alertdialog" aria-modal="true" aria-labelledby="serverOfflineTitle" hidden>
   <main class="server-offline-card" role="main">
     <div class="server-offline-logo-box">
@@ -2378,7 +2507,7 @@
       <span>التحديثات والروابط الجديدة تُنشر في الجروب مباشرة أولاً بأول</span>
     </div>
     
-    <div class="server-offline-version">QUIZORA • v2.4.22</div>
+    <div class="server-offline-version">QUIZORA • v2.4.23</div>
   </main>
 </div>
 
@@ -2433,6 +2562,48 @@
   function hideStartupLoader(){
     var loader = document.getElementById("startupLoader");
     if (loader) loader.hidden = true;
+  }
+
+  var telegramWelcomeDialog = document.getElementById("telegramWelcomeDialog");
+  var telegramWelcomeJoinedKey = "quizora_telegram_welcome_joined_v1";
+
+  function showTelegramWelcome(){
+    if (!telegramWelcomeDialog || telegramWelcomeDialog.open) return;
+    try {
+      if (localStorage.getItem(telegramWelcomeJoinedKey) === "1") return;
+    } catch (_) {}
+    if (typeof telegramWelcomeDialog.showModal === "function") {
+      telegramWelcomeDialog.showModal();
+    }
+  }
+
+  function closeTelegramWelcomeAsJoined(){
+    try {
+      localStorage.setItem(telegramWelcomeJoinedKey, "1");
+    } catch (_) {}
+    if (telegramWelcomeDialog && telegramWelcomeDialog.open) {
+      telegramWelcomeDialog.close();
+    }
+  }
+
+  var telegramWelcomeClose = document.getElementById("telegramWelcomeClose");
+  var telegramWelcomeDone = document.getElementById("telegramWelcomeDone");
+  if (telegramWelcomeClose) {
+    telegramWelcomeClose.addEventListener("click", function(){
+      if (telegramWelcomeDialog && telegramWelcomeDialog.open) {
+        telegramWelcomeDialog.close();
+      }
+    });
+  }
+  if (telegramWelcomeDone) {
+    telegramWelcomeDone.addEventListener("click", closeTelegramWelcomeAsJoined);
+  }
+  if (telegramWelcomeDialog) {
+    telegramWelcomeDialog.addEventListener("click", function(event){
+      if (event.target === telegramWelcomeDialog) {
+        telegramWelcomeDialog.close();
+      }
+    });
   }
 
   var isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(location.hostname.toLowerCase());
@@ -3593,7 +3764,7 @@
     });
   }
 
-  var APP_VERSION = "2.4.22";
+  var APP_VERSION = "2.4.23";
   var watchdogFailCount = 0;
   function liveHealthWatchdog(){
     if (isLocalHost) return;
@@ -4941,6 +5112,7 @@
             return res.json().then(function(data) {
               if (data && data.ok && data.user) {
                 saveStoredUser(data.user);
+                showTelegramWelcome();
                 updateUserUI();
                 loadSubscriptionStatus(true);
                 return poll();
@@ -4955,6 +5127,7 @@
           window.location.replace("/login.html");
         });
     }
+    showTelegramWelcome();
     updateUserUI();
     loadSubscriptionStatus(true);
     return poll();

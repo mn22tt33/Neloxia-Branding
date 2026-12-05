@@ -10,7 +10,7 @@ import urllib.request
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, call, patch
 
 os.environ["QUIZORA_TEST_MODE"] = "1"
 
@@ -29,6 +29,210 @@ class _QueueStoreStub:
 
 
 class QueueStorageTests(unittest.TestCase):
+    def test_subscription_flags_do_not_grant_legacy_unlimited_gifts(self):
+        self.assertFalse(server._has_user_unlimited_gift({
+            "unlimited_quota": True,
+            "subscription_plan": "standard_1",
+            "subscription_started_at": 123,
+            "subscription_active": False,
+            "subscription_remaining": 0,
+        }))
+        self.assertTrue(server._has_user_unlimited_gift({
+            "unlimited_gift": True,
+            "unlimited_quota": True,
+            "subscription_plan": "standard_1",
+        }))
+        self.assertFalse(server._has_user_unlimited_gift({
+            "unlimited_gift": False,
+            "unlimited_quota": True,
+        }))
+
+    def test_unlimited_mode_requires_server_confirmation_password(self):
+        with patch.dict(os.environ, {"QUIZORA_UNLIMITED_CONFIRM_PASSWORD": ""}):
+            valid, message = server._check_unlimited_confirmation("wrong")
+            self.assertFalse(valid)
+            self.assertIn("لم يتم إعداد", message)
+
+        with patch.dict(os.environ, {"QUIZORA_UNLIMITED_CONFIRM_PASSWORD": "expected"}):
+            self.assertEqual(
+                server._check_unlimited_confirmation("expected"),
+                (True, ""),
+            )
+            valid, message = server._check_unlimited_confirmation("wrong")
+            self.assertFalse(valid)
+            self.assertIn("غير صحيحة", message)
+
+    def test_global_unlimited_enable_requires_correct_password(self):
+        with (
+            patch.dict(os.environ, {"QUIZORA_UNLIMITED_CONFIRM_PASSWORD": "test-secret"}),
+            patch.object(server, "_set_unlimited_mode") as set_unlimited,
+            self._running_api() as base,
+        ):
+            for password in ("wrong", None):
+                request = urllib.request.Request(
+                    base + "/api/admin/unlimited-mode",
+                    data=json.dumps({
+                        "enabled": True,
+                        "confirmation_password": password,
+                    }).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with self.assertRaises(urllib.error.HTTPError) as rejected:
+                    urllib.request.urlopen(request)
+                self.assertEqual(rejected.exception.code, 403)
+                rejected.exception.close()
+
+            request = urllib.request.Request(
+                base + "/api/admin/unlimited-mode",
+                data=json.dumps({
+                    "enabled": True,
+                    "confirmation_password": "test-secret",
+                }).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(request) as response:
+                self.assertEqual(response.status, 200)
+
+            request = urllib.request.Request(
+                base + "/api/admin/unlimited-mode",
+                data=b'{"enabled":false}',
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(request) as response:
+                self.assertEqual(response.status, 200)
+            self.assertEqual(
+                set_unlimited.call_args_list,
+                [call(True), call(False)],
+            )
+
+    def test_user_unlimited_gift_requires_correct_password(self):
+        users = {
+            "01000000000": {
+                "id": "user-1",
+                "name": "Test User",
+                "phone": "01000000000",
+                "unlimited_quota": False,
+            }
+        }
+        with (
+            patch.dict(os.environ, {"QUIZORA_UNLIMITED_CONFIRM_PASSWORD": "test-secret"}),
+            patch.object(server, "_load_auth_users", return_value=users),
+            patch.object(server, "_save_auth_users") as save_users,
+            self._running_api() as base,
+        ):
+            for password in ("wrong", None):
+                request = urllib.request.Request(
+                    base + "/api/admin/users",
+                    data=json.dumps({
+                        "id": "user-1",
+                        "action": "toggle_unlimited",
+                        "confirmation_password": password,
+                    }).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with self.assertRaises(urllib.error.HTTPError) as rejected:
+                    urllib.request.urlopen(request)
+                self.assertEqual(rejected.exception.code, 403)
+                rejected.exception.close()
+            save_users.assert_not_called()
+
+            request = urllib.request.Request(
+                base + "/api/admin/users",
+                data=json.dumps({
+                    "id": "user-1",
+                    "action": "toggle_unlimited",
+                    "confirmation_password": "test-secret",
+                }).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(request) as response:
+                result = json.loads(response.read().decode("utf-8"))
+                self.assertTrue(result["unlimited_quota"])
+            self.assertTrue(users["01000000000"]["unlimited_gift"])
+            save_users.assert_called_once_with(users)
+
+    def test_bulk_account_validation_keeps_valid_codes_after_invalid_ones(self):
+        verifier = lambda code, _password: (
+            (False, "بيانات دخول خاطئة.") if code == "wrong" else (True, "")
+        )
+
+        with patch.object(server, "_verify_qureo_credentials", side_effect=verifier):
+            accounts, errors = server._validate_bulk_accounts(
+                [
+                    {"code": "wrong", "password": "bad-secret"},
+                    {"code": "valid-1", "password": "secret-1"},
+                    {"code": "valid-2", "password": "secret-2"},
+                ],
+                verify_qureo=True,
+            )
+
+        self.assertEqual(
+            accounts,
+            [("valid-1", "secret-1"), ("valid-2", "secret-2")],
+        )
+        self.assertEqual(errors, [{
+            "row_index": 0,
+            "code": "wrong",
+            "message": "بيانات دخول خاطئة.",
+        }])
+        self.assertNotIn("bad-secret", str(errors))
+
+    def test_bulk_account_validation_marks_missing_and_duplicate_rows(self):
+        with patch.object(
+            server,
+            "_verify_qureo_credentials",
+            return_value=(True, ""),
+        ) as verifier:
+            accounts, errors = server._validate_bulk_accounts(
+                [
+                    {"code": "student-1", "password": "secret"},
+                    {"code": "student-1", "password": "secret"},
+                    {"code": "", "password": ""},
+                ],
+                verify_qureo=True,
+            )
+
+        self.assertEqual(accounts, [("student-1", "secret")])
+        self.assertEqual([error["row_index"] for error in errors], [1, 2])
+        verifier.assert_called_once_with("student-1", "secret")
+
+    def test_bulk_start_starts_valid_codes_and_returns_invalid_row_details(self):
+        verifier = lambda code, _password: (
+            (False, "بيانات دخول خاطئة.") if code == "wrong" else (True, "")
+        )
+        with (
+            patch.object(server, "_queue_store", None),
+            patch.object(server, "_verify_qureo_credentials", side_effect=verifier),
+            patch.object(server, "_start", return_value=(True, "تم بدء عملية.")) as start,
+            self._running_api() as base,
+        ):
+            request = urllib.request.Request(
+                base + "/api/admin/bulk-start",
+                data=json.dumps({
+                    "accounts": [
+                        {"code": "wrong", "password": "bad-secret"},
+                        {"code": "valid", "password": "secret"},
+                    ],
+                    "mode": "qureo",
+                    "courses": ["Python"],
+                }).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(request) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+
+        self.assertEqual(response.status, 200)
+        self.assertTrue(payload["ok"])
+        self.assertEqual(payload["added"], 1)
+        self.assertEqual(payload["account_errors"][0]["row_index"], 0)
+        self.assertEqual(start.call_args.args[1], [("valid", "secret")])
+
     def test_phone_session_is_accepted_as_api_user(self):
         handler_type = server.make_handler()
         handler = object.__new__(handler_type)
@@ -87,6 +291,40 @@ class QueueStorageTests(unittest.TestCase):
         self.assertFalse(account["success"])
         record_event.assert_not_called()
         record_usage.assert_not_called()
+
+    def test_qureo_progress_retains_completed_chapter_markers(self):
+        account = server._new_acct("123456789", "qureo", "Python")
+        previous_account = getattr(server._tls, "acct", None)
+        server._tls.acct = account
+        try:
+            with (
+                patch.object(server, "_persist_progress"),
+                patch.object(server, "_finalize"),
+            ):
+                server._qureo_progress("Python", 1, 25, "المقدمة")
+                server._qureo_progress("Python", 1, 25, "الفصل التالي")
+                server._qureo_progress("Python", 2, 25, "الحسابات والنصوص")
+                server._set_progress(account, 1, 1, "اكتمل الحل بالكامل 100%")
+        finally:
+            server._tls.acct = previous_account
+
+        self.assertEqual(
+            account["progress"]["chapters"],
+            [
+                {
+                    "course": "Python",
+                    "number": 1,
+                    "title": "المقدمة",
+                    "completed": True,
+                },
+                {
+                    "course": "Python",
+                    "number": 2,
+                    "title": "الحسابات والنصوص",
+                    "completed": True,
+                },
+            ],
+        )
 
     def test_confirmed_final_progress_finalizes_and_removes_running_state_once(self):
         account = server._new_acct("123456789", "qureo", "JavaScript")
@@ -226,6 +464,39 @@ class QueueStorageTests(unittest.TestCase):
         self.assertEqual(user["last_successful_solve_at"], 200000)
         self.assertEqual(user["solves_count"], 1)
 
+    def test_completed_subscription_does_not_leave_unlimited_access(self):
+        account = server._new_acct("123456789", "qureo", "JavaScript")
+        account["_owner_phone"] = "01000000000"
+        account["_owner_key"] = "01000000000"
+        with tempfile.TemporaryDirectory() as temp_dir:
+            users_path = os.path.join(temp_dir, "users.json")
+            with open(users_path, "w", encoding="utf-8") as users_file:
+                json.dump({
+                    "01000000000": {
+                        "id": "usr-test",
+                        "name": "Test",
+                        "phone": "01000000000",
+                        "unlimited_quota": True,
+                        "subscription_plan": "standard_1",
+                        "subscription_started_at": 100000,
+                        "subscription_active": True,
+                        "subscription_status": "active",
+                        "subscription_solves": 1,
+                        "subscription_remaining": 1,
+                        "subscription_used": 0,
+                    }
+                }, users_file)
+            with (
+                patch.object(server, "AUTH_USERS_PATH", users_path),
+                patch.object(server.time, "time", return_value=200000),
+            ):
+                server._record_user_successful_solve(account, 200000)
+                user = server._load_auth_users()["01000000000"]
+
+        self.assertEqual(user["subscription_remaining"], 0)
+        self.assertEqual(user["subscription_status"], "expired")
+        self.assertFalse(server._has_user_unlimited_gift(user))
+
     @contextmanager
     def _running_api(self):
         original_queue_store = server._queue_store
@@ -288,13 +559,18 @@ class QueueStorageTests(unittest.TestCase):
                 self.assertIn('id="solvedEvents"', page)
                 self.assertIn('id="siteEnabled"', page)
                 self.assertIn('id="publicUnlimited"', page)
+                self.assertIn('id="unlimitedPasswordDialog"', page)
+                self.assertIn("function confirmUnlimitedActivation", page)
                 self.assertIn('id="controlsView"', page)
                 self.assertIn('id="openSiteControlButton"', page)
                 self.assertIn('id="openQueueControlButton"', page)
                 self.assertIn("response.status >= 500 || response.status === 404", page)
                 self.assertIn('href="/"', page)
                 self.assertIn('id="previewSiteButton"', page)
-                self.assertIn("[...events].reverse().forEach", page)
+                self.assertIn("[...filteredEvents].reverse().forEach", page)
+                self.assertIn('id="bulkRunMonitor"', page)
+                self.assertIn("function showBulkAccountErrors", page)
+                self.assertIn("bulk-monitor-chapter", page)
                 self.assertIn('"cancel-job"', page)
                 self.assertIn("/api/admin/stop-job", page)
                 self.assertIn("الخادم الحالي لا يدعم إلغاء عملية منفردة", page)

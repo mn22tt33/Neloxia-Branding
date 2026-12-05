@@ -61,7 +61,7 @@ _ORIG_STDOUT = sys.stdout
 
 PORT_BASE = int(os.environ.get("PORT", "8700"))
 _server_port = PORT_BASE
-VERSION = "2.4.22"
+VERSION = "2.4.23"
 MAX_ACCOUNTS = 5000
 MAX_LOG_LINES = 800
 STATUS_LOG_LINES = 120
@@ -214,6 +214,35 @@ def _get_unlimited_mode():
     if _unlimited_mode_cache is not None:
         return _unlimited_mode_cache
     return False
+
+def _has_user_unlimited_gift(user):
+    if not isinstance(user, dict):
+        return False
+    if type(user.get("unlimited_gift")) is bool:
+        return user["unlimited_gift"]
+    if not user.get("unlimited_quota"):
+        return False
+    legacy_subscription_fields = (
+        "subscription_active",
+        "subscription_status",
+        "subscription_plan",
+        "subscription_started_at",
+        "subscription_solves",
+        "subscription_remaining",
+        "subscription_used",
+    )
+    return not any(user.get(field) for field in legacy_subscription_fields)
+
+def _check_unlimited_confirmation(password):
+    configured_password = os.environ.get("QUIZORA_UNLIMITED_CONFIRM_PASSWORD", "")
+    if not configured_password:
+        return False, "لم يتم إعداد كلمة مرور تفعيل بلا حدود على الخادم."
+    if not isinstance(password, str) or not hmac.compare_digest(
+        password.encode("utf-8"),
+        configured_password.encode("utf-8"),
+    ):
+        return False, "كلمة مرور تفعيل بلا حدود غير صحيحة."
+    return True, ""
 
 def _set_unlimited_mode(enabled):
     """حفظ وضع الحل بلا حدود محلياً وقاعدة البيانات فوراً."""
@@ -944,8 +973,10 @@ def _log(acct, msg, level="info"):
         _queue_store.append_log(job_id, line["msg"], level, MAX_LOG_LINES)
 
 
-def _set_progress(acct, done, total, title):
+def _set_progress(acct, done, total, title, chapters=None, course=None):
     with _lock:
+        previous_chapters = (acct.get("progress") or {}).get("chapters")
+        previous_course = (acct.get("progress") or {}).get("course")
         done = int(done or 0)
         total = int(total or 0)
         pct = round(done / total * 100) if total else 0
@@ -956,6 +987,12 @@ def _set_progress(acct, done, total, title):
             "pct": pct,
             "title": str(title or "")[:80],
         }
+        retained_chapters = chapters if chapters is not None else previous_chapters
+        if isinstance(retained_chapters, list):
+            acct["progress"]["chapters"] = retained_chapters
+        retained_course = course if course is not None else previous_course
+        if retained_course:
+            acct["progress"]["course"] = str(retained_course)[:80]
         completion_confirmed = (
             pct >= 100
             and "اكتمل الحل بالكامل" in str(title or "")
@@ -1137,7 +1174,36 @@ def _qureo_progress(course, done, total, label):
     if acct is None:
         return
     title = " ".join(x for x in (course, label) if x).strip()
-    _set_progress(acct, done, total, title)
+    previous = acct.get("progress") or {}
+    chapters = list(previous.get("chapters") or [])
+    course_name = str(course or "")
+    previous_course = acct.get("_progress_course")
+    previous_done = (
+        int(previous.get("done") or 0)
+        if previous_course == course_name
+        else 0
+    )
+    done = int(done or 0)
+    if done < previous_done:
+        previous_done = 0
+    if course_name:
+        acct["_progress_course"] = course_name
+    if total and label and done > previous_done:
+        for chapter_number in range(previous_done + 1, done + 1):
+            chapter = {
+                "course": course_name,
+                "number": chapter_number,
+                "title": str(label)[:120],
+                "completed": True,
+            }
+            if not any(
+                item.get("course") == course_name
+                and item.get("number") == chapter_number
+                for item in chapters
+                if isinstance(item, dict)
+            ):
+                chapters.append(chapter)
+    _set_progress(acct, done, total, title, chapters, course_name)
 
 
 def _make_fast_login(mod, native):
@@ -1307,7 +1373,29 @@ def _run_qureo(acct, code, password, courses, turbo=False, lang=None, headless=N
         completed = solver.run(code, password, courses, close_pause=0)
         if not completed:
             return False, "لم يؤكد محرك Qureo اكتمال المسارات المطلوبة."
-        _set_progress(acct, 1, 1, "اكتمل الحل بالكامل 100%")
+        previous_progress = acct.get("progress") or {}
+        completed_chapters = [
+            chapter
+            for chapter in previous_progress.get("chapters", [])
+            if isinstance(chapter, dict) and chapter.get("completed") is True
+        ]
+        completed_count = len(completed_chapters)
+        total_count = completed_count
+        if not total_count:
+            total_count = int(previous_progress.get("total") or 0)
+            completed_count = min(
+                int(previous_progress.get("done") or 0),
+                total_count,
+            )
+        if not total_count:
+            completed_count = total_count = 1
+        _set_progress(
+            acct,
+            completed_count,
+            total_count,
+            "اكتمل الحل بالكامل 100%",
+            chapters=previous_progress.get("chapters"),
+        )
         return True, "اكتمل حل المسارات: " + "، ".join(courses) + "."
     finally:
         _tls.acct = None
@@ -1665,6 +1753,48 @@ def _normalize_accounts(items):
     return out
 
 
+def _validate_bulk_accounts(items, verify_qureo):
+    accounts = []
+    account_errors = []
+    seen_codes = set()
+    for row_index, item in enumerate(items):
+        if not isinstance(item, dict):
+            account_errors.append({
+                "row_index": row_index,
+                "code": "",
+                "message": "بيانات هذا الصف غير صالحة.",
+            })
+            continue
+        code = str(item.get("code") or "").strip()
+        password = str(item.get("password") or "").strip()
+        if not code or not password:
+            account_errors.append({
+                "row_index": row_index,
+                "code": code,
+                "message": "أدخل كود الطالب وكلمة المرور لهذا الصف.",
+            })
+            continue
+        if code in seen_codes:
+            account_errors.append({
+                "row_index": row_index,
+                "code": code,
+                "message": "هذا الكود مكرر في القائمة.",
+            })
+            continue
+        seen_codes.add(code)
+        if verify_qureo:
+            valid, message = _verify_qureo_credentials(code, password)
+            if not valid:
+                account_errors.append({
+                    "row_index": row_index,
+                    "code": code,
+                    "message": message,
+                })
+                continue
+        accounts.append((code, password))
+    return accounts, account_errors
+
+
 def _verify_qureo_credentials(student_id, password):
     """التحقق السريع في الخلفية من صحة كود الطالب وكلمة المرور على منصة Qureo قبل وضعه في الدور."""
     import urllib.request
@@ -1859,6 +1989,7 @@ def _admin_queue_payload():
             "position": idx,
             "queue_rank": idx,
             "progress": dict(account["progress"]),
+            "lines": list(account.get("lines") or []),
             "elapsed_seconds": (
                 max(0, int(current_time - account["_started_at"]))
                 if account.get("_started_at") is not None
@@ -1885,6 +2016,7 @@ def _admin_queue_payload():
             "position": idx,
             "queue_rank": running_count + idx,
             "progress": dict(account["progress"]),
+            "lines": list(account.get("lines") or []),
             "elapsed_seconds": None,
             "queued_seconds": max(
                 0, int(current_time - account.get("_created_at", current_time))
@@ -2370,7 +2502,7 @@ def make_handler():
                         "id": target_user.get("id") or digits,
                         "phone": target_user.get("phone") or digits,
                         "name": target_user.get("name") or "مستخدم",
-                        "unlimited_quota": bool(target_user.get("unlimited_quota", False)),
+                        "unlimited_quota": _has_user_unlimited_gift(target_user),
                     }
                 else:
                     return True, {
@@ -3012,7 +3144,7 @@ def make_handler():
                 else:
                     total_active += 1
 
-                is_unlim = _get_unlimited_mode() or bool(u.get("unlimited_quota"))
+                is_unlim = _get_unlimited_mode() or _has_user_unlimited_gift(u)
                 has_sub = False
                 if u.get("subscription_active") and u.get("subscription_status") != "cancelled":
                     if int(u.get("subscription_remaining", 0)) > 0:
@@ -3064,7 +3196,7 @@ def make_handler():
                     "has_active_subscription": has_sub,
                     "active_subscription": active_sub_info,
                     "subscription_history": codes_by_phone.get(norm_phone, []),
-                    "unlimited_quota": bool(u.get("unlimited_quota")),
+                    "unlimited_quota": _has_user_unlimited_gift(u),
                     "is_unlimited": is_unlim,
                     "can_solve": can_solve,
                     "remaining_seconds": rem_sec,
@@ -3152,8 +3284,17 @@ def make_handler():
                 return
 
             elif action == "toggle_unlimited":
-                cur_val = bool(user_record.get("unlimited_quota"))
+                cur_val = _has_user_unlimited_gift(user_record)
                 new_val = not cur_val
+                if new_val:
+                    valid, message = _check_unlimited_confirmation(
+                        data.get("confirmation_password")
+                    )
+                    if not valid:
+                        status = 503 if not os.environ.get("QUIZORA_UNLIMITED_CONFIRM_PASSWORD") else 403
+                        self._json(status, {"ok": False, "message": message})
+                        return
+                user_record["unlimited_gift"] = new_val
                 user_record["unlimited_quota"] = new_val
                 user_record["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 users[found_key] = user_record
@@ -3387,7 +3528,7 @@ def make_handler():
                     rem = int(u_entry.get("subscription_remaining", 1))
                     self._json(200, {
                         "ok": True,
-                        "unlimited": bool(u_entry.get("unlimited_quota")) or _get_unlimited_mode(),
+                        "unlimited": _has_user_unlimited_gift(u_entry) or _get_unlimited_mode(),
                         "can_solve": True,
                         "subscription": {
                             "plan_key": plan_k,
@@ -3428,7 +3569,7 @@ def make_handler():
                         break
 
                 # إذا لم يكن مشتركاً في أي باقة وكان وضع المحاولات غير المحدودة (هدية الإدارة) مفعلاً
-                is_unlimited = _get_unlimited_mode() or bool(user.get("unlimited_quota"))
+                is_unlimited = _get_unlimited_mode() or _has_user_unlimited_gift(user)
 
                 success_quota = _get_success_solve(user_ph, user)
                 last_s = success_quota["last_successful_solve_at"] if success_quota else None
@@ -3666,7 +3807,7 @@ def make_handler():
                 return
             if parsed_path.path == "/api/auth/me":
                 def _fmt_me_user(u_obj):
-                    is_unlim = _get_unlimited_mode() or bool(u_obj.get("unlimited_quota"))
+                    is_unlim = _get_unlimited_mode() or _has_user_unlimited_gift(u_obj)
                     # التحقق من وجود اشتراك نشط للمستخدم
                     has_sub = False
                     sub_rem = 0
@@ -3690,7 +3831,7 @@ def make_handler():
                         "phone": u_obj["phone"],
                         "token": u_obj.get("token") or u_obj.get("id"),
                         "unlimited": is_unlim,
-                        "unlimited_quota": bool(u_obj.get("unlimited_quota")),
+                        "unlimited_quota": _has_user_unlimited_gift(u_obj),
                         "global_unlimited": _get_unlimited_mode(),
                         "has_subscription": has_sub,
                         "subscription_remaining": sub_rem,
@@ -3929,7 +4070,6 @@ def make_handler():
                             u_rec["subscription_remaining"] = 0
                             u_rec["subscription_plan"] = ""
                             u_rec["subscription_plan_name"] = ""
-                            u_rec["unlimited_quota"] = False
 
                     found_item["status"] = "redeemed"
                     found_item["redeemed_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -3947,7 +4087,6 @@ def make_handler():
                                 "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                                 "status": "active",
                             }
-                        u_rec["unlimited_quota"] = True
                         u_rec["subscription_plan"] = found_item.get("plan_key", plan_key)
                         u_rec["subscription_plan_name"] = found_item.get("plan_name", plan_key)
                         u_rec["subscription_active"] = True
@@ -4004,7 +4143,6 @@ def make_handler():
                         u_rec["subscription_remaining"] = 0
                         u_rec["subscription_plan"] = ""
                         u_rec["subscription_plan_name"] = ""
-                        u_rec["unlimited_quota"] = False
                         u_rec["subscription_canceled_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                         _save_auth_users(all_u)
                     self._json(200, {
@@ -4234,6 +4372,14 @@ def make_handler():
                 if not isinstance(data, dict) or type(data.get("enabled")) is not bool:
                     self._json(400, {"ok": False, "message": "اختر حالة الحل بلا حدود صحيحة."})
                     return
+                if data["enabled"]:
+                    valid, message = _check_unlimited_confirmation(
+                        data.get("confirmation_password")
+                    )
+                    if not valid:
+                        status = 503 if not os.environ.get("QUIZORA_UNLIMITED_CONFIRM_PASSWORD") else 403
+                        self._json(status, {"ok": False, "message": message})
+                        return
                 try:
                     _set_unlimited_mode(data["enabled"])
                     self._json(200, {
@@ -4316,11 +4462,18 @@ def make_handler():
                 if not isinstance(raw_accounts, list) or len(raw_accounts) == 0:
                     self._json(400, {"ok": False, "message": "أرسل قائمة حسابات على الأقل."})
                     return
-                accounts = _normalize_accounts(raw_accounts)
-                if not accounts:
-                    self._json(400, {"ok": False, "message": "لم يتم العثور على حسابات صالحة (كود + كلمة مرور)."})
-                    return
                 mode = str(data.get("mode") or "qureo")
+                accounts, account_errors = _validate_bulk_accounts(
+                    raw_accounts,
+                    mode in ("qureo", "qureo2", "both", "game"),
+                )
+                if not accounts:
+                    self._json(400, {
+                        "ok": False,
+                        "message": "لم يتم قبول أي كود؛ صحح الصفوف المحددة بالأحمر ثم أعد المحاولة.",
+                        "account_errors": account_errors,
+                    })
+                    return
                 scope = str(data.get("scope") or "")
                 max_chapters = data.get("max_chapters")
                 if scope == "20" or scope == "1-20":
@@ -4348,26 +4501,14 @@ def make_handler():
                 for item in plan:
                     if "detail" not in item:
                         item["detail"] = _detail_for(item)
-                # لا نعدل سعة السيرفر العامة حتى لا تخرج الحسابات الأخرى من الطابور
-                # التحقق المسبق في الخلفية من صحة كود الطالب وكلمة المرور على منصة Qureo قبل وضعه في الدور
-                if mode in ("qureo", "qureo2", "both", "game"):
-                    for acc_code, acc_pwd in accounts:
-                        creds_ok, creds_msg = _verify_qureo_credentials(acc_code, acc_pwd)
-                        if not creds_ok:
-                            self._json(400, {
-                                "ok": False,
-                                "invalid_credentials": True,
-                                "account_code": acc_code,
-                                "message": creds_msg,
-                            })
-                            return
-
+                # لا نعدل سعة السيرفر العامة حتى لا تخرج الحسابات الأخرى من الطابور.
                 try:
                     ok, msg = _start(plan, accounts, str(uuid.uuid4()), force_instant=True)
                     self._json(200 if ok else 409, {
                         "ok": ok,
                         "message": msg,
                         "added": len(accounts),
+                        "account_errors": account_errors,
                     })
                 except (SubscriptionError, QueueCapacityError, QueueStoreError) as e:
                     self._json(503, {"ok": False, "message": str(e)})
@@ -4467,7 +4608,7 @@ def make_handler():
                     "name": user_record.get("name", "مستخدم"),
                     "full_name": user_record.get("name", "مستخدم"),
                     "email": user_record.get("email", ""),
-                    "unlimited_quota": bool(user_record.get("unlimited_quota")),
+                    "unlimited_quota": _has_user_unlimited_gift(user_record),
                 }
 
                 if user_record.get("banned"):
@@ -4484,7 +4625,7 @@ def make_handler():
                 _reconcile_confirmed_local_successes()
 
                 # شرط: محاولة حل واحدة ناجحة فقط كل 24 ساعة لكل حساب (إلا إذا تم تفعيل وضع بلا حدود عام أو للمستخدم)
-                is_unlimited = _get_unlimited_mode() or bool(user_record.get("unlimited_quota"))
+                is_unlimited = _get_unlimited_mode() or _has_user_unlimited_gift(user_record)
                 has_paid_subscription = False
                 # التحقق إن كان لدى المستخدم باقة نشطة وبها رصيد حلول متبقي
                 sub_status = user_record.get("subscription_status")

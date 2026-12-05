@@ -57,6 +57,7 @@ class CompletionReportingTests(unittest.TestCase):
         with (
             patch.object(server, "_install_qureo", return_value=SimpleNamespace(QureoSolver=FakeSolver)),
             patch.object(server, "_load_qureo_bank", return_value={}),
+            patch.object(server, "_finalize"),
         ):
             result = server._run_qureo(
                 {"_stop_event": threading.Event()},
@@ -68,6 +69,44 @@ class CompletionReportingTests(unittest.TestCase):
 
         self.assertTrue(result[0])
         self.assertNotIn("monitor_url", captured)
+
+    def test_qureo_final_progress_counts_completed_chapters_across_courses(self):
+        account = server._new_acct("student", "qureo", "Python + JavaScript")
+
+        class FakeSolver:
+            def __init__(self, **_kwargs):
+                pass
+
+            def run(self, *_args, **_kwargs):
+                for course, count in (("Python", 20), ("JavaScript", 22)):
+                    for done in range(1, count + 1):
+                        server._qureo_progress(
+                            course,
+                            done,
+                            count,
+                            "الفصل %d" % done,
+                        )
+                return True
+
+        with (
+            patch.object(server, "_install_qureo", return_value=SimpleNamespace(QureoSolver=FakeSolver)),
+            patch.object(server, "_load_qureo_bank", return_value={}),
+            patch.object(server, "_persist_progress"),
+            patch.object(server, "_finalize"),
+        ):
+            result = server._run_qureo(
+                account,
+                "student",
+                "password",
+                ["Python", "JavaScript"],
+                headless=False,
+            )
+
+        self.assertTrue(result[0])
+        self.assertEqual(account["progress"]["done"], 42)
+        self.assertEqual(account["progress"]["total"], 42)
+        self.assertEqual(account["progress"]["pct"], 100)
+        self.assertEqual(len(account["progress"]["chapters"]), 42)
 
     def test_qureo_fast_login_logs_that_authentication_was_confirmed(self):
         response = SimpleNamespace(status=200)
